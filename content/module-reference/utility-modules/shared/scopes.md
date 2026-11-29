@@ -3,7 +3,7 @@ title: scopes
 id: scopes
 ---
 
-This module provides various graphical depictions of the developed image's light levels or [chromaticity](../../../special-topics/color-pipeline/color-dimensions/).
+This module provides various graphical depictions of the developed image's light levels or [chromaticity](../../../special-topics/color-pipeline/color-dimensions/#chroma).
 
 ![scopes module](./scopes/scopes.png#w50)
 
