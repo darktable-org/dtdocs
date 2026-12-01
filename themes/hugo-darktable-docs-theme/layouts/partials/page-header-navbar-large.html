@@ -1,4 +1,10 @@
 <header class="dt-header sticky-top">
+  {{- /* The skip link lives inside the sticky header rather than before it.
+         At the top of <body> it sat off-screen once the page was scrolled,
+         and Firefox anchored the text selection started by a mousedown on
+         empty header space to it, autoscrolling the page up while the
+         button was held. Inside the header it is always in view. */}}
+  <a class="dt-skip sr-only sr-only-focusable" href="#dtMain">{{ i18n "skip-to-content" | default "Skip to content" }}</a>
   <div class="dt-header__inner">
     <a class="dt-brand" href="{{ relURL .Site.BaseURL }}" rel="home" title="{{ .Site.Title }}">
       {{ with resources.Get "images/darktable.svg" }}
