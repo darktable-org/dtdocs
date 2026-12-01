@@ -44,7 +44,9 @@ compensate camera exposure (manual mode)
 : E.g. a shot with exposure correction of -1.5 EV will automatically receive + 1.5 EV.
 
 highlight preservation mode (manual mode)
-: Some cameras underexpose the raw file in specific modes such as HDR, dynamic range expansion, highlight tone priority, HLG or AutoLightingOptimizer to protect the highlights. When enabled, it restores the withheld exposure. The number in brackets shows how much exposure will be added. 
+: Some cameras deliberately underexpose the raw file to protect highlights when a dynamic-range or highlight-protection mode is active: e.g. Canon's Auto Lighting Optimizer / Highlight Tone Priority, Fujifilm's Dynamic Range (DR200/DR400), Nikon's Active D-Lighting / HLG tone mode, Olympus's Gradation (Auto, Low Key), Pentax's Highlight Correction (D-Range Settings). 
+
+: When enabled, it restores the withheld exposure. The number in brackets shows how much exposure will be added. 
 
 : This control appears only when such a mode is detected in the image's Exif data.
 
