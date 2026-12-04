@@ -10,12 +10,9 @@ darktable's documentation is maintained in the [dtdocs repository](https://githu
 
 The full set of outputs (HTML site, EPUB, and per-language PDFs) is built by `./tools/build-all.sh <base_url>`
 
-This generates the translated content from the PO files, then builds the
-HTML site, the EPUB, and one PDF per enabled language. Outputs are written
-under `public/`, with PDFs at `public/<lang>/darktable_user_manual.pdf`.
+This generates the translated content from the PO files, then builds the HTML site, the EPUB, and one PDF per enabled language. Outputs are written under `public/`, with PDFs at `public/<lang>/darktable_user_manual.pdf`.
 
-Requirements: Hugo (extended), `weasyprint`, and `po4a` for the
-translation step. 
+Requirements: Hugo (extended), `weasyprint`, and `po4a` for the translation step. 
  
 ## GitHub Pages deployment (for development)
  
@@ -29,9 +26,18 @@ The repositories are pulled regularly and the documentation is built with Hugo, 
 
 ## Versioning and archiving of the manual
 
-With each major release of darktable a release-x.x branch is created, from which a versioned snapshot of the manual is maintained and deployed as described above. 
+For each new version of darktable released a manual intervention is required:
 
-Older versions of the docs are taken offline from time to time and are archived in EPUB and PDF format as releases on GitHub: 
+* on the dtdocs repository: create a new branch `release-X.X` (from master)
+* on the pixls server, by the admin:
+  * update the build script to pull and build the new branch
+  * update the nginx config to serve `https://docs.darktable.org/usermanual/<X.X>/` from the deployment of the new branch
+  * update the redirect from `https://docs.darktable.org/usermanual/stable/` to point to the new version
+  * possibly take down deployments of older versions. 
+ 
+This is especially important as darktables internal help function (clicking first on `?` and then on an UI element) resolves to the version specific URL. 
+
+Older versions of the docs are taken offline from time to time and are archived in EPUB and PDF format as releases on GitHub:
 
 * https://github.com/darktable-org/dtdocs/releases/tag/v4.8
 * https://github.com/darktable-org/dtdocs/releases/tag/v4.6
