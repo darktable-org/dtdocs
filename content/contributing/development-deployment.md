@@ -28,7 +28,9 @@ The repositories are pulled regularly and the documentation is built with Hugo, 
 
 For each new version of darktable released a manual intervention is required:
 
-* on the dtdocs repository: create a new branch `release-X.X` (from master)
+* on the dtdocs repository
+  * create a new branch `release-X.X` (from master)
+  * update [versions.yaml](https://github.com/darktable-org/dtdocs/blob/master/data/versions.yaml), which feeds the version switcher. 
 * on the pixls server, by the admin:
   * update the build script to pull and build the new branch
   * update the nginx config to serve `https://docs.darktable.org/usermanual/<X.X>/` from the deployment of the new branch
