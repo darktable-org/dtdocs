@@ -41,3 +41,7 @@ Older versions of the docs are taken offline from time to time and are archived 
 * https://github.com/darktable-org/dtdocs/releases/tag/v3.6
 
 Between 4.8 and 5.6 no snapshots are available because versioning of the manual had been suspended in that period.
+
+## Theme
+
+The theme is based on bootstrap 4 and heavily modified. The master branch is the source of truth for the theme. Changes are pushed to master first, then transferred to the deployed release-branches via `git cherry-pick -x`.
