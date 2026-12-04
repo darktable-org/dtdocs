@@ -30,7 +30,8 @@ For each new version of darktable released a manual intervention is required:
 
 * on the dtdocs repository
   * create a new branch `release-X.X` (from master)
-  * update [versions.yaml](https://github.com/darktable-org/dtdocs/blob/master/data/versions.yaml), which feeds the version switcher. 
+  * In the newly created branch remove the note "This manual tracks the current development version of darktable." from the [landing page](https://github.com/darktable-org/dtdocs/blob/master/content/_index.md).
+  * in all deployed branches update [versions.yaml](https://github.com/darktable-org/dtdocs/blob/master/data/versions.yaml), which feeds the version switchers.
 * on the pixls server, by the admin:
   * update the build script to pull and build the new branch
   * update the nginx config to serve `https://docs.darktable.org/usermanual/<X.X>/` from the deployment of the new branch
