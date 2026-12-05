@@ -27,7 +27,7 @@ Adjust the hue and [purity](../../special-topics/color-pipeline/color-dimensions
 
 This module is essentially a channel mixer (as in the [color calibration](./color-calibration.md) module) but with a different interface. Even though the sliders are named "red", "green" and "blue", all adjustments are global and affect the overall colorimetry of the image, just like a channel mixer does.
 
-When applied before the [_filmic rgb_](./filmic-rgb.md) or [_sigmoid_](./sigmoid.md) tone mapping modules _rgb primaries_ can be used to make small adjustments to colorimetry. When applied after the tone mapping modules it may be used to apply creative edits such as tinting.
+When applied in its default position before the [tone mapping modules](../../overview/workflow/tone-mapping.md), _rgb primaries_ can be used to make small adjustments to colorimetry. When applied after the tone mapping modules it may be used to apply creative edits such as tinting.
 
 # module controls
 
