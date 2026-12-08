@@ -122,7 +122,7 @@ metering mode
 ## darktable
 
 group
-: Choose specific group(s) of imagee
+: Choose specific group(s) of images.
 
 local copy
 : Show files that are, or are not copied locally.
