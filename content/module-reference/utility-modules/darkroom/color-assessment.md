@@ -11,7 +11,7 @@ When developing an image, the way we perceive brightness, contrast and saturatio
 -   A decrease in the perceived saturation in the image makes the colors seem less rich than they really are (the Hunt effect).
 -   A decrease in the perceived contrast in the image makes the tones seem flatter than they really are (Bartleson-Breneman effect 3)
 
-The end result is that the final image can end up being too dark and overly-processed in terms of contrast and color saturation. To avoid this, the _color assessment_ module in the darktroom places a grey and white frame around the image to help the user better assess the colors in the image
+The end result is that the final image can end up being too dark and overly-processed in terms of contrast and color saturation. To avoid this, the _color assessment_ module in the darkroom places a grey and white frame around the image to help the user better assess the colors in the image.
 
 ![image zoomed out with a white frame and a wide mid-gray border for color assessment](./color-assessment/color-assessment-overview.png#w75)
 
