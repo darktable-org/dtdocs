@@ -12,7 +12,7 @@ The full set of outputs (HTML site, EPUB, and per-language PDFs) is built by `./
 
 This generates the translated content from the PO files, then builds the HTML site, the EPUB, and one PDF per enabled language. Outputs are written under `public/`, with PDFs at `public/<lang>/darktable_user_manual.pdf`.
 
-Requirements: Hugo (extended), `weasyprint`, and `po4a` for the translation step. 
+Requirements: Hugo, `weasyprint`, and `po4a` for the translation step. 
  
 ## GitHub Pages deployment (for development)
  
