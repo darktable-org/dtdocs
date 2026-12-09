@@ -2,15 +2,15 @@
 
 A bootstrap v4 theme for darktable's documentation.
 
-This theme was designed to run using only `hugo` and `yarn`. Javascript and SCSS are compiled using hugo's pipeline feature.
+This theme was designed to run using only `hugo` and `npm`. Javascript and SCSS are compiled using hugo's pipeline feature.
 
-## Fetching assests
+## Fetching assets
 
-To fetch the assests:
+To fetch the assets (versions are pinned in `assets/package-lock.json`):
 
 ```
 cd assets
-yarn install
+npm ci
 ```
 
 ## Site Search

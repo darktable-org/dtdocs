@@ -31,12 +31,10 @@ If cloning the repo fresh, remember to build the bootstrap assets locally:
 
 ```
 cd ./themes/hugo-darktable-docs-theme/assets/
-yarn install
-cd ../../hugo-darktable-docs-pdf-theme/assets/
-yarn install
+npm ci
 ```
 
-Instead of `yarn install` you can use `npm install`.
+`npm ci` installs exactly the versions pinned in `package-lock.json`. Run it again whenever `package-lock.json` changes.
 
 ### Updating
 
