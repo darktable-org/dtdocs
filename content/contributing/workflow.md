@@ -88,10 +88,8 @@ Before you can preview the site with Hugo you need to generate the stylesheets:
 
 ````
 cd ./themes/hugo-darktable-docs-theme/assets/
-yarn install
+npm ci
 ````
-
-Instead of `yarn install` you can use `npm install`.
 
 ### 3. Start the preview
 
