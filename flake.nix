@@ -18,7 +18,7 @@
           packages = with pkgs; [
             gettext
             hugo
-            pnpm
+            nodejs
             rsync
             gitFull
             perlPackages.Po4a
@@ -32,7 +32,7 @@
               echo "This doesn't do anything, but maybe it will one day."
             }
             update-assets() {
-              cd $PROJECTDIR && cd themes/hugo-darktable-docs-theme/assets && yarn install && cd $PROJECTDIR
+              cd $PROJECTDIR && cd themes/hugo-darktable-docs-theme/assets && npm ci && cd $PROJECTDIR
             }
             check-links() {
               cd $PROJECTDIR/content && lychee . && cd $PROJECTDIR
