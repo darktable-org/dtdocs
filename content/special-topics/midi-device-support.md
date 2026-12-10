@@ -1,5 +1,5 @@
 ---
-title: midi device support
+title: MIDI device support
 id: midi-device-support
 weight: 85
 ---
@@ -52,7 +52,7 @@ Two issues can arise:
 - a device you don't want to use might be opened anyway (and potentially cause inappropriate behavior, like starting a fireworks show prematurely); or
 - devices might appear in a different order at the next startup (for example because they are plugged into a different USB port). Since configurations are stored with the device number only, reordering would cause an incorrect layout to be picked up.
 
-You can fix which devices to load in a specific location and which ones to skip using the configuration parameter [preferences > miscellaneous > interface > order or exclude midi devices](../preferences-settings/miscellaneous.md#interface). To skip loading the BCR2000 in the above example and to fix the other two devices into the number 0 and 2 slots, you could set this config parameter to "`BeatStep,dontuse,X-TOUCH,-BCR2000`". This would leave the BeatStep as device midi0, always leave midi1 unused and would not load the BCR2000 at all, but if any other devices are connected, they would appear as midi3, midi4 and so on. Adding "`,-`" at the end would prevent any further devices loading.
+You can fix which devices to load in a specific location and which ones to skip using the configuration parameter [preferences > miscellaneous > interface > order or exclude MIDI devices](../preferences-settings/miscellaneous.md#interface). To skip loading the BCR2000 in the above example and to fix the other two devices into the number 0 and 2 slots, you could set this config parameter to "`BeatStep,dontuse,X-TOUCH,-BCR2000`". This would leave the BeatStep as device midi0, always leave midi1 unused and would not load the BCR2000 at all, but if any other devices are connected, they would appear as midi3, midi4 and so on. Adding "`,-`" at the end would prevent any further devices loading.
 
 If you just specify the configuration parameter as a single minus sign "`-`", no devices will be loaded at all.
 
@@ -62,7 +62,7 @@ Some MIDI controllers have keys with a light beneath them. These can be used to 
 
 # devices reported to be working
 
-The shortcut mapping system has been most extensively tested with the Behringer devices and contains custom code to deal with their specific features. All other devices are treated as "generic midi" and may or may not work (well). If you succeed in getting a MIDI device up and running that hasn't been mentioned below, it would be greatly appreciated if you would provide feedback in order to assist others, if any special steps are required. You could do this either by submitting a documentation [pull request](https://github.com/darktable-org/dtdocs/pulls) to amend this page or by [filing an issue](https://github.com/darktable-org/dtdocs/issues) containing the necessary information.
+The shortcut mapping system has been most extensively tested with the Behringer devices and contains custom code to deal with their specific features. All other devices are treated as "generic MIDI" and may or may not work (well). If you succeed in getting a MIDI device up and running that hasn't been mentioned below, it would be greatly appreciated if you would provide feedback in order to assist others, if any special steps are required. You could do this either by submitting a documentation [pull request](https://github.com/darktable-org/dtdocs/pulls) to amend this page or by [filing an issue](https://github.com/darktable-org/dtdocs/issues) containing the necessary information.
 
 ## Akai LPD8 mk2
 
@@ -80,11 +80,11 @@ These machines are highly configurable so there are many settings that could com
 
 ## Arturia Beatstep
 
-Individual rotors can be configured to send absolute (0-127) values or changes (+/- 1,2,3,... in different encodings). The recommended setting is Relative #1 for all knobs with Knob Acceleration set to Slow (Off) or Medium. Then put the string `BeatStep:63:16` in [preferences > miscellaneous > interface > order or exclude midi devices](../preferences-settings/miscellaneous.md#interface). This can be configured with [Midi Control Center](https://www.arturia.com/support/downloads&manuals), available for Windows or MacOS.
+Individual rotors can be configured to send absolute (0-127) values or changes (+/- 1,2,3,... in different encodings). The recommended setting is Relative #1 for all knobs with Knob Acceleration set to Slow (Off) or Medium. Then put the string `BeatStep:63:16` in [preferences > miscellaneous > interface > order or exclude MIDI devices](../preferences-settings/miscellaneous.md#interface). This can be configured with [MIDI Control Center](https://www.arturia.com/support/downloads&manuals), available for Windows or MacOS.
 
 ## Loupedeck / Loupedeck+
 
-Put the string `Loupedeck:127` in "preferences > miscellaneous > interface > order or exclude midi devices".
+Put the string `Loupedeck:127` in "preferences > miscellaneous > interface > order or exclude MIDI devices".
 
 **@jenshannoschwalm** has provided a layout that can be imported in the shortcuts dialog/tab. It can be found, with documentation, here https://github.com/darktable-org/darktable/pull/12829#issuecomment-1320264833
 
