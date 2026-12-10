@@ -186,7 +186,7 @@ The following sections describe the configuration options/values that are availa
 : Whether to rotate the PDF (`0` or `1`)
 
 `icc`
-: Whether to embed an icc profile (`0` or `1`)
+: Whether to embed an ICC profile (`0` or `1`)
 
 `bpp`
 : The bit depth (`8` or `16`)
