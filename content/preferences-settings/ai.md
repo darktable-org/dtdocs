@@ -23,6 +23,9 @@ For a deeper explanation of how AI features work – the inference runtime, exec
 enable AI features
 : Master switch for all AI features. When disabled, no ONNX Runtime is loaded, no model directories are scanned, and AI-dependent modules hide themselves. Turn this off to eliminate AI-related memory and startup cost when you don't need it (default off).
 
+automatically check for model updates
+: Automatically check for newer versions of the installed models (default on). You can still look for updates with the [_check for updates_](#models) button below the model list.
+
 AI acceleration
 : The hardware accelerator used for model inference. The list only shows the currently available providers as supported by the loaded ONNX Runtime. Installing a different ONNX Runtime updates the list.
 
@@ -80,5 +83,8 @@ import from file…
 
 delete selected
 : Remove the models whose _select_ checkbox is ticked from disk. Models that were bundled with darktable cannot be deleted.
+
+check for updates
+: Look for newer versions of the installed models. The button is disabled while the check runs. A dialog then reports the result. Click _update now_ to download new versions if available. Models imported from a file are not checked. 
 
 Downloads run in the background with a progress dialog and can be cancelled. Failed downloads are reported and the affected models remain in their previous state.
