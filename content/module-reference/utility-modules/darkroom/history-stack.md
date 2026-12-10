@@ -15,7 +15,7 @@ Small icons to the right of a history item show additional information about tha
 
 ![deprecated module](./history-stack/deprecated.png#icon) the module is deprecated
 
-Hover over an history stack item itself, or over its icons, for a description with more information, e.g. whether the module was enabled by the selected workflow.
+Hover over a history stack item itself, or over its icons, for a description with more information, e.g. whether the module was enabled by the selected workflow.
 
 ---
 
@@ -39,9 +39,9 @@ There are multiple buttons to interact with the history stack:
 
 ![commit to history button](./history-stack/commit.png#icon) commit to history
 
-: commits the current state of the last used module as a separate history stack item.
+: Commits the current state of the last used module as a separate history stack item.
 
-: consecutive changes to the same processing module are normally merged into a single history item, so a long series of adjustments to one module ends up as one step in the history stack. Use this to keep the current state as a separate step. 
+: Consecutive changes to the same processing module are normally merged into a single history item, so a long series of adjustments to one module ends up as one step in the history stack. Use this to keep the current state as a separate step.
 
 : The next change then starts a new history item instead of being added to the current one. The button stays highlighted until that next change is made -- click it again to cancel.
 
@@ -49,29 +49,31 @@ There are multiple buttons to interact with the history stack:
 
 compress history stack
 
-: generates the shortest history stack that reproduces the current image. This causes all edits above the currently-selected step to be discarded. If any module appears multiple times in the remainder of the stack, these will be _compressed_ into a single step in the history.
-: Click "compress history stack" while holding the Ctrl key to truncate the history stack without compressing it i.e. discard all modules above the currently selected one but leaving the remainder of the history stack unchanged.
+: Generates the shortest history stack that reproduces the current image. This causes all edits above the currently-selected step to be discarded. If any module appears multiple times in the remainder of the stack, these will be _compressed_ into a single step in the history.
+: Click "compress history stack" while holding the Ctrl key to truncate the history stack without compressing it, i.e. discard all modules above the currently selected one but leave the remainder of the history stack unchanged.
+
+# compare with an earlier step
 
 ![compare button](./history-stack/compare.png#icon) compare with an earlier step
 
-: Use this button, located to the right of each history stack item, to compare the image as it was at that step with the current edit. Click the icon again to end the comparison. Only one step can be compared at a time.
+: Use this button, located to the right of each history stack item, to compare the image as it was at that step with the current edit. Click the button again to end the comparison. Only one step can be compared at a time.
 
-: Unlike selecting the step in the history stack, comparing leaves the current edit fully editable -- you can continue to adjust modules while the comparison is shown. 
+: Unlike selecting the step in the history stack, comparing leaves the current edit fully editable -- you can continue to adjust modules while the comparison is shown.
 
-: The comparison uses the [snapshots](./snapshots.md) module to realize the comparison: the compared step appears temporarily in the snapshots list and occupies one of the snapshot slots, and the split line and side-by-side view behave exactly as described there. If all snapshot slots are in use, you need to remove a snapshot before you can compare a step.
+: The comparison is realized with the [snapshots](./snapshots.md) module: the compared step appears temporarily in the snapshots list and occupies one of the snapshot slots, and the split line and side-by-side view behave exactly as described there. If all snapshot slots are in use, you need to remove a snapshot before you can compare a step.
 
-: Two buttons to the right of the "compress history stack" button control the layout of the comparison.
+: Besides clicking the compare button again, you can end a comparison by clicking the compared step in the snapshots list, or by releasing the split line outside the image (see [snapshots > overlay view](./snapshots.md#overlay-view)).
 
-![side by side button](./history-stack/side-by-side.png#icon) switch between side by side and split comparison 
+: The comparison also ends automatically if an edit discards the compared step -- for example, if you select an earlier item and then make a change, or if you compress or truncate the history stack such that the compared step no longer exists in its original form.
+
+Two buttons to the right of the "compress history stack" button control the layout of the comparison:
+
+![side by side button](./history-stack/side-by-side.png#icon) switch between overlay and side-by-side comparison
 
 : Switches the comparison between an overlay with a split line and a side-by-side view.
 
 ![turn button](./history-stack/turn.png#icon) turn the split between left/right and top/bottom
 
-: Turns the split between left/right and top/bottom. 
+: Turns the split between left/right and top/bottom.
 
-These last two buttons are only active while a snapshot or a history step is shown. They are linked to the corresponding buttons of the snapshots module, and the layout is remembered between sessions.
-
-Besides clicking the compare icon again, you can end a comparison by clicking the compared step in the snapshots list, or by releasing the split line outside the image (see [snapshots > overlay view](./snapshots.md#overlay-view)).
-
-The comparison also ends automatically if an edit discards the compared step -- for example, if you select an earlier item and then make a change, or if you compress or truncate the history stack such that the compared step no longer exists in its original form.
+These two buttons are only active while a snapshot or a history step is shown. They are linked to the corresponding buttons of the snapshots module, and the layout is remembered between sessions.

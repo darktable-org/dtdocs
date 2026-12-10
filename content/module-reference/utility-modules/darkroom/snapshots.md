@@ -15,23 +15,23 @@ At all times, an arrow containing the letter "S" is displayed to indicate which 
 
 You can pan or zoom the image while using the snapshot view using your keyboard or mouse. To force panning with the mouse (for example, where the split line or a module's on-canvas controls would otherwise take the click), hold the "a" key while clicking and dragging (this key can be configured in [preferences > shortcuts > views > darkroom > force pan & zoom with mouse](../../../preferences-settings/shortcuts.md)).
 
-Click on the name of the snapshot again to disable the overlay and return to your editing session. Click the module's reset button to remove all existing snapshots. 
+Click on the name of the snapshot again to disable the overlay and return to your editing session. Click the module's reset button to remove all existing snapshots.
 
 You can restore a snapshot to the current history stack (which will replace the history stack of the current image with the stack taken from that snapshot) by clicking the ![restore-snapshot icon](./snapshots/restore-snapshot.png#icon) icon to the right of the snapshot name.
 
 # overlay view
 
-By default, selecting a snapshot enables a split view between the saved snapshot image and the current state of the processed image. You can control the position of the split-line by clicking and dragging the line with your mouse. A single click on the split line (without dragging) swaps the snapshot and the current image to the opposite sides of the line.
+By default, selecting a snapshot enables a split view between the saved snapshot image and the current state of the processed image. You can control the position of the split line by clicking and dragging the line with your mouse. A single click on the split line (without dragging) swaps the snapshot and the current image to the opposite sides of the line.
 
 If you release the split line outside the image -- or under the [mask panel](../../../darkroom/masking-and-blending/masks/mask-panel.md#panel-position) when it is shown beside the image, or in the narrow bands at the edges of the center view, where the line could no longer be clicked -- the overlay is closed and the split line returns to the middle of the image.
 
-If you hover over the split-line with your mouse, a small rotation icon will appear on the center of the line. Click this icon to change between vertical and horizontal split view -- the positions of the snapshot and current image will be rotated anti-clockwise allowing you to choose whether they appear to the top, bottom, left or right of the screen. You can also click the rotate button to the right of the side-by-side button to turn the split between left/right and top/bottom.
+If you hover over the split line with your mouse, a small rotation icon will appear in the center of the line. Click this icon to change between vertical and horizontal split view -- the positions of the snapshot and current image will be rotated anti-clockwise allowing you to choose whether they appear to the top, bottom, left or right of the screen. You can also click the rotate button to the right of the side-by-side button to turn the split between left/right and top/bottom.
 
 # side-by-side view
 
 While a snapshot is shown, you can switch to a side-by-side view by clicking on the ![sidebyside-snapshot icon](./snapshots/sidebyside-snapshot.png#icon) icon to the right of the _take snapshot_ button. This button and the rotate button next to it are only active while a snapshot is shown.
 
-In side-by-side view the center viewport is split into two equal panels, one showing the snapshot and one showing the current state of the processed image. The dividing line can not be moved. Clicks within the panels are passed through to the darkroom, so you can continue editing the image. Click on the boundary between the two panels to swap the sides of the snapshot and the current image, and use the rotate button to switch between a left/right and a top/bottom layout.
+In side-by-side view the center viewport is split into two equal panels, one showing the snapshot and one showing the current state of the processed image. The dividing line cannot be moved. Clicks within the panels are passed through to the darkroom, so you can continue editing the image. Click on the boundary between the two panels to swap the sides of the snapshot and the current image, and use the rotate button to switch between a left/right and a top/bottom layout.
 
 # comparison layout
 
