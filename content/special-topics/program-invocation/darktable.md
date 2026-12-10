@@ -29,7 +29,7 @@ darktable [-d {all,act_on,ai,cache,camctl,camsupport,common,control,
           [--print-paths]
           [--print-paths-as-flags]
           [--luacmd <lua command>]
-          [--noiseprofiles <noiseprofiles json file>]
+          [--noiseprofiles <noiseprofiles JSON file>]
           [--conf <key>=<value>]
           [-t <num OpenMP threads>]
 ```
@@ -90,8 +90,8 @@ All parameters are optional. In most cases darktable should be started without a
 : A string containing lua commands to execute after lua initialization. These commands will be run after your “luarc” file.
 : If lua is not compiled-in, this option will be accepted but won't do anything.
 
-`--noiseprofiles <noiseprofiles json file>`
-: Provide a json file that contains camera-specific noise profiles. The default location depends on your installation. Typical locations are `/opt/darktable/share/darktable/noiseprofile.json` and `/usr/share/darktable/noiseprofile.json`.
+`--noiseprofiles <noiseprofiles JSON file>`
+: Provide a JSON file that contains camera-specific noise profiles. The default location depends on your installation. Typical locations are `/opt/darktable/share/darktable/noiseprofile.json` and `/usr/share/darktable/noiseprofile.json`.
 
 `--conf <key>=<value>`
 : darktable supports a rich set of configuration parameters defined by the user in file `darktablerc`, located in the directory specified by `--configdir` or the default [configuration directory](../../preferences-settings/config-directory.md). You may temporarily overwrite individual settings on the command line with this option -- these settings will not be stored in `darktablerc` on exit.
