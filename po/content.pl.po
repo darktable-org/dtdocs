@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "POT-Creation-Date: 2026-12-09 08:58+0000\n"
-"PO-Revision-Date: 2026-12-08 19:01+0000\n"
-"Last-Translator: Yannic Meyer <anoderay@users.noreply.github.com>\n"
+"PO-Revision-Date: 2026-12-10 08:56+0000\n"
+"Last-Translator: Łukasz Karcz <pan.karcz@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/darktable-"
 "documentation/dtdocs-github/pl/>\n"
 "Language: pl\n"
@@ -268,6 +268,9 @@ msgstr "Preferowana metoda to stworzenie pull requestu. Szczegółowa instrukcja
 #, no-wrap
 msgid "If you do not know what that is or don't feel comfortable doing it, feel free to suggest minor improvements to the docs by opening [a new issue](https://github.com/darktable-org/dtdocs/issues/new) on github.\n"
 msgstr ""
+"Jeśli nie wiesz, na czym to polega, lub nie czujesz się z tym komfortowo, "
+"możesz zaproponować drobne poprawki w dokumentacji, otwierając [nowe "
+"zgłoszenie](https://github.com/darktable-org/dtdocs/issues/new) w GitHub.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/contributing/translations-setup.md
@@ -297,6 +300,17 @@ msgid ""
 "3. Weblate maintains each language's individual PO files (`po/content.{lang}.po`) which contain the *translated* strings. \n"
 "4. Upon deployment of the docs, language-specific .md-files are generated using `generate-translations.sh` which hugo then renders to .html files and the EPUB and PDF variants. \n"
 msgstr ""
+"W skrócie: \n"
+"1. Dokumentacja jest utrzymywana głównie w języku angielskim w plikach "
+"`.md`, znajdujących się w katalogu `content/*.md`. \n"
+"2. Na ich podstawie tworzony jest plik POT (`po/content.pot`), zawierający "
+"wszystkie ciągi znaków możliwe do przetłumaczenia. \n"
+"3. Platforma Weblate zarządza poszczególnymi plikami PO dla każdego języka "
+"(`po/content.{lang}.po`), które zawierają już przetłumaczone treści. \n"
+"4. Podczas publikacji dokumentacji, za pomocą skryptu `generate-"
+"translations.sh` generowane są pliki `.md` dla poszczególnych języków; "
+"następnie narzędzie Hugo przekształca je w pliki `.html` oraz wersje w "
+"formatach EPUB i PDF. \n"
 
 #. type: Title ##
 #: content/contributing/translations-setup.md
@@ -345,6 +359,8 @@ msgstr "Z Weblate do GitHuba: synchronizacja tłumaczeń"
 #, no-wrap
 msgid "Translations happen on Weblate. See [translators guide](translators-guide.md) for a guide on how to translate.\n"
 msgstr ""
+"Tłumaczenia odbywają się w serwisie Weblate. Wskazówki dotyczące tłumaczenia "
+"znajdziesz w [przewodniku dla tłumaczy](translators-guide.md).\n"
 
 #. type: Bullet: '2. '
 #: content/contributing/translations-setup.md
@@ -485,16 +501,22 @@ msgstr "Przetłumacz zawartość nowego pliku yaml.\n"
 
 #. type: Bullet: '4. '
 #: content/contributing/translations-setup.md
-#, fuzzy, no-wrap
-#| msgid "Check the translated PO file into git, push it to github, and open a pull request to have your changes accepted.\n"
+#, no-wrap
 msgid "Check the translated yaml file into git, push it to GitHub, and open a pull request to have your changes accepted.\n"
-msgstr "Sprawdź przetłumaczony plik PO w git, wypchnij go na github i otwórz pull request, aby zmiany zostały zaakceptowane.\n"
+msgstr ""
+"Sprawdź przetłumaczony plik yaml w git, wypchnij go na GitHub i otwórz pull "
+"request, aby zmiany zostały zaakceptowane.\n"
 
 #. type: Bullet: '5. '
 #: content/contributing/translations-setup.md
 #, no-wrap
 msgid "Repeat for `themes/hugo-darktable-docs-epub-theme/i18n` and `themes/hugo-darktable-docs-pdf-theme/i18n`. These themes use shorter locale codes, using only the language code (e.g. `de.yaml`) or an underscore for regional variants (e.g. `pt_br.yaml`).\n"
 msgstr ""
+"Powtórz te czynności dla katalogów `themes/hugo-darktable-docs-epub-theme/"
+"i18n` oraz `themes/hugo-darktable-docs-pdf-theme/i18n`. Motywy te "
+"wykorzystują krótsze kody ustawień regionalnych, zawierające jedynie kod "
+"języka (np. `de.yaml`) lub – w przypadku wariantów regionalnych – kod z "
+"podkreśleniem (np. `pt_br.yaml`).\n"
 
 #. type: Title #
 #: content/contributing/translations-setup.md
@@ -508,6 +530,10 @@ msgstr "Generowanie przetłumaczonych plików"
 #, no-wrap
 msgid "This script is used by the nightly GitHub action and can also be run locally by maintainers who need to update translations manually or debug the build.\n"
 msgstr ""
+"Ten skrypt jest używany przez nocne zadanie w GitHub Actions; może być "
+"również uruchamiany lokalnie przez osoby utrzymujące projekt, jeśli muszą "
+"one ręcznie zaktualizować tłumaczenia lub przeprowadzić debugowanie procesu "
+"budowania.\n"
 
 #. type: Plain text
 #: content/contributing/translations-setup.md
@@ -516,6 +542,14 @@ msgid ""
 "The script is a wrapper around `po4a` to orchestrate the interplay between the original .md files and the translations. The script reads the `disable-languages` file in the repository's base directory, filters out disabled languages, builds a temporary `po4a` config file containing all `content/**/*.md` files, and then calls `po4a $1 --verbose $po4a_conf` — the flag is passed through directly to `po4a`.\n"
 "It requires one of the three arguments.\n"
 msgstr ""
+"Skrypt stanowi nakładkę na narzędzie `po4a`, służącą do koordynowania "
+"współpracy między oryginalnymi plikami `.md` a ich tłumaczeniami. Skrypt "
+"odczytuje plik `disable-languages` znajdujący się w katalogu głównym "
+"repozytorium, wyklucza z procesu języki wymienione w tym pliku, tworzy "
+"tymczasowy plik konfiguracyjny dla `po4a` (uwzględniający wszystkie pliki z "
+"katalogu `content/**/*.md`), a następnie wywołuje polecenie `po4a $1 --"
+"verbose $po4a_conf` — przekazując podany argument bezpośrednio do `po4a`.\n"
+"Wymagane jest podanie jednego z trzech argumentów.\n"
 
 #. type: Plain text
 #: content/contributing/translations-setup.md
@@ -524,6 +558,14 @@ msgid ""
 "`--no-translations`\n"
 ": Generates POT and PO files (`po/content.pot` and `po/content.{lang}.po`) from the source .md files (`content/*.md`). Does *not* produce any translated output files. New or changed strings from the source files are pulled into the POT/PO files, but no `*.{lang}.md` files are created. This is used after updates to the English source files to prepare the POT and PO files for Weblate.\n"
 msgstr ""
+"`--no-translations`\n"
+": Generuje pliki POT oraz PO (`po/content.pot` i `po/content.{lang}.po`) na "
+"podstawie źródłowych plików `.md` (`content/*.md`). *Nie* tworzy żadnych "
+"przetłumaczonych plików wyjściowych. Nowe lub zmienione fragmenty tekstu ze "
+"plików źródłowych są przenoszone do plików POT/PO, jednak pliki `*.{lang}"
+".md` nie są tworzone. Opcja ta jest używana po wprowadzeniu zmian w "
+"angielskich plikach źródłowych, w celu przygotowania plików POT i PO dla "
+"systemu Weblate.\n"
 
 #. type: Plain text
 #: content/contributing/translations-setup.md
@@ -532,6 +574,11 @@ msgid ""
 "`--no-update`\n"
 ": Generates the translated Markdown files from the existing PO files, without updating the POT/PO files. This means the source files (`content/*.md`) are not re-read; existing translations are rendered directly into localized `.{lang}.md` files.\n"
 msgstr ""
+"`--no-update`\n"
+": Generuje przetłumaczone pliki Markdown na podstawie istniejących plików "
+"PO, bez aktualizowania plików POT/PO. Oznacza to, że pliki źródłowe "
+"(`content/*.md`) nie są ponownie odczytywane; istniejące tłumaczenia są "
+"bezpośrednio przekształcane w zlokalizowane pliki `.{lang}.md`.\n"
 
 #. type: Plain text
 #: content/contributing/translations-setup.md
@@ -540,96 +587,148 @@ msgid ""
 "`--rm-translations`\n"
 ": Removes the generated translated files. `po4a` deletes the localized `*.{lang}.md` output files previously created by `--no-update`. The PO/POT files are left untouched.\n"
 msgstr ""
+"`--rm-translations`\n"
+": Usuwa wygenerowane przetłumaczone pliki. `po4a` usuwa zlokalizowane pliki "
+"wyjściowe `*.{lang}.md`, utworzone wcześniej za pomocą opcji `--no-update`. "
+"Pliki PO/POT pozostają nienaruszone.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "translators guide"
-msgstr ""
+msgstr "przewodnik dla tłumaczy"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "You are welcome to help translate darktable's docs. Please read through this guide to learn the conventions and requirements for translation work.\n"
 msgstr ""
+"Zapraszamy do pomocy w tłumaczeniu dokumentacji programu darktable. Prosimy "
+"o zapoznanie się z niniejszym przewodnikiem, aby poznać zasady i wymagania "
+"dotyczące prac tłumaczeniowych.\n"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "Translations are maintained through [Weblate](https://hosted.weblate.org/projects/darktable-documentation/), apart from a small number of [Hugo-specific strings](translations-setup/#translating-theme-strings-for-website-epub-and-pdf). Unregistered users can add suggestions for translations. To contribute to the translations you need to [register with Weblate](https://hosted.weblate.org/accounts/register/).\n"
 msgstr ""
+"Tłumaczenia są utrzymywane za pośrednictwem platformy [Weblate](https://"
+"hosted.weblate.org/projects/darktable-documentation/), z wyjątkiem "
+"niewielkiej liczby [stringów systemu Hugo](translations-setup/#translating-"
+"theme-strings-for-website-epub-and-pdf). Użytkownicy niezarejestrowani mogą "
+"zgłaszać propozycje tłumaczeń. Aby mieć możliwość współtworzenia tłumaczeń, "
+"należy [zarejestrować się w serwisie Weblate](https://hosted.weblate.org/"
+"accounts/register/).\n"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "We do __not__ accept automated AI translations without human review and quality control. \n"
 msgstr ""
+"__Nie akceptujemy__ zautomatyzowanych tłumaczeń wykonanych przez sztuczną "
+"inteligencję, które nie zostały poddane weryfikacji oraz kontroli jakości "
+"przez człowieka. \n"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "Recommended reading:\n"
-msgstr ""
+msgstr "Zalecana lektura\n"
 
 #. type: Bullet: '* '
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "Guide for [styles and conventions](styles-conventions.md): Formalities and conventions on how dtdocs should be done\n"
 msgstr ""
+"Przewodnik dotyczący [stylów i konwencji](styles-conventions.md): Zasady "
+"formalne i konwencje dotyczące sposobu tworzenia dokumentacji dtdocs\n"
 
 #. type: Bullet: '* '
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "[Translations setup](translations-setup.md) contains information on how data flows between the [dtdocs github repository](https://github.com/darktable-org/dtdocs) and Weblate\n"
 msgstr ""
+"[Konfiguracja tłumaczeń](translations-setup.md) zawiera informacje na temat "
+"przepływu danych pomiędzy [repozytorium dtdocs w GitHub](https://github.com/"
+"darktable-org/dtdocs) a platformą Weblate.\n"
 
 #. type: Bullet: '* '
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "Documentation on how to [use weblate](https://docs.weblate.org/en/latest/user/translating.html)\n"
 msgstr ""
+"Dokumentacja dotycząca [korzystania z Weblate](https://docs.weblate.org/en/"
+"latest/user/translating.html)\n"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "Visit the [projects page](https://hosted.weblate.org/projects/darktable-documentation/) to see which languages need work and select one you are fluent in. You can then dive into translation work by picking one of the categories (e.g. \"Untranslated strings\").\n"
 msgstr ""
+"Odwiedź [stronę projektów](https://hosted.weblate.org/projects/darktable-"
+"documentation/), aby sprawdzić, które języki wymagają pracy, i wybierz ten, "
+"który znasz biegle. Następnie możesz przystąpić do tłumaczenia, wybierając "
+"jedną z kategorii (np. „Nietłumaczone fragmenty”).\n"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "If you want to know where a translatable string is located in the docs, you can check the *string information* and then *details* on the right side.\n"
 msgstr ""
+"Jeśli chcesz sprawdzić, gdzie w dokumentacji znajduje się dany ciąg znaków "
+"przeznaczony do tłumaczenia, możesz zajrzeć do sekcji *informacje o ciągu "
+"znaków* (string information), a następnie wybrać *szczegóły* (details) po "
+"prawej stronie.\n"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "When translating, always preserve the original Markdown formatting — bold, italics, links, and shortcodes must appear in the translated string exactly as they do in the source.\n"
 msgstr ""
+"Podczas tłumaczenia zawsze zachowuj oryginalne formatowanie Markdown — "
+"pogrubienia, kursywy, linki oraz shortcode’y muszą znaleźć się w "
+"przetłumaczonym tekście dokładnie w takiej samej formie, jak w oryginale.\n"
 
 #. type: Title #
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "translating a specific section of the docs"
-msgstr ""
+msgstr "tłumaczenie poszczegółnych sekcji dokumentów"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "If you want to translate a specific page, you need to use Weblate's search function as there is no direct way of selecting e.g. \"translate filmic.md\". But if you either open \"all strings\" or \"untranslated strings\" and use the filter-search box at the top to look for the strings *location*: E.g. by entering `location:\"filmic\" or `location:translators-guide`. Here you can also search for specific strings like `\"You are welcome to help translate darktable's docs\"`. Note: If the searched string contains spaces use quotation marks. If the searched string contains markdown-formatting this needs to be included in the searched string exactly as well. \n"
 msgstr ""
+"Jeśli chcesz przetłumaczyć konkretną stronę, musisz skorzystać z funkcji "
+"wyszukiwania w serwisie Weblate, ponieważ nie ma bezpośredniego sposobu na "
+"wybranie np. pliku „filmic.md”. Możesz jednak otworzyć widok „wszystkie ciągi"
+"” (ang. *all strings*) lub „nieprzetłumaczone ciągi” (ang. *untranslated "
+"strings*) i użyć pola wyszukiwania/filtrowania u góry, aby wyszukać elementy "
+"według ich lokalizacji – na przykład wpisując `location:\"filmic\"` lub "
+"`location:translators-guide`. W ten sposób możesz również wyszukiwać "
+"konkretne fragmenty tekstu, na przykład: `\"You are welcome to help "
+"translate darktable's docs\"`. Uwaga: jeśli wyszukiwany ciąg zawiera spacje, "
+"należy ująć go w cudzysłów. Jeśli natomiast zawiera formatowanie typu "
+"Markdown, musi ono zostać uwzględnione w wyszukiwanym ciągu dokładnie w "
+"takiej samej postaci. \n"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "After translating a string you can click \"Save and continue\" to go through the translatable strings in order.\n"
 msgstr ""
+"Po przetłumaczeniu ciągu znaków możesz kliknąć „Zapisz i kontynuuj”, aby "
+"przechodzić przez kolejne elementy wymagające tłumaczenia.\n"
 
 #. type: Plain text
 #: content/contributing/translators-guide.md
 #, no-wrap
 msgid "It is helpful to open the page you are currently working on in a second window (e.g. using split view) to better see the context of the translatable strings. \n"
 msgstr ""
+"Warto otworzyć stronę, nad którą aktualnie pracujesz, w drugim oknie (na "
+"przykład korzystając z widoku podzielonego ekranu), aby lepiej widzieć "
+"kontekst tłumaczonych ciągów znaków. \n"
 
 #. type: Title #
 #: content/contributing/translators-guide.md
@@ -643,6 +742,13 @@ msgstr "anatomia modułu"
 #, no-wrap
 msgid "At the top of each processing module's page there is a collapsible \"Technical information\" section that needs special formatting and is supposed to exactly mirror the descriptions available as tooltips in darktable. All languages were seeded with the exact translations from darktables program code/translations with \"needs edit\" to ensure human oversight.\n"
 msgstr ""
+"Na górze strony każdego modułu przetwarzania znajduje się zwijana sekcja „"
+"Informacje techniczne”, która wymaga specjalnego formatowania i powinna "
+"dokładnie odzwierciedlać opisy dostępne w programie darktable w formie "
+"podpowiedzi (tooltipów). Dla wszystkich wersji językowych wprowadzono "
+"tłumaczenia pobrane bezpośrednio z kodu źródłowego programu darktable, "
+"oznaczając je jednocześnie jako wymagające weryfikacji („do poprawy”), aby "
+"zapewnić nadzór ze strony człowieka.\n"
 
 #. type: Title #
 #: content/contributing/translators-guide.md
@@ -656,12 +762,22 @@ msgstr "dostrajanie wydajności"
 #, no-wrap
 msgid "Translations made on Weblate are committed to the public dtdocs Git repository under the name and e-mail address configured in your Weblate account. If you don't want your e-mail address to be published, go to your [account settings](https://hosted.weblate.org/accounts/profile/) choose a private address under Commit e-mail (and optionally Commit name). This only affects future commits; already published commits cannot be changed. Note that using a private address means your contributions may no longer be linked to your GitHub profile.\n"
 msgstr ""
+"Tłumaczenia wykonane w serwisie Weblate są zatwierdzane (commitowane) w "
+"publicznym repozytorium Git „dtdocs” z użyciem imienia i nazwiska oraz "
+"adresu e-mail skonfigurowanych w Twoim koncie Weblate. Jeśli nie chcesz, aby "
+"Twój adres e-mail został upubliczniony, przejdź do [ustawień swojego konta]"
+"(https://hosted.weblate.org/accounts/profile/) i w sekcji dotyczącej danych "
+"dla commitów („Commit e-mail” oraz opcjonalnie „Commit name”) wybierz adres "
+"prywatny. Zmiana ta dotyczy tylko przyszłych commitów; te, które zostały już "
+"opublikowane, nie mogą zostać zmienione. Pamiętaj, że użycie prywatnego "
+"adresu e-mail może spowodować, iż Twój wkład w projekt przestanie być "
+"powiązany z Twoim profilem w serwisie GitHub.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/contributing/development-deployment.md
 #, no-wrap
 msgid "development & deployment"
-msgstr ""
+msgstr "tworzenie i wdrażanie"
 
 #. type: Plain text
 #: content/contributing/development-deployment.md
@@ -1182,7 +1298,10 @@ msgstr "Klawisze pojedynczych liter oznaczaj małymi literami (pozwala to np. un
 #: content/contributing/styles-conventions.md
 #, no-wrap
 msgid "Reference mouse actions using lower case, with multiple words joined by a hyphen (scroll, click, single-click, double-click, right-click)\n"
-msgstr "Odwołuj się do działań myszy, używając małych liter i wielu słów połączonych łącznikiem (rolka, klik, pojedyncze kliknięcie, podwójne kliknięcie, kliknięcie PPM)\n"
+msgstr ""
+"Odwołuj się do działań myszy, używając małych liter i wielu słów połączonych "
+"łącznikiem (rolka, klik, pojedyncze kliknięcie, podwójne kliknięcie, "
+"kliknięcie ppm)\n"
 
 #. type: Bullet: '- '
 #: content/contributing/styles-conventions.md
@@ -1479,10 +1598,9 @@ msgstr ""
 
 #. type: Title #
 #: content/contributing/workflow.md
-#, fuzzy, no-wrap
-#| msgid "CAT tab workflow"
+#, no-wrap
 msgid "The documentation workflow"
-msgstr "praca z kartą CAT"
+msgstr "Tworzenie dokumentacji"
 
 #. type: Title ##
 #: content/contributing/workflow.md
@@ -2433,20 +2551,22 @@ msgid ""
 ": Hold down the left mouse button and drag to move the lighttable around and navigate through your collection.\n"
 msgstr ""
 "nawigacja\n"
-": Przytrzymaj i przeciągnij LPM, aby poruszać się po stole podświetlanym i nawigować po kolekcji.\n"
+": Przytrzymaj i przeciągnij lpm, aby poruszać się po stole podświetlanym i "
+"nawigować po kolekcji.\n"
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/zoomable-lighttable.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "select\n"
-#| ": As with the filemanager mode, you can select the image under the pointer by clicking on its thumbnail or by pressing Enter. A range of images can be selected by clicking on the first image and then Shift+clicking on the last one. Images can be added to or removed from a selection by Ctrl+clicking on their thumbnails or by pressing Spacebar.\n"
+#, no-wrap
 msgid ""
 "select\n"
 ": As with the filemanager mode, you can select the image under the pointer by clicking on its thumbnail or by pressing Enter. To select a range of images, click on the first image and then Shift+click on the last one. To add or remove images in a selection, Ctrl+click on a thumbnail or hover over a thumbnail and press Spacebar.\n"
 msgstr ""
 "wybór\n"
-": Podobnie jak w trybie menedżera plików, zdjęcie pod kursorem wybierasz kliknięciem na miniaturce bądź naciskając Enter. Kilka sąsiadujących zdjęć możesz wybrać, klikając na pierwszym zdjęciu, a następnie Shift+LPM na ostatnim z nich. Możesz także dodawać bądź usuwać zdjęcia z grupy wybranych poprzez Ctrl+LPM lub wciśnięcie spacji.\n"
+": Podobnie jak w trybie menedżera plików, zdjęcie pod kursorem wybierasz "
+"kliknięciem na miniaturce bądź naciskając Enter. Kilka sąsiadujących zdjęć "
+"możesz wybrać, klikając na pierwszym zdjęciu, a następnie Shift+lpm na "
+"ostatnim z nich. Możesz także dodawać bądź usuwać zdjęcia z grupy wybranych "
+"poprzez Ctrl+lpm lub wciśnięcie spacji.\n"
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/zoomable-lighttable.md
@@ -2554,9 +2674,13 @@ msgid ""
 ": By default, zooming and panning are synchronized between all visible images. If you want to zoom or pan only a specific image, add the Shift modifier to the above actions.\n"
 msgstr ""
 "powiększenie\n"
-": W trybie selektywnym możesz powiększać zdjęcia (do 100%), trzymając Ctrl podczas przewijania rolką myszy.\n"
-": Pomiędzy powiększonymi zdjęciami przemieszczasz się poprzez LPM+przeciągnięcie.\n"
-": Domyślnie powiększenie i przemieszczanie się działają na wszystkie widoczne zdjęcia. Jeśli chcesz wykonać którąś z tych czynności dla jednego zdjęcia, do powyższych kombinacji klawiszy dodaj Shift.\n"
+": W trybie selektywnym możesz powiększać zdjęcia (do 100%), trzymając Ctrl "
+"podczas przewijania rolką myszy.\n"
+": Pomiędzy powiększonymi zdjęciami przemieszczasz się poprzez "
+"lpm+przeciągnięcie.\n"
+": Domyślnie powiększenie i przemieszczanie się działają na wszystkie "
+"widoczne zdjęcia. Jeśli chcesz wykonać którąś z tych czynności dla jednego "
+"zdjęcia, do powyższych kombinacji klawiszy dodaj Shift.\n"
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/culling.md
@@ -2932,7 +3056,13 @@ msgstr ""
 msgid ""
 "Low memory\n"
 ": In the rare event that darktable runs out of memory while generating a thumbnail, it will warn you and display the broken-file-icon. This can happen if darktable is run with sub-optimal settings, especially on a 32-bit system. See [memory & performance tuning](../../../special-topics/mem-performance.md) for more information.\n"
-msgstr "_Mało pamięci_: Jeśli darktable brakuje pamięci podczas generowania miniatur, zgłosi ostrzeżenie i wyświetli czaszkę. Może się to stać, kiedy pracuje z nieoptymalnymi ustawieniami, szczególnie na systemach 32-bitowych. Zob. również [pamięć](../../../special-topics/memory.md).\n"
+msgstr ""
+"Mało pamięci\n"
+"Jeśli darktable brakuje pamięci podczas generowania miniatur, zgłosi "
+"ostrzeżenie i wyświetli ikonę broken-file-icon. Może się to stać, kiedy "
+"pracuje z nieoptymalnymi ustawieniami, szczególnie na systemach 32-bitowych. "
+"Zob. również [pamięć i tuning wydajności](../../../special-topics/mem-"
+"performance.md).\n"
 
 #. type: Title #
 #: content/lighttable/digital-asset-management/thumbnails.md
@@ -6272,9 +6402,18 @@ msgid ""
 ": - _rgb ratio_ is similar to _preserve color_ in [filmic rgb](./filmic-rgb.md). It maps the rgb triplet uniformly using the sigmoid curve, which preserves the spectral color of the pixel. Bright colorful pixels are desaturated along spectral lines as they would otherwise end up outside the display gamut.\n"
 msgstr ""
 "przetwarzanie koloru\n"
-": Tryb używany do mapowania wartości pikseli ze sceny do przestrzeni wyświetlania.\n"
-": - Tryb _na kanał_ stosuje sigmoidę do każdego kanału RGB oddzielnie, wpływając na luminancję, nasycenie i odcień. Odcień można opcjonalnie zachować za pomocą opcji _ochrona odcieni_ (poniżej). Tryb ten jest zgodny z zachowaniem warstw kolorów w filmie analogowym i bardzo dobrze radzi sobie z płynnym przejściem do jasnych obszarów.\n"
-": - _proporcje czerwony / zielony / niebieski_ jest podobny do _zachowania koloru_ w [krzywej filmowej rgb](./filmic-rgb.md). Odwzorowuje triadę rgb równomiernie za pomocą sigmoidy która zachowuje widmowy kolor piksela. Jasne, kolorowe piksele są desaturowane wzdłuż linii widmowych, ponieważ w przeciwnym razie znalazłyby się poza gamutem wyświetlacza.\n"
+": Tryb używany do mapowania wartości pikseli ze sceny do przestrzeni "
+"wyświetlania.\n"
+": - Tryb _na kanał_ stosuje sigmoidę do każdego kanału rgb oddzielnie, "
+"wpływając na luminancję, nasycenie i odcień. Odcień można opcjonalnie "
+"zachować za pomocą opcji _ochrona odcieni_ (poniżej). Tryb ten jest zgodny z "
+"zachowaniem warstw kolorów w filmie analogowym i bardzo dobrze radzi sobie z "
+"płynnym przejściem do jasnych obszarów.\n"
+": - _proporcje czerwony / zielony / niebieski_ jest podobny do _zachowania "
+"koloru_ w [krzywej filmowej rgb](./filmic-rgb.md). Odwzorowuje triadę rgb "
+"równomiernie za pomocą sigmoidy która zachowuje widmowy kolor piksela. "
+"Jasne, kolorowe piksele są desaturowane wzdłuż linii widmowych, ponieważ w "
+"przeciwnym razie znalazłyby się poza gamutem wyświetlacza.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/sigmoid.md
@@ -6384,7 +6523,12 @@ msgstr ""
 #: content/module-reference/processing-modules/sigmoid.md
 #, no-wrap
 msgid "Bear in mind that unlike the [_rgb primaries_](./rgb-primaries.md) module, this is not a tool for creative color grading but rather a set of controls to provide a reasonable starting point for further edits. The effect of these adjustments is not the same as the rgb primaries module even though the interface looks similar.\n"
-msgstr "Należy pamiętać, że w przeciwieństwie do modułu [_barw podstawowych rgb_](./rgb-primaries.md), nie jest to narzędzie do kreatywnej gradacji kolorów, ale raczej zestaw elementów sterujących, zapewniających rozsądny punkt wyjścia do dalszych edycji. Efekt tych modyfikacji nie jest taki sam, jak w przypadku modułu barw podstawowych RGB, mimo że interfejs wygląda podobnie.\n"
+msgstr ""
+"Należy pamiętać, że w przeciwieństwie do modułu [_barw podstawowych rgb_](./"
+"rgb-primaries.md), nie jest to narzędzie do kreatywnej gradacji kolorów, ale "
+"raczej zestaw elementów sterujących, zapewniających rozsądny punkt wyjścia "
+"do dalszych edycji. Efekt tych modyfikacji nie jest taki sam, jak w "
+"przypadku modułu barw podstawowych rgb, mimo że interfejs wygląda podobnie.\n"
 
 #. type: Title ##
 #: content/module-reference/processing-modules/local-contrast.md
@@ -8427,7 +8571,9 @@ msgstr "mnożenie macierzy RGB"
 #: content/module-reference/processing-modules/channel-mixer.md
 #, no-wrap
 msgid "You can think of the _channel mixer_ as a type of matrix multiplication between a 3x3 matrix and the input [R G B] values.\n"
-msgstr "O _mikserze kanałów_ można myśleć jako o rodzaju mnożenia macierzy 3x3 z wartościami wejściowymi [RGB].\n"
+msgstr ""
+"O _mikserze kanałów_ można myśleć jako o rodzaju mnożenia macierzy 3x3 z "
+"wartościami wejściowymi [R G B].\n"
 
 #. type: Fenced code block
 #: content/module-reference/processing-modules/channel-mixer.md
@@ -8471,7 +8617,10 @@ msgstr "ustaw cel na _niebieski_, a następnie ustaw wartości Br, Bg i Bb za po
 #: content/module-reference/processing-modules/channel-mixer.md
 #, no-wrap
 msgid "By default, _channel mixer_ just copies the input [R G B] channels straight over to the matching output channels. This is equivalent to multiplying by the identity matrix:\n"
-msgstr "Domyślnie _mikser kanałów_ po prostu kopiuje kanały wejściowe [RGB] bezpośrednio do pasujących kanałów wyjściowych. Jest to równoważne mnożeniu przez macierz jednostkową:\n"
+msgstr ""
+"Domyślnie _mikser kanałów_ po prostu kopiuje kanały wejściowe [R G B] "
+"bezpośrednio do pasujących kanałów wyjściowych. Jest to równoważne mnożeniu "
+"przez macierz jednostkową:\n"
 
 #. type: Fenced code block
 #: content/module-reference/processing-modules/channel-mixer.md
@@ -8907,7 +9056,11 @@ msgstr "Punkt składa się z pojedynczego węzła oraz wektora siły.\n"
 #: content/module-reference/processing-modules/liquify.md
 #, no-wrap
 msgid "Click the point icon to activate the point tool and then click on the image to place it. Hold Ctrl while clicking on the point icon to add multiple points without having to click the icon again each time. Right-click to exit creation mode.\n"
-msgstr "Kliknij ikonę punktu, aby aktywować narzędzie punktu, a następnie kliknij obraz, aby go umieścić. Przytrzymaj klawisz Ctrl podczas klikania ikony punktu, aby dodać wiele punktów bez konieczności ponownego klikania ikony za każdym razem. Kliknij PPM, aby wyjść z trybu tworzenia.\n"
+msgstr ""
+"Kliknij ikonę punktu, aby aktywować narzędzie punktu, a następnie kliknij "
+"obraz, aby go umieścić. Przytrzymaj klawisz Ctrl podczas klikania ikony "
+"punktu, aby dodać wiele punktów bez konieczności ponownego klikania ikony za "
+"każdym razem. Kliknij ppm, aby wyjść z trybu tworzenia.\n"
 
 #. type: Title ##
 #: content/module-reference/processing-modules/liquify.md
@@ -9017,7 +9170,7 @@ msgstr "usuwanie punktów"
 #: content/module-reference/processing-modules/liquify.md
 #, no-wrap
 msgid "A point can be removed by right-clicking on the center of the node.\n"
-msgstr "Punkt może zostać usunięty poprzez PPM na środku węzła.\n"
+msgstr "Punkt może zostać usunięty poprzez ppm na środku węzła.\n"
 
 #. type: Title #
 #: content/module-reference/processing-modules/liquify.md
@@ -9035,13 +9188,21 @@ msgstr "Linie i krzywe to sekwencje punktów połączonych ze sobą liniami pros
 #: content/module-reference/processing-modules/liquify.md
 #, no-wrap
 msgid "Click the appropriate icon to activate the line or curve tool and then click on the image to place a sequence of points forming the path. Right-click anywhere when the last point has been placed in order to finish drawing the line/curve.\n"
-msgstr "Kliknij odpowiednią ikonę, aby aktywować narzędzie linii lub krzywej, a następnie kliknij zdjęcie, aby umieścić sekwencję punktów tworzących ścieżkę. Kliknij PPM w dowolnym miejscu po umieszczeniu ostatniego punktu, aby zakończyć rysowanie linii/krzywej.\n"
+msgstr ""
+"Kliknij odpowiednią ikonę, aby aktywować narzędzie linii lub krzywej, a "
+"następnie kliknij zdjęcie, aby umieścić sekwencję punktów tworzących "
+"ścieżkę. Kliknij ppm w dowolnym miejscu po umieszczeniu ostatniego punktu, "
+"aby zakończyć rysowanie linii/krzywej.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/liquify.md
 #, no-wrap
 msgid "Hold Ctrl while clicking on the line/curve icon to add multiple lines/curves without having to click the icon again each time. Right-click a second time to exit creation mode after the final line or curve has been completed.\n"
-msgstr "Przytrzymaj Ctrl podczas klikania ikony linii/krzywej, aby dodać wiele linii/krzywych bez konieczności ponownego klikania ikony za każdym razem. Kliknij PPM po raz drugi, aby wyjść z trybu tworzenia po ukończeniu ostatniej linii lub krzywej.\n"
+msgstr ""
+"Przytrzymaj Ctrl podczas klikania ikony linii/krzywej, aby dodać wiele linii/"
+"krzywych bez konieczności ponownego klikania ikony za każdym razem. Kliknij "
+"ppm po raz drugi, aby wyjść z trybu tworzenia po ukończeniu ostatniej linii "
+"lub krzywej.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/liquify.md
@@ -9067,13 +9228,17 @@ msgstr ""
 #: content/module-reference/processing-modules/liquify.md
 #, no-wrap
 msgid "Ctrl+click on a line or curve segment to add a new control point. Ctrl+right-click on the center of a node to remove a control point.\n"
-msgstr "Ctrl+kliknij na linii lub segmencie krzywej, aby dodać nowy punkt kontrolny. Ctrl+PPM na środku węzła, aby usunąć punkt kontrolny.\n"
+msgstr ""
+"Ctrl+kliknij na linii lub segmencie krzywej, aby dodać nowy punkt kontrolny. "
+"Ctrl+ppm na środku węzła, aby usunąć punkt kontrolny.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/liquify.md
 #, no-wrap
 msgid "Right-click on a segment to remove the shape completely. Ctrl+Alt+click on a segment to change that segment from a line to a curve and vice versa.\n"
-msgstr "Kliknij segment PPM, aby całkowicie usunąć kształt. Ctrl+Alt+LPM na segmencie, aby zmienić ten segment z linii na krzywą i odwrotnie.\n"
+msgstr ""
+"Kliknij segment ppm, aby całkowicie usunąć kształt. Ctrl+Alt+lpm na "
+"segmencie, aby zmienić ten segment z linii na krzywą i odwrotnie.\n"
 
 #. type: Title #
 #: content/module-reference/processing-modules/liquify.md
@@ -9137,7 +9302,11 @@ msgstr "przegląd i edycja węzłów"
 #: content/module-reference/processing-modules/liquify.md
 #, no-wrap
 msgid "Click the node tool icon to activate or deactivate the node edit tool. This displays all currently-defined distortion objects and their controls. Alternatively you can right-click on the image at any time for the same effect.\n"
-msgstr "Kliknij ikonę narzędzia węzła, aby aktywować lub deaktywować narzędzie edycji węzła. Wyświetla ono wszystkie aktualnie zdefiniowane obiekty zniekształceń i ich kontrolki. Alternatywnie możesz w dowolnym momencie kliknąć obraz PPM, aby uzyskać ten sam efekt.\n"
+msgstr ""
+"Kliknij ikonę narzędzia węzła, aby aktywować lub deaktywować narzędzie "
+"edycji węzła. Wyświetla ono wszystkie aktualnie zdefiniowane obiekty "
+"zniekształceń i ich kontrolki. Alternatywnie możesz w dowolnym momencie "
+"kliknąć obraz ppm, aby uzyskać ten sam efekt.\n"
 
 #. type: Title #
 #: content/module-reference/processing-modules/liquify.md
@@ -9692,7 +9861,10 @@ msgstr "wybierz zakładkę _B_, a następnie ustaw wartości Br, Bg oraz Bb przy
 #: content/module-reference/processing-modules/color-calibration.md
 #, no-wrap
 msgid "By default, the mixing function in _color calibration_ just copies the input [R G B] channels straight over to the matching output channels. This is equivalent to multiplying by the identity matrix:\n"
-msgstr "Domyślnie funkcja miksowania w _kalibracji kolorów_ po prostu kopiuje kanały wejściowe [RGB] bezpośrednio do pasujących kanałów wyjściowych. Jest to równoważne mnożeniu przez macierz jednostkową:\n"
+msgstr ""
+"Domyślnie funkcja miksowania w _kalibracji kolorów_ po prostu kopiuje kanały "
+"wejściowe [R G B] bezpośrednio do pasujących kanałów wyjściowych. Jest to "
+"równoważne mnożeniu przez macierz jednostkową:\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-calibration.md
@@ -11321,10 +11493,9 @@ msgstr ""
 
 #. type: Title ###
 #: content/module-reference/processing-modules/spektrafilm.md
-#, fuzzy, no-wrap
-#| msgid "raw black/white point"
+#, no-wrap
 msgid "black and white point"
-msgstr "punkt czerni/bieli RAW"
+msgstr "punkty czerni i bieli"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -11855,10 +12026,15 @@ msgstr "Podczas dostosowywania krzywych manipulacji pikselami czasami będzie tr
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-zones.md
-#, fuzzy, no-wrap
-#| msgid "If you click the left-hand color picker and choose a pixel in the image, you will see a dark vertical line showing where that pixel falls on the horizontal axis. If you Ctrl+click or right-click on the same color picker you can choose a rectangular area from the image -- the range of values represented within the selected rectangle will be shaded vertically, with a similar dark line showing the median value.\n"
+#, no-wrap
 msgid "If you click the left-hand picker and choose a pixel in the image, you will see a dark vertical line showing where that pixel falls on the horizontal axis. If you Ctrl+click or right-click on the same picker you can choose a rectangular area from the image -- the range of values represented within the selected rectangle will be shaded vertically, with a similar dark line showing the median value.\n"
-msgstr "Jeśli klikniesz próbnik kolorów po lewej stronie i wybierzesz piksel na obrazie, zobaczysz ciemną pionową linię wskazującą położenie tego piksela na osi poziomej. Jeśli naciśniesz Ctrl+LPM lub klikniesz PPM ten sam próbnik, możesz wybrać prostokątny obszar z obrazu — zakres wartości przedstawionych w wybranym prostokącie zostanie zacieniony w pionie, z podobną ciemną linią pokazującą wartość mediany.\n"
+msgstr ""
+"Jeśli klikniesz próbnik po lewej stronie i wybierzesz piksel na obrazie, "
+"zobaczysz ciemną pionową linię wskazującą położenie tego piksela na osi "
+"poziomej. Jeśli naciśniesz Ctrl+lpm lub klikniesz ppm ten sam próbnik, "
+"możesz wybrać prostokątny obszar z obrazu — zakres wartości przedstawionych "
+"w wybranym prostokącie zostanie zacieniony w pionie, z podobną ciemną linią "
+"pokazującą wartość mediany.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-zones.md
@@ -12047,7 +12223,10 @@ msgstr ": Jeśli chcesz zmienić źródłowy kolor wybranej łatki, możesz wybr
 #: content/module-reference/processing-modules/color-look-up-table.md
 #, no-wrap
 msgid ": Double-click a patch to reset it; Right-click a patch to delete it; Shift+click on empty space to add a new patch (with the currently picked color as the source).\n"
-msgstr ": Kliknij podwójnie na łatce, aby ją zresetować; kliknij PPM na łatce, żeby ją usunąć; Shift+LPM na pustym obszarze doda nową łatkę (z aktualnie wybranym kolorem jako źródłem).\n"
+msgstr ""
+": Kliknij podwójnie na łatce, aby ją zresetować; kliknij ppm na łatce, żeby "
+"ją usunąć; Shift+lpm na pustym obszarze doda nową łatkę (z aktualnie "
+"wybranym kolorem jako źródłem).\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/module-reference/processing-modules/unbreak-input-profile.md
@@ -12330,10 +12509,14 @@ msgstr "Moduł jest bardzo podobny do modułu [_krzywej tonalnej_](./tone-curve.
 
 #. type: Plain text
 #: content/module-reference/processing-modules/rgb-curve.md
-#, fuzzy, no-wrap
-#| msgid "Activate the color picker on the left to show the picked values in the graph (Ctrl+click or right-click to use the picker in area mode). Numerical (Lab) values of the input and output (see below) at the selected spot or area are shown at the top left of the widget.\n"
+#, no-wrap
 msgid "Activate the [picker](../../darkroom/processing-modules/module-controls.md#pickers) on the left to show the picked values in the graph (Ctrl+click or right-click to use the picker in area mode). Numerical (Lab) values of the input and output (see below) at the selected spot or area are shown at the top left of the widget.\n"
-msgstr "Aktywuj próbnik po lewej stronie, aby wyświetlić wybrane wartości na wykresie (Ctrl+LPM lub PPM, aby użyć selektora w trybie obszaru). Wartości liczbowe (Lab) wejścia i wyjścia (patrz poniżej) w wybranym miejscu lub obszarze są wyświetlane w lewym górnym rogu widżetu.\n"
+msgstr ""
+"Aktywuj [próbnik](../../darkroom/processing-modules/module-"
+"controls.md#pickers) po lewej stronie, aby wyświetlić wybrane wartości na "
+"wykresie (Ctrl+lpm lub ppm, aby użyć selektora w trybie obszaru). Wartości "
+"liczbowe (Lab) wejścia i wyjścia (patrz poniżej) w wybranym miejscu lub "
+"obszarze są wyświetlane w lewym górnym rogu widżetu.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/rgb-curve.md
@@ -12398,7 +12581,7 @@ msgid ""
 ": simulate an optical graduated neutral density filter.\n"
 msgstr ""
 "opis\n"
-": symuluje połówkowy filtr szary (ND).\n"
+": symuluje połówkowy filtr szary (filtr nd).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/graduated-density.md
@@ -13267,7 +13450,12 @@ msgstr "Pasek stref jest podzielony poziomo, przy czym dolna część pokazuje s
 #: content/module-reference/processing-modules/zone-system.md
 #, no-wrap
 msgid "Shifting a control point proportionally expands the zones on one side and compresses the zones on the other side of that point. All pre-existing control points stay in place, effectively preventing changes to the zones beyond the next control point. Use right click to remove a control point. \n"
-msgstr "Przesunięcie punktu kontrolnego proporcjonalnie rozszerza strefy po jednej stronie i kompresuje strefy po drugiej stronie tego punktu. Wszystkie istniejące wcześniej punkty kontrolne pozostają na miejscu, skutecznie zapobiegając zmianom w strefach poza następnym punktem kontrolnym. Kliknij PPM, aby usunąć punkt kontrolny. \n"
+msgstr ""
+"Przesunięcie punktu kontrolnego proporcjonalnie rozszerza strefy po jednej "
+"stronie i kompresuje strefy po drugiej stronie tego punktu. Wszystkie "
+"istniejące wcześniej punkty kontrolne pozostają na miejscu, skutecznie "
+"zapobiegając zmianom w strefach poza następnym punktem kontrolnym. Kliknij "
+"ppm, aby usunąć punkt kontrolny. \n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/zone-system.md
@@ -13645,7 +13833,7 @@ msgstr "Jeśli chcesz przesunąć lub powiększyć część obrazu pokazaną w w
 #: content/module-reference/processing-modules/raw-black-white-point.md
 #, no-wrap
 msgid "raw black/white point"
-msgstr "punkt czerni/bieli RAW"
+msgstr "punkt czerni/bieli raw"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/raw-black-white-point.md
@@ -14386,13 +14574,21 @@ msgstr "Ponieważ większość zastosowań tego modułu to obrót zdjęcia, kont
 #: content/module-reference/processing-modules/rotate-perspective.md
 #, no-wrap
 msgid "While the module is active (and none of the structure buttons are selected) you can right-click and drag anywhere on the image to define a horizontal or vertical line. This will cause the rotation parameter to be automatically adjusted to make the drawn line horizontal/vertical with respect to the image frame.\n"
-msgstr "Gdy moduł jest aktywny (i żaden z przycisków struktury nie jest zaznaczony), możesz kliknąć PPM i przeciągnąć w dowolne miejsce obrazu, aby zdefiniować linię poziomą lub pionową. Spowoduje to, że parametr obrotu zostanie automatycznie dostosowany tak, aby narysowana linia była pozioma/pionowa względem ramki zdjęcia.\n"
+msgstr ""
+"Gdy moduł jest aktywny (i żaden z przycisków struktury nie jest zaznaczony), "
+"możesz kliknąć ppm i przeciągnąć w dowolne miejsce obrazu, aby zdefiniować "
+"linię poziomą lub pionową. Spowoduje to, że parametr obrotu zostanie "
+"automatycznie dostosowany tak, aby narysowana linia była pozioma/pionowa "
+"względem ramki zdjęcia.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/rotate-perspective.md
 #, no-wrap
 msgid "**Note**: This functionality (right-click and drag to set horizontal/vertical) is also available when the module is inactive, as long as no other function (e.g. drawn mask creation) claims the right-hand mouse button.\n"
-msgstr "**Uwaga**: Ta funkcjonalność (kliknij PPM i przeciągnij, aby ustawić poziom/pion) jest dostępna także wtedy, gdy moduł jest nieaktywny, o ile żadna inna funkcja (np. tworzenie rysowanej maski) nie zajmuje PPM.\n"
+msgstr ""
+"**Uwaga**: Ta funkcjonalność (kliknij ppm i przeciągnij, aby ustawić poziom/"
+"pion) jest dostępna także wtedy, gdy moduł jest nieaktywny, o ile żadna inna "
+"funkcja (np. tworzenie rysowanej maski) nie zajmuje ppm.\n"
 
 #. type: Title #
 #: content/module-reference/processing-modules/rotate-perspective.md
@@ -14414,10 +14610,20 @@ msgstr "ręczne rysowanie linii struktury"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/rotate-perspective.md
-#, fuzzy, no-wrap
-#| msgid "Click on the ![draw-structure-lines-icon](./rotate-perspective/icon-draw-structure-lines.png#icon) icon to enable line drawing mode and then click-and-drag on the image to draw lines that you wish to become horizontal or vertical. The module will automatically detect whether the lines are horizontal or vertical and color them green or blue, respectively. Draw as many lines as you wish (the more lines, the better the fit mechanism will work) and then click on one of the \"fit\" icons to complete the process. You can re-enter this mode to edit your drawn lines at any time. Edit a line by clicking and dragging on the line or the end nodes, and right-click a line to delete it. Once you are happy with your changes, re-select a \"fit\" icon to complete the process.\n"
+#, no-wrap
 msgid "Click on the ![draw structure lines](./rotate-perspective/icon-draw-structure-lines.png#icon) icon to enable line drawing mode and then click-and-drag on the image to draw lines that you wish to become horizontal or vertical. The module will automatically detect whether the lines are horizontal or vertical and color them green or blue, respectively. Draw as many lines as you wish (the more lines, the better the fit mechanism will work) and then click on one of the \"fit\" icons to complete the process. You can re-enter this mode to edit your drawn lines at any time. Edit a line by clicking and dragging on the line or the end nodes, and right-click a line to delete it. Once you are happy with your changes, re-select a \"fit\" icon to complete the process.\n"
-msgstr "Kliknij ikonę ![draw-structure-lines-icon](./rotate-perspective/icon-draw-structure-lines.png#icon), aby włączyć tryb rysowania linii, a następnie kliknij i przeciągnij obraz, aby narysować linie, które chcesz ustawić w poziomie lub w pionie. Moduł automatycznie wykryje, czy linie są poziome czy pionowe i pokoloruje je odpowiednio na zielono lub niebiesko. Narysuj tyle linii, ile chcesz (im więcej linii, tym lepiej zadziała mechanizm dopasowania), a następnie kliknij jedną z ikon „dopasowania”, aby zakończyć proces. Możesz ponownie wejść w ten tryb, aby edytować narysowane linie w dowolnym momencie. Edytuj linię, klikając i przeciągając linię lub węzły końcowe, bądź też kliknij linię PPM, aby ją usunąć. Gdy będziesz zadowolony ze zmian, ponownie wybierz ikonę „dopasowania”, aby zakończyć proces.\n"
+msgstr ""
+"Kliknij ikonę ![draw structure lines](./rotate-perspective/icon-draw-"
+"structure-lines.png#icon), aby włączyć tryb rysowania linii, a następnie "
+"kliknij i przeciągnij obraz, aby narysować linie, które chcesz ustawić w "
+"poziomie lub w pionie. Moduł automatycznie wykryje, czy linie są poziome czy "
+"pionowe i pokoloruje je odpowiednio na zielono lub niebiesko. Narysuj tyle "
+"linii, ile chcesz (im więcej linii, tym lepiej zadziała mechanizm "
+"dopasowania), a następnie kliknij jedną z ikon „dopasowania”, aby zakończyć "
+"proces. Możesz ponownie wejść w ten tryb, aby edytować narysowane linie w "
+"dowolnym momencie. Edytuj linię, klikając i przeciągając linię lub węzły "
+"końcowe, bądź też kliknij linię ppm, aby ją usunąć. Gdy będziesz zadowolony "
+"ze zmian, ponownie wybierz ikonę „dopasowania”, aby zakończyć proces.\n"
 
 #. type: Title ###
 #: content/module-reference/processing-modules/rotate-perspective.md
@@ -21704,14 +21910,9 @@ msgstr ""
 
 #. type: Bullet: '1.   '
 #: content/module-reference/processing-modules/agx.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "contrast\n"
-#| ": The contrast\n"
+#, no-wrap
 msgid "Set the _contrast_.\n"
-msgstr ""
-"kontrast\n"
-": Kontrast\n"
+msgstr "Ustaw _kontrast_.\n"
 
 #. type: Bullet: '1.   '
 #: content/module-reference/processing-modules/agx.md
@@ -21888,25 +22089,15 @@ msgstr ""
 
 #. type: Bullet: '    - '
 #: content/module-reference/processing-modules/agx.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "brightness\n"
-#| ": The brightness\n"
+#, no-wrap
 msgid "then the _brightness_\n"
-msgstr ""
-"jasność\n"
-": Jasność\n"
+msgstr "następnie _jasność_,\n"
 
 #. type: Bullet: '    - '
 #: content/module-reference/processing-modules/agx.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "saturation\n"
-#| ": The saturation\n"
+#, no-wrap
 msgid "finally the _saturation_\n"
-msgstr ""
-"nasycenie\n"
-": Nasycenie\n"
+msgstr "a na końcu _nasycenie_\n"
 
 #. type: Bullet: '1. '
 #: content/module-reference/processing-modules/agx.md
@@ -22114,12 +22305,16 @@ msgstr ""
 
 #. type: Plain text
 #: content/module-reference/processing-modules/highlight-reconstruction.md
-#, fuzzy, no-wrap
-#| msgid ": Click the icon beside the slider to visualise what areas of the image are considered to be clipped (the clipping mask). If the clipping mask does not match the [RAW overexposed warning](../utility-modules/darkroom/raw-overexposed.md), you may need to correct this value.\n"
+#, no-wrap
 msgid ""
 "clipping mask\n"
 ": Click the icon beside the slider to visualise what areas of the image are considered to be clipped (the clipping mask). If the clipping mask does not match the [RAW overexposed warning](../utility-modules/darkroom/raw-overexposed.md), you may need to correct the threshold value.\n"
-msgstr ": Kliknij ikonę obok suwaka, aby zobaczyć, które obszary obrazu są uważane za przycięte (maska przycinająca). Jeśli maska przycinająca nie pasuje do [ostrzeżenia o prześwietleniu RAW](../utility-modules/darkroom/raw-overexposed.md), może być konieczne skorygowanie tej wartości.\n"
+msgstr ""
+"maska przycinania\n"
+": Kliknij ikonę obok suwaka, aby zobaczyć, które obszary obrazu są uważane "
+"za przycięte (maska przycinająca). Jeśli maska przycinająca nie pasuje do "
+"[ostrzeżenia o prześwietleniu RAW](../utility-modules/darkroom/raw-"
+"overexposed.md), może być konieczne skorygowanie tej wartości.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/highlight-reconstruction.md
@@ -28712,16 +28907,14 @@ msgstr ""
 
 #. type: Bullet: '-   '
 #: content/module-reference/utility-modules/shared/geotagging.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "Two problems may occur during this process:\n"
-#| "- In contrast to GPS devices, most cameras don't record the time accurately.\n"
-#| "- The time stored in the Exif data does not include the time zone. Most people set their camera to local time, whereas GPS devices store the time in the UTC (Universal Time, Coordinated, i.e. Greenwich (London)) time zone. If the time zones of the camera and GPX file differ, than the related location will be wrong.\n"
+#, no-wrap
 msgid "The time stored in the Exif data does not include the time zone. Most people set their camera to local time, whereas GPS devices store the time in the UTC (Universal Time, Coordinated, i.e. Greenwich (London)) time zone. If the time zones of the camera and GPX file differ, than the related location will be wrong.\n"
 msgstr ""
-"Podczas tego procesu mogą wystąpić dwa problemy:\n"
-"- W przeciwieństwie do urządzeń GPS, większość aparatów nie rejestruje dokładnie czasu.\n"
-"- Czas przechowywany w danych Exif nie obejmuje strefy czasowej. Większość ludzi ustawia swój aparat na czas lokalny, podczas gdy urządzenia GPS przechowują czas w strefie czasowej UTC (Universal Time, Coordinated, tj. Greenwich (Londyn)). Jeśli strefy czasowe aparatu i pliku GPX różnią się, to powiązana lokalizacja będzie nieprawidłowa.\n"
+"Czas przechowywany w danych Exif nie obejmuje strefy czasowej. Większość "
+"ludzi ustawia swój aparat na czas lokalny, podczas gdy urządzenia GPS "
+"przechowują czas w strefie czasowej UTC (Universal Time, Coordinated, tj. "
+"Greenwich (Londyn)). Jeśli strefy czasowe aparatu i pliku GPX różnią się, to "
+"powiązana lokalizacja będzie nieprawidłowa.\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/shared/geotagging.md
@@ -34463,14 +34656,9 @@ msgstr ""
 
 #. type: Bullet: '5. '
 #: content/darkroom/masking-and-blending/masks/layout-presets.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "remove\n"
-#| ": Remove the current preset (user-defined presets only).\n"
+#, no-wrap
 msgid "delete (user defined presets only)\n"
-msgstr ""
-"usuń\n"
-": Usuwa bieżący preset (tylko presety użytkownika).\n"
+msgstr "usuń (tylko presety użytkownika)\n"
 
 #. type: Plain text
 #: content/darkroom/masking-and-blending/masks/layout-presets.md
@@ -40546,12 +40734,20 @@ msgstr "Możesz przypisać dowolną liczbę skrótów w jednej sesji mapowania, 
 
 #. type: Plain text
 #: content/preferences-settings/shortcuts.md
-#, fuzzy, no-wrap
-#| msgid "Left-click on a mappable widget to open the shortcut mapping screen for that widget (see below). Left-click anywhere else on the screen to open the shortcut mapping screen, expanded (where possible) based on the part of the screen you have clicked on. This screen can be used to alter the action assigned to a shortcut and to configure shortcuts for non-visual actions. Entering the shortcut mapping screen exits visual shortcut mapping mode.\n"
+#, no-wrap
 msgid ""
 "**To explore already defined shortcuts:**\n"
 "Left-click on a mappable widget to open the shortcut mapping screen for that widget (see below). Left-click anywhere else on the screen to open the shortcut mapping screen, expanded (where possible) based on the part of the screen you have clicked on. This screen can be used to alter the action assigned to a shortcut and to configure shortcuts for non-visual actions. Entering the shortcut mapping screen exits visual shortcut mapping mode.\n"
-msgstr "Kliknij lewym przyciskiem myszy mapowalny widżet, aby otworzyć ekran mapowania skrótów dla tego widżetu (patrz poniżej). Kliknij lewym przyciskiem myszy w dowolnym innym miejscu ekranu, aby otworzyć ekran mapowania skrótów, rozwinięty (jeśli to możliwe) na podstawie klikniętej części ekranu. Ten ekran może być używany do zmiany akcji przypisanej do skrótu oraz do konfigurowania skrótów dla akcji niewizualnych. Wejście do ekranu mapowania skrótów powoduje wyjście z trybu wizualnego mapowania skrótów.\n"
+msgstr ""
+"**Przeglądanie zdefiniowanych skrótów klawiszowych:**\n"
+"Kliknij lewym przyciskiem myszy mapowalny widżet, aby otworzyć ekran "
+"mapowania skrótów dla tego widżetu (patrz poniżej). Kliknij lewym "
+"przyciskiem myszy w dowolnym innym miejscu ekranu, aby otworzyć ekran "
+"mapowania skrótów, rozwinięty (jeśli to możliwe) na podstawie klikniętej "
+"części ekranu. Ten ekran może być używany do zmiany akcji przypisanej do "
+"skrótu oraz do konfigurowania skrótów dla akcji niewizualnych. Wejście do "
+"ekranu mapowania skrótów powoduje wyjście z trybu wizualnego mapowania "
+"skrótów.\n"
 
 #. type: Plain text
 #: content/preferences-settings/shortcuts.md
@@ -40593,12 +40789,15 @@ msgstr "Górny panel ekranu mapowania skrótów pokazuje listę dostępnych wid�
 
 #. type: Plain text
 #: content/preferences-settings/shortcuts.md
-#, fuzzy, no-wrap
-#| msgid "The top panel of the shortcut mapping screen shows a list of available UI widgets/actions and the bottom panel shows the shortcuts currently assigned to them. You can search the top and bottom panels using the text entry boxes at the bottom of the screen (use the up/down arrow keys to navigate between matches).\n"
+#, no-wrap
 msgid ""
 "**Note:**\n"
 "You can search the top and bottom panels using the text entry boxes at the bottom of the screen, and use the up/down arrow keys to navigate between matches. \n"
-msgstr "Górny panel ekranu mapowania skrótów pokazuje listę dostępnych widżetów/akcji interfejsu użytkownika, a dolny panel pokazuje aktualnie przypisane do nich skróty. Możesz przeszukiwać górny i dolny panel, korzystając z pól do wprowadzania tekstu u dołu ekranu (użyj klawiszy strzałek w górę/w dół, aby poruszać się między pasującymi pozycjami).\n"
+msgstr ""
+"**Uwaga:**\n"
+"Możesz przeszukiwać górny i dolny panel, korzystając z pól do wprowadzania "
+"tekstu u dołu ekranu (użyj klawiszy strzałek w górę/w dół, aby poruszać się "
+"między pasującymi pozycjami). \n"
 
 #. type: Plain text
 #: content/preferences-settings/shortcuts.md
@@ -40695,12 +40894,15 @@ msgstr "Poniżej znajduje się lista niektórych akcji, do których można przyp
 
 #. type: Plain text
 #: content/preferences-settings/shortcuts.md
-#, fuzzy, no-wrap
-#| msgid "Note that it is possible to assign a number of actions that have no effect. For example, all sliders include a _button_ element, regardless of whether such a button is actually present alongside a given slider.\n"
+#, no-wrap
 msgid ""
 "**Note:**\n"
 "Some actions may have no effect. For example, all sliders include a _button_ element, regardless of whether such a button is actually present alongside a given slider.\n"
-msgstr "Zwróć uwagę, że możliwe jest przypisanie wielu akcji, które nie mają żadnego efektu. Na przykład wszystkie suwaki zawierają element _button_, niezależnie od tego, czy taki przycisk faktycznie znajduje się obok danego suwaka.\n"
+msgstr ""
+"**Uwaga:**\n"
+"Niektóre akcje nie przyniosą efektu. Przykładowo wszystkie suwaki zawierają "
+"element _button_, niezależnie od tego, czy taki przycisk faktycznie znajduje "
+"się obok danego suwaka.\n"
 
 #. type: Title ##
 #: content/preferences-settings/shortcuts.md
@@ -43928,7 +44130,16 @@ msgstr "Każdy moduł zajmuje określone miejsce w kolejce przetwarzania, które
 msgid ""
 "- up to [_demosaic_](../../module-reference/processing-modules/demosaic.md)\n"
 ": The raw image information does not yet constitute an \"image\" but merely \"data\" about the light captured by the camera. Each pixel carries a single intensity for one primary color, and camera primaries are very different from primaries used in models of human vision. Bear in mind that some of the modules in this part of the pipe can also act on non-raw input images in RGB format (with full information on all three color channels).\n"
-msgstr "- do [_demozaikowania_](../../module-reference/processing-modules/demosaic.md): Surowe informacje o obrazie nie stanowią jeszcze „obrazu”, a jedynie „dane” o świetle uchwyconym przez kamerę. Każdy piksel ma jedną intensywność dla jednego koloru podstawowego, a barwy podstawowe aparatu bardzo różnią się od barw podstawowych, używanych w modelach ludzkiego wzroku. Należy pamiętać, że niektóre moduły w tej części kolejki mogą również działać na niesurowych obrazach wejściowych w formacie RGB (z pełną informacją o wszystkich trzech kanałach kolorów).\n"
+msgstr ""
+"- do [_demozaikowania_](../../module-reference/processing-modules/"
+"demosaic.md)\n"
+": Surowe informacje o obrazie nie stanowią jeszcze „obrazu”, a jedynie „dane"
+"” o świetle uchwyconym przez kamerę. Każdy piksel ma jedną intensywność dla "
+"jednego koloru podstawowego, a barwy podstawowe aparatu bardzo różnią się od "
+"barw podstawowych, używanych w modelach ludzkiego wzroku. Należy pamiętać, "
+"że niektóre moduły w tej części kolejki mogą również działać na niesurowych "
+"obrazach wejściowych w formacie RGB (z pełną informacją o wszystkich trzech "
+"kanałach kolorów).\n"
 
 #. type: Plain text
 #: content/special-topics/color-pipeline/color-spaces.md
@@ -43940,14 +44151,19 @@ msgstr "- pomiędzy [_demozaikowaniem_](../../module-reference/processing-module
 
 #. type: Plain text
 #: content/special-topics/color-pipeline/color-spaces.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "- between [_input color profile_](../../module-reference/processing-modules/input-color-profile.md) and [_output color profile_](../../module-reference/processing-modules/output-color-profile.md)\n"
-#| ": Image is in the color space defined by the selected working profile (linear Rec2020 RGB by default). As darktable processes images in 4x32-bit floating point buffers, we can handle large working color spaces without risking banding or tonal breaks.\n"
+#, no-wrap
 msgid ""
 "- between [_input color profile_](../../module-reference/processing-modules/input-color-profile.md) and [_output color profile_](../../module-reference/processing-modules/output-color-profile.md)\n"
 ": Image is in the color space defined by the selected working profile (linear Rec. 2020 RGB by default). As darktable processes images in 4x32-bit floating point buffers, we can handle large working color spaces without risking banding or tonal breaks.\n"
-msgstr "- pomiędzy [_profilem koloru wejściowego_](../../module-reference/processing-modules/input-color-profile.md) a [_profilem koloru wyjściowego_](../../module-reference/processing-modules/output-color-profile.md): Obraz przetwarzany jest w przestrzeni kolorów, zdefiniowanej przez wybrany profil roboczy (domyślnie liniowy Rec2020 RGB). Ponieważ darktable przetwarza obrazy w 4x32-bitowych buforach zmiennoprzecinkowych, możemy obsługiwać duże robocze przestrzenie kolorów bez ryzyka powstawania pasm lub przerw tonalnych.\n"
+msgstr ""
+"- pomiędzy [_profilem koloru wejściowego_](../../module-reference/processing-"
+"modules/input-color-profile.md) a [_profilem koloru wyjściowego_](../../"
+"module-reference/processing-modules/output-color-profile.md)\n"
+": Obraz przetwarzany jest w przestrzeni kolorów, zdefiniowanej przez wybrany "
+"profil roboczy (domyślnie liniowy Rec. 2020 RGB). Ponieważ darktable "
+"przetwarza obrazy w 4x32-bitowych buforach zmiennoprzecinkowych, możemy "
+"obsługiwać duże robocze przestrzenie kolorów bez ryzyka powstawania pasm lub "
+"przerw tonalnych.\n"
 
 #. type: Plain text
 #: content/special-topics/color-pipeline/color-spaces.md
@@ -44634,10 +44850,9 @@ msgstr ""
 
 #. type: Title #
 #: content/special-topics/ai/how-ai-works.md
-#, fuzzy, no-wrap
-#| msgid "No options provided.\n"
+#, no-wrap
 msgid "execution providers"
-msgstr "Nie określono opcji."
+msgstr "dostarczyciele plików wykonywalnych"
 
 #. type: Plain text
 #: content/special-topics/ai/how-ai-works.md
@@ -45392,12 +45607,7 @@ msgstr "Każda z czterech opcji „zasobów darktable” jest zdefiniowana w nas
 
 #. type: Fenced code block
 #: content/special-topics/mem-performance.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "resource_default=512 8 128 700\n"
-#| "resource_large=700 16 128 900\n"
-#| "resource_small=128 4 64 400\n"
-#| "resource_unrestricted=16384 1024 128 900\n"
+#, no-wrap
 msgid ""
 "resource_default=512 8 128 700\n"
 "resource_large=700 16 128 900\n"
@@ -45406,7 +45616,6 @@ msgstr ""
 "resource_default=512 8 128 700\n"
 "resource_large=700 16 128 900\n"
 "resource_small=128 4 64 400\n"
-"resource_unrestricted=16384 1024 128 900\n"
 
 #. type: Plain text
 #: content/special-topics/mem-performance.md
@@ -45802,7 +46011,7 @@ msgid ""
 "              [--help [option]]\n"
 "              [--core <darktable options>]\n"
 msgstr ""
-"darktable-cli [plik lub folder wejściowy>]\n"
+"darktable-cli [<plik lub folder wejściowy>]\n"
 "              [<plik xmp>]\n"
 "              <plik lub folder wyjściowy>\n"
 "              [--width <maksymalna szerokość>]\n"
@@ -46594,7 +46803,7 @@ msgstr ""
 "          [--d-signal <sygnał>]\n"
 "          [--d-signal-act <all,raise,connect,disconnect,print-trace>]\n"
 "          [--disable-pipecache]\n"
-"          [<input file>|<katalog zdjęć>]\n"
+"          [<plik wejściowy>|<katalog zdjęć>]\n"
 "          [--version]\n"
 "          [--disable-opencl]\n"
 "          [--configdir <katalog konfiguracji użytkownika>]\n"
