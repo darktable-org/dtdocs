@@ -31,7 +31,7 @@ darktable [-d {all,act_on,ai,cache,camctl,camsupport,common,control,
           [--luacmd <lua command>]
           [--noiseprofiles <noiseprofiles json file>]
           [--conf <key>=<value>]
-          [-t <num openmp threads>]
+          [-t <num OpenMP threads>]
 ```
 
 All parameters are optional. In most cases darktable should be started without any additional parameters, in which case darktable uses suitable defaults.
@@ -96,8 +96,8 @@ All parameters are optional. In most cases darktable should be started without a
 `--conf <key>=<value>`
 : darktable supports a rich set of configuration parameters defined by the user in file `darktablerc`, located in the directory specified by `--configdir` or the default [configuration directory](../../preferences-settings/config-directory.md). You may temporarily overwrite individual settings on the command line with this option -- these settings will not be stored in `darktablerc` on exit.
 
-`-t <num openmp threads>`
-: limit number of openmp threads to use in openmp parallel sections.
+`-t <num OpenMP threads>`
+: limit number of OpenMP threads to use in OpenMP parallel sections.
 
 `--dump-pfm MODULE_A,MODULE_B`, `--dump-pipe MODULE_A,MODULE_B`, `--dumpdir DIR`
 : These options are provided for debugging darktable's internal processing pipeline. For example, if called with `--dump-pfm demosaic` darktable will dump the input and output of the demosaic module as pfm files. By default the location of these files is defined by the operating system -- some temporary folder reported in the log output -- but you can also explicitly define it via the `--dumpdir` option.
