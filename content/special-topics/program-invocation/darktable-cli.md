@@ -163,40 +163,40 @@ The following sections describe the configuration options/values that are availa
 :  - `7`: DWAA
 :  - `8`: DWAB
 
-### pdf
+### PDF
 
 `title`
-: The title of the pdf (any character)
+: The title of the PDF (any character)
 
 `size`
-: The size of the pdf (`a4`, `a3`, `letter`, `legal`)
+: The size of the PDF (`a4`, `a3`, `letter`, `legal`)
 
 `orientation`
-: the paper orientation of the pdf
+: the paper orientation of the PDF
 :  - `0`: portrait
 :  - `1`: landscape
 
 `border`
-: The empty space around the pdf; format: size (a number) + unit; examples: 10 mm, 1 inch
+: The empty space around the PDF; format: size (a number) + unit; examples: 10 mm, 1 inch
 
 `dpi`
-: The resolution in dots per inch inside the pdf (`1` - `5000`)
+: The resolution in dots per inch inside the PDF (`1` - `5000`)
 
 `rotate`
-: Whether to rotate the pdf (`0` or `1`)
+: Whether to rotate the PDF (`0` or `1`)
 
 `icc`
-: Whether to embed an icc profile (`0` or `1`)
+: Whether to embed an ICC profile (`0` or `1`)
 
 `bpp`
 : The bit depth (`8` or `16`)
 
 `compression`
-: Whether to compress the pdf (`0` or `1`)
+: Whether to compress the PDF (`0` or `1`)
 
 `mode`
-: The mode to put the images in the pdf
-:  - `0`: normal: just put the images into the pdf
+: The mode to put the images in the PDF
+:  - `0`: normal: just put the images into the PDF
 :  - `1`: draft: images are replaced with boxes
 :  - `2`: debug: only show the outlines and bounding boxen
 

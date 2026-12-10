@@ -25,7 +25,7 @@ output
 
 Control how raw files are demosaiced and optionally apply capture sharpening.
 
-# bayer filters
+# Bayer filters
 
 The sensor cells of a digital camera (commonly named "photosites") are not color-sensitive -- they are only able to record different levels of lightness. In order to obtain a color image, each cell is covered by a colored filter (red, green or blue) that primarily passes light of that color. This means that each photosite (and therefore each "pixel" of the raw image) only contains information about a single color channel.
 
@@ -51,7 +51,7 @@ The following demosaic algorithms are available for sensors with Bayer filters:
 
 ---
 
-# sensors without bayer filters
+# sensors without Bayer filters
 
 There are a few cameras whose sensors do not use a Bayer filter. Cameras with an "X-Trans" sensor have their own set of demosaic algorithms. The default algorithm for X-Trans sensors is _Markesteijn 1-pass_, which produces fairly good results. For slightly better quality (at the cost of much slower processing), choose _Markesteijn 3-pass_. Though _VNG_ is faster than _Markesteijn 1-pass_ on some computers, it is prone to artifacts.
 
@@ -85,7 +85,7 @@ An automatically-calculated threshold is difficult to implement. Instead, the "d
 
 Capture sharpening recovers details lost due to in-camera or lens blurring, which can be caused by diffraction, the anti-aliasing filter or other sources of gaussian-type blur.
 
-Capture sharpening is performed inside the demosaic module because some parts of the algorithm require raw CFA data. The sharpening itself is performed on demosaiced RGB data and is available for bayer, xtrans and monochrome sensors.
+Capture sharpening is performed inside the demosaic module because some parts of the algorithm require raw CFA data. The sharpening itself is performed on demosaiced RGB data and is available for Bayer, X-Trans and monochrome sensors.
 
 Capture sharpening is not intended to be used as a general sharpening / local contrast enhancing tool. It should instead be understood as a way to increase micro-contrast in structures with lots of detail, and leads to better results for further processing. Excellent examples would be details of surfaces like wood, brick walls, hair etc.
 
@@ -150,10 +150,10 @@ Defining demosaic [presets](../../darkroom/processing-modules/presets.md) or usi
 
 1. It should always be safe to create an automatic preset that only applies to a specific camera.
 1. If a preset was defined while working on an image with a different sensor than the current image, darktable translates the algorithm as follows:
-    - bayer sensors fall back to _RCD_
-    - xtrans sensors fall back to _markjestejn_
-    - bayer4 sensors always use _vng4_.
-    - dual demosaicing will also be available on bayer and xtrans sensors
+    - Bayer sensors fall back to _RCD_
+    - X-Trans sensors fall back to _Markjestejn_
+    - Bayer4 sensors always use _VNG4_.
+    - dual demosaicing will also be available on Bayer and X-Trans sensors
 1. Extra options like _green equalizing_ will only be applied where they are supported by the current sensor.
 1. In auto-applied presets with capture sharpen enabled, you might want to use the auto-calculated radius (or contrast sensitivity) instead of using hard-coded values. To achieve this, you must set the radius (or contrast sensitivity) to zero before saving the preset. If this preset is then applied to another image, darktable accepts this as a request for these values to be automatically recalculated.
 

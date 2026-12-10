@@ -29,9 +29,9 @@ darktable [-d {all,act_on,ai,cache,camctl,camsupport,common,control,
           [--print-paths]
           [--print-paths-as-flags]
           [--luacmd <lua command>]
-          [--noiseprofiles <noiseprofiles json file>]
+          [--noiseprofiles <noiseprofiles JSON file>]
           [--conf <key>=<value>]
-          [-t <num openmp threads>]
+          [-t <num OpenMP threads>]
 ```
 
 All parameters are optional. In most cases darktable should be started without any additional parameters, in which case darktable uses suitable defaults.
@@ -61,7 +61,7 @@ All parameters are optional. In most cases darktable should be started without a
 : Define the directory where darktable stores user-specific configuration. The default paths are listed on the [configuration directory](../../preferences-settings/config-directory.md) page.
 
 `--library <library file>`
-: darktable keeps image information in an sqlite database for fast access. The default location of that database file is file name `library.db` in the directory specified by `--configdir` or the default [configuration directory](../../preferences-settings/config-directory.md). Use this option to provide an alternative location (e.g. if you want to do some experiments without compromising your original `library.db`). If the database file does not exist, darktable creates it for you. You may also provide `:memory:` as the library file, in which case the database is kept in system memory -- all changes are discarded when darktable terminates.
+: darktable keeps image information in an SQLite database for fast access. The default location of that database file is file name `library.db` in the directory specified by `--configdir` or the default [configuration directory](../../preferences-settings/config-directory.md). Use this option to provide an alternative location (e.g. if you want to do some experiments without compromising your original `library.db`). If the database file does not exist, darktable creates it for you. You may also provide `:memory:` as the library file, in which case the database is kept in system memory -- all changes are discarded when darktable terminates.
 
 : Whenever darktable starts, it will lock the library to the current user. It does this by writing the current process identifier (PID) into a lock file `<library file>.lock` next to the library specified. If darktable finds an existing lock file for the library, it will terminate immediately.
 
@@ -90,14 +90,14 @@ All parameters are optional. In most cases darktable should be started without a
 : A string containing lua commands to execute after lua initialization. These commands will be run after your “luarc” file.
 : If lua is not compiled-in, this option will be accepted but won't do anything.
 
-`--noiseprofiles <noiseprofiles json file>`
-: Provide a json file that contains camera-specific noise profiles. The default location depends on your installation. Typical locations are `/opt/darktable/share/darktable/noiseprofile.json` and `/usr/share/darktable/noiseprofile.json`.
+`--noiseprofiles <noiseprofiles JSON file>`
+: Provide a JSON file that contains camera-specific noise profiles. The default location depends on your installation. Typical locations are `/opt/darktable/share/darktable/noiseprofile.json` and `/usr/share/darktable/noiseprofile.json`.
 
 `--conf <key>=<value>`
 : darktable supports a rich set of configuration parameters defined by the user in file `darktablerc`, located in the directory specified by `--configdir` or the default [configuration directory](../../preferences-settings/config-directory.md). You may temporarily overwrite individual settings on the command line with this option -- these settings will not be stored in `darktablerc` on exit.
 
-`-t <num openmp threads>`
-: limit number of openmp threads to use in openmp parallel sections.
+`-t <num OpenMP threads>`
+: limit number of OpenMP threads to use in OpenMP parallel sections.
 
 `--dump-pfm MODULE_A,MODULE_B`, `--dump-pipe MODULE_A,MODULE_B`, `--dumpdir DIR`
 : These options are provided for debugging darktable's internal processing pipeline. For example, if called with `--dump-pfm demosaic` darktable will dump the input and output of the demosaic module as pfm files. By default the location of these files is defined by the operating system -- some temporary folder reported in the log output -- but you can also explicitly define it via the `--dumpdir` option.

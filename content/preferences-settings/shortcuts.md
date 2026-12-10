@@ -4,7 +4,7 @@ id: shortcuts
 weight: 120
 ---
 
-_Shortcuts_ are a way to control darktable using your keyboard, mouse, trackpad, or other _input devices_, such as MIDI and game controllers (as detailed in the [midi device support](../special-topics/midi-device-support.md) section). They allow you to perform _actions_ without interacting directly with a UI element.
+_Shortcuts_ are a way to control darktable using your keyboard, mouse, trackpad, or other _input devices_, such as MIDI and game controllers (as detailed in the [MIDI device support](../special-topics/midi-device-support.md) section). They allow you to perform _actions_ without interacting directly with a UI element.
 
 An _action_ is usually an operation that you might undertake using darktable's point-and-click user interface.
 See [common actions](#common-actions) for a list of the most common ones. For example:
@@ -199,13 +199,13 @@ Selecting an existing shortcut in the bottom panel will highlight (in bold) the 
 The following additional options are provided in the shortcut mapping screen:
 
 export...
-: Export the current shortcut mappings for one or all of your devices (keyboard/mouse, midi, game controller) to an external file. The dialog will show you how many shortcuts exist for each device.
+: Export the current shortcut mappings for one or all of your devices (keyboard/mouse, MIDI, game controller) to an external file. The dialog will show you how many shortcuts exist for each device.
 
 import extras
 : Import extended shortcuts from a system file (`shortcutsrc`, with an optional language suffix, from your darktable installation -- not the local config file of the same name). Existing shortcuts matching any in the system file will be replaced. These shortcuts will be localized to your system language if a localized version of the system file is available -- currently, only German (`shortcutsrc.de`) in addition to the default English.
 
 import...
-: Import shortcut mappings from an external file for one or all of your devices. When loading a device, you can chose to assign it a different number. This can for example be used to exchange midi layouts. Before loading, you can chose to wipe the specific device first. When loading all from an empty file, this will effectively delete all your shortcuts.
+: Import shortcut mappings from an external file for one or all of your devices. When loading a device, you can chose to assign it a different number. This can for example be used to exchange MIDI layouts. Before loading, you can chose to wipe the specific device first. When loading all from an empty file, this will effectively delete all your shortcuts.
 
 restore...
 : Restore your shortcut mappings to (a) The mappings shipped with darktable by default, (b) The start of your current session, or (c) The point at which the shortcut mapping screen was last opened. When restoring, you can choose to leave any additional shortcuts that were added after the relevant checkpoint as they are, so that only changed shortcuts are restored to their previous meaning. Or you can choose to first clear all shortcuts and just load the restore point.
