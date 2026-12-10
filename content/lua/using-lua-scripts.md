@@ -80,7 +80,7 @@ __Flatpak__
     cd ~/.var/app/org.darktable.Darktable/config/darktable/lua
     git pull
 
-__Linux and MacOS__
+__Linux and macOS__
 
     cd ~/.config/darktable/lua/
     git pull
