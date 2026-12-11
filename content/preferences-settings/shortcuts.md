@@ -52,7 +52,7 @@ As the two action types are inherently different, so are the shortcuts you can u
 For example:
 
 - The key `e` can be used to focus a module, or to toggle it on/off
-- The key `e`, combined with up/down movements or the mouse, can be used to control the value of a slider
+- The key `e`, combined with up/down movements of the mouse, can be used to control the value of a slider
 
 ---
 
