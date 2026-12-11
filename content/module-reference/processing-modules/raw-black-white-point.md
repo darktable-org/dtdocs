@@ -37,3 +37,4 @@ white point
 
 flat field correction
 : Use flat field correction to compensate for lens shading. This field only appears for applicable Raw files and will automatically use any GainMap embedded in the Raw. You can choose to disable this correction if desired.
+: For linear DNG files, this setting also applies a GainMap from the file's `OpcodeList3` tag. For all other raw files, such a GainMap is applied by the [_demosaic_](./demosaic.md#dng-gainmap) module.

@@ -144,6 +144,16 @@ contrast sensitivity (capture sharpen)
 corner boost / sharp center (capture sharpen)
 : Most lenses are sharper in the central part than the corners of the image. Increasing the _corner boost_ parameter causes a larger per-pixel radius to be used in the capture sharpen kernels for the image corners. This extra radius is controlled by the _corner boost_ control. Adjusting the _corner boost_ will cause an additional slider (_sharp center_) to appear. This controls the affected area using the distance from the image center. Again, the mask button to the right of the slider allows you to visualize the effect.
 
+# DNG GainMap
+
+Some DNG files contain a GainMap in their `OpcodeList3` tag. This is a correction for lens shading and color shading that the camera recorded but did not apply to the raw data -- DJI drones, for example, write such a map. Without the correction, these images show darkened corners and a color cast that the camera's own JPEG does not have.
+
+If a file contains such a GainMap, the demosaic module applies it automatically, directly after demosaicing. There is no control for this correction. Because it is applied before the detail mask is calculated, capture sharpening and dual demosaicing work on the corrected data.
+
+Edits made before darktable 5.8 are left without the correction, so that they render as before. To apply the correction to such an edit, reset the demosaic module or discard the history stack.
+
+Linear DNG files are not demosaiced. For these files, the GainMap is applied by the _flat field correction_ setting of the [_raw black/white point_](./raw-black-white-point.md) module instead.
+
 # presets, styles and copy/paste
 
 Defining demosaic [presets](../../darkroom/processing-modules/presets.md) or using demosaic parameters for [styles](../../module-reference/utility-modules/shared/styles.md) or copying/pasting [history stacks](../../module-reference/utility-modules/lighttable/history-stack.md) is a bit more tricky than for other modules. Please bear in mind that demosaic works for a range of sensors each offering different algorithms and some specific options. Here are some reminders:
