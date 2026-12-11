@@ -82,7 +82,7 @@ upscale – _last step before delivery_
 
 # preview
 
-Below the tab controls is a split before/after preview of a small patch of the currently-displayed image. Drag the divider to wipe between the original (left) and the AI-restored output (right). The preview is generated on demand by clicking the preview area; it uses the same model and settings the process button would use, so it's a faithful guide to what the final output will look like.
+Below the tab controls is a split before/after preview of a small patch of the currently-displayed image. Drag the divider to swipe between the original (left) and the AI-restored output (right). The preview is generated on demand by clicking the preview area; it uses the same model and settings the process button would use, so it's a faithful guide to what the final output will look like.
 
 To choose a different patch of the image, click the picker button (to the right of _process_) and then click within the preview widget – the preview re-generates centred on the point you clicked.
 
