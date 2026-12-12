@@ -1,0 +1,2372 @@
+<!doctype html>
+<html lang="pl">
+    <head>
+      <meta charset="utf-8">
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<title>darktable user manual - konfiguracja tłumaczeń</title>
+<meta name="description" content="Tłumaczenie dokumentacji darktable utrzymywane jest na Weblate. Przegląd konfiguracji oraz przepływu informacji w procesie tłumaczeń z wykorzystaniem Weblate# W …">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+
+
+
+
+
+      
+
+    
+    
+	
+	    
+		<link rel="stylesheet" href="/dtdocs/css/style.min.bb6948a45b748d3b8aa32a426c43a1a62350726488cd015d11d8c3069cf07e9e.css" integrity="sha256-u2lIpFt0jTuKoypCbEOhpiNQcmSIzQFdEdjDBpzwfp4=" crossorigin="anonymous">
+	    
+	
+    
+
+
+      
+
+
+<script> var indexURL="https:\/\/darktable-org.github.io\/dtdocs\/pl\/index.json"</script>
+    
+	<script src="/dtdocs/js/bundle.min.1befda966894e143d91cb42373e5b082d86e870d6ab2ebef101d7edde3066d3a.js" integrity="sha256-G&#43;/almiU4UPZHLQjc&#43;Wwgthuhw1qsuvvEB1&#43;3eMGbTo=" crossorigin="anonymous"></script>
+    
+
+
+      <meta property="og:url" content="https://darktable-org.github.io/dtdocs/pl/contributing/translations-setup/">
+<meta property="og:site_name" content="darktable user manual">
+<meta property="og:title" content="konfiguracja tłumaczeń">
+<meta property="og:description" content="Tłumaczenie dokumentacji darktable utrzymywane jest na Weblate.
+Przegląd konfiguracji oraz przepływu informacji w procesie tłumaczeń z wykorzystaniem Weblate# W skrócie:
+Dokumentacja jest utrzymywana głównie w języku angielskim w plikach .md, znajdujących się w katalogu content/*.md. Na ich podstawie tworzony jest plik POT (po/content.pot), zawierający wszystkie ciągi znaków możliwe do przetłumaczenia. Platforma Weblate zarządza poszczególnymi plikami PO dla każdego języka (po/content.{lang}.po), które zawierają już przetłumaczone treści. Podczas publikacji dokumentacji, za pomocą skryptu generate-translations.sh generowane są pliki .md dla poszczególnych języków; następnie narzędzie Hugo przekształca je w pliki .html oraz wersje w formatach EPUB i PDF. Z GitHuba do Weblate: synchronizacja źródłowych łańcuchów znaków# Oryginalne pliki w języku angielskim (content/*.md) są modyfikowane za pośrednictwem pull requesta w serwisie GitHub (zob. workflow).
+Nocna akcja w usłudze GitHub Actions aktualizuje plik POT (po/content.pot), zawierający wszystkie ciągi znaków przeznaczone do tłumaczenia, za pomocą polecenia generate-translations.sh --no-translations. Warto zaznaczyć, że choć skrypt aktualizuje zarówno pliki POT, jak i PO, te drugie nie są commitowane w repozytorium – w naszym modelu pracy pliki PO są w całości zarządzane przez platformę Weblate, co pozwala uniknąć konfliktów przy scalaniu zmian.
+Weblate automatycznie pobiera zaktualizowany plik POT (wyzwalane przez aplikację Weblate dla GitHub) i wewnętrznie uzupełnia plik PO dla każdego tłumaczonego języka o nowe lub zaktualizowane ciągi znaków.
+Weblate commituje zmiany do GitHuba poprzez otwarcie pull requestu.
+Pull request zostaje scalny w procesie przeglądu.">
+
+<meta property="og:image" content="https://darktable-org.github.io/dtdocs//darktable.svg">
+<meta property="og:locale" content="pl">
+<meta property="og:type" content="article">
+<meta property="article:section" content="contributing">
+
+    </head>
+    <body style="--dt-section: #d000d0; --dt-section-text: #5e005e;">
+        <header class="dt-header sticky-top">
+  <a class="dt-skip sr-only sr-only-focusable" href="#dtMain">Skip to content</a>
+  <div class="dt-header__inner">
+    <a class="dt-brand" href="/dtdocs" rel="home" title="darktable user manual">
+      
+        <img src="/dtdocs/images/darktable.svg" alt="" width="32" height="32" />
+      
+      <span>darktable user manual</span>
+    </a>
+
+    <div class="dt-header__switcher dt-header__switcher--version d-none d-md-flex">
+      <div class="dt-switcher dropdown">
+  <button
+    class="dt-switcher__toggle dropdown-toggle"
+    type="button"
+    data-toggle="dropdown"
+    aria-expanded="false"
+  >
+    <span>Version: /dtdocs</span>
+  </button>
+  <div class="dropdown-menu">
+    <a class="dropdown-item" href="/usermanual/development/pl/contributing/translations-setup/">Development (Master)</a>
+    <a class="dropdown-item" href="/usermanual/5.6/pl/contributing/translations-setup/">Version 5.6</a>
+  </div>
+</div>
+
+    </div>
+
+    <div class="dt-header__spacer"></div>
+
+    <div class="dt-header__switcher d-none d-md-flex">
+      
+<div class="dt-switcher dropdown">
+  <button
+    class="dt-switcher__toggle dropdown-toggle"
+    type="button"
+    data-toggle="dropdown"
+    aria-expanded="false"
+    aria-label="Languages: Polish"
+  >
+    <i class="fa fa-globe" aria-hidden="true"></i>
+    <span>Polish</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-right">
+    <a
+      class="dropdown-item"
+      aria-current="true"
+      hreflang="pl"
+      lang="pl"
+      href="https://darktable-org.github.io/dtdocs/pl/contributing/translations-setup/"
+      >Polish</a
+    >
+    
+      <a
+        class="dropdown-item"
+        hreflang="en"
+        lang="en"
+        href="https://darktable-org.github.io/dtdocs/en/contributing/translations-setup/"
+        >English</a
+      >
+    
+      <a
+        class="dropdown-item"
+        hreflang="fr"
+        lang="fr"
+        href="https://darktable-org.github.io/dtdocs/fr/contributing/translations-setup/"
+        >Français</a
+      >
+    
+      <a
+        class="dropdown-item"
+        hreflang="de"
+        lang="de"
+        href="https://darktable-org.github.io/dtdocs/de/contributing/translations-setup/"
+        >German</a
+      >
+    
+      <a
+        class="dropdown-item"
+        hreflang="lo"
+        lang="lo"
+        href="https://darktable-org.github.io/dtdocs/lo/contributing/translations-setup/"
+        >Lao</a
+      >
+    
+      <a
+        class="dropdown-item"
+        hreflang="uk"
+        lang="uk"
+        href="https://darktable-org.github.io/dtdocs/uk/contributing/translations-setup/"
+        >Ukrainian</a
+      >
+    
+  </div>
+</div>
+
+    </div><div class="dt-header__search" id="dtSearchSlot">
+      <form class="dt-search" id="dtSearch" role="search">
+        <input
+          id="search-input"
+          class="form-control"
+          type="search"
+          role="combobox"
+          placeholder="Search"
+          autocomplete="off"
+          aria-label="Search"
+          aria-autocomplete="list"
+          aria-controls="search-results"
+          aria-expanded="false"
+        />
+        <kbd class="dt-search__hint" aria-hidden="true">Ctrl K</kbd><div id="search-results" class="search-results" role="listbox" aria-label="Search results"></div>
+        <div
+          id="search-status"
+          class="sr-only"
+          role="status"
+          data-results="%d results"
+          data-no-results="No results"
+        ></div>
+      </form>
+    </div><button
+      class="dt-iconbtn d-md-none"
+      type="button"
+      id="dtMenuButton"
+      aria-controls="dtChapters"
+      aria-expanded="false"
+      aria-label="Chapters"
+    >
+      <i class="fa fa-bars" aria-hidden="true"></i>
+    </button>
+  </div><div class="dt-spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+<div class="dt-backdrop" id="dtBackdrop"></div>
+        <div class="dt-page">
+            <div class="dt-layout">
+                <nav class="navigation" id="dtChapters" aria-label="Chapters">
+                    <div class="dt-nav-tree">
+                        <ul>
+   
+   <li class="parent" style="--dt-nav-color: #d70016;">
+   
+
+      <a href="/dtdocs/pl/overview/" class=""><span class="dt-dot" aria-hidden="true"></span>Przegląd
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/overview/user-interface/" class="">interfejs użytkownika
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/overview/user-interface/views/" class="">widoki
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/overview/user-interface/screen-layout/" class="">układ ekranu
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/overview/user-interface/keyboard-shortcuts/" class="">skróty klawiszowe
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/overview/sidecar-files/" class="">pliki poboczne i edycja niedestruktywna
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/overview/sidecar-files/local-copies/" class="">kopie lokalne
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/overview/workflow/" class="">wprowadzenie do przebiegu pracy z darktable
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/overview/workflow/introduction/" class="">wstęp
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/overview/workflow/import-review/" class="">import i przeglądanie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/overview/workflow/process/" class="">praca ze zdjęciem
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #e82f0f;">
+   
+
+      <a href="/dtdocs/pl/lighttable/" class=""><span class="dt-dot" aria-hidden="true"></span>Stół podświetlany
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/lighttable/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/lighttable/lighttable-view-layout/" class="">układ widoku stołu podświetlanego
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/lighttable/undo-redo/" class="">cofnij/ponów
+      </a>
+
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/lighttable/lighttable-modes/" class="">tryby stołu podświetlanego
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/lighttable/lighttable-modes/zoomable-lighttable/" class="">powiększalny stół podświetlany
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/lighttable/lighttable-modes/culling/" class="">układ selektywny
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/lighttable/lighttable-modes/full-preview/" class="">pełny podgląd
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/lighttable/digital-asset-management/" class="">zarządzanie zasobami cyfrowymi
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/lighttable/digital-asset-management/star-color/" class="">gwiazdki i kolorowe etykiety
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/lighttable/digital-asset-management/grouping/" class="">grupowanie zdjęć
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/lighttable/digital-asset-management/metadata-tagging/" class="">metadane i znaczniki
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #f85d07;">
+   
+
+      <a href="/dtdocs/pl/darkroom/" class=""><span class="dt-dot" aria-hidden="true"></span>Ciemnia
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/darkroom/pixelpipe/" class="">kolejka przetwarzania
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/pixelpipe/the-anatomy-of-a-module/" class="">anatomia modułu
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/pixelpipe/history-stack/" class="">historia
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/pixelpipe/undo-redo/" class="">cofnij i ponów
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/darkroom/processing-modules/" class="">moduły produkcyjne (przetwarzające)
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/processing-modules/module-header/" class="">nagłówek modułu
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/processing-modules/multiple-instances/" class="">wiele instancji
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/processing-modules/curves/" class="">krzywe
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/processing-modules/deprecated/" class="">moduły przestarzałe
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/darkroom/masking-and-blending/" class="">maski i mieszanie
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/masking-and-blending/blend-modes/" class="">tryby mieszania
+      </a>
+
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/darkroom/masking-and-blending/masks/" class="">maski
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul></ul>
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/darkroom/organization/" class="">organizacja pracy z modułami
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/organization/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/darkroom/organization/manage-module-layouts/" class="">zarządzanie układami modułu
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #fc8c06;">
+   
+
+      <a href="/dtdocs/pl/tethering/" class=""><span class="dt-dot" aria-hidden="true"></span>Tethering
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/tethering/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/tethering/tethering-view-layout/" class="">układ widoku tetheringu
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/tethering/examples/" class="">przykłady
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/tethering/troubleshooting/" class="">rozwiązywanie problemów
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #f6b909;">
+   
+
+      <a href="/dtdocs/pl/map/" class=""><span class="dt-dot" aria-hidden="true"></span>Mapa
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/map/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/map/map-view-layout/" class="">układ widoku mapy
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #e0db0d;">
+   
+
+      <a href="/dtdocs/pl/slideshow/" class=""><span class="dt-dot" aria-hidden="true"></span>Pokaz slajdów
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/slideshow/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/slideshow/usage/" class="">użycie
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #85c910;">
+   
+
+      <a href="/dtdocs/pl/print/" class=""><span class="dt-dot" aria-hidden="true"></span>Wydruk
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/print/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/print/print-view-layout/" class="">układ widoku wydruku
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #29b813;">
+   
+
+      <a href="/dtdocs/pl/module-reference/" class=""><span class="dt-dot" aria-hidden="true"></span>Opis modułów
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/" class="">moduły narzędziowe
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/darkroom/" class="">ciemnia
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/darkroom/gamut/" class="">kontrola gamutu
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/darkroom/soft-proof/" class="">korekta ekranowa
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/darkroom/image-info-line/" class="">linia informacji o obrazie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/darkroom/raw-overexposed/" class="">ostrzeżenie przed prześwietleniami raw
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/darkroom/guides-overlays/" class="">prowadnice i nakładki
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/darkroom/clipping/" class="">sprawdzanie gamutu
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/map/" class="">mapa
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/map/locations/" class="">położenia
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/map/map-settings/" class="">ustawienia mapy
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/map/find-location/" class="">wyszukaj położenie
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/lighttable/" class="">stół podświetlany
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/lighttable/timeline/" class="">oś czasu
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/lighttable/select/" class="">zaznaczenie
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/tethering/" class="">tethering
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/tethering/live-view/" class="">podgląd na żywo
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/tethering/session/" class="">sesja
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/tethering/camera-settings/" class="">ustawienia aparatu
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/shared/" class="">wspólne
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/shared/export/" class="">eksport
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/shared/geotagging/" class="">geotagging
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/shared/image-information/" class="">informacja o obrazie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/shared/collections/" class="">kolekcje
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/shared/tagging/" class="">nadawanie etykiet
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/shared/recent-collections/" class="">ostatnio używane kolekcje
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/shared/focus-peaking/" class="">wykrywanie ostrości
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/print/" class="">wydruk
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/utility-modules/print/print-settings/" class="">ustawienia wydruku
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/" class="">moduły produkcyjne (przetwarzające)
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/chromatic-aberrations/" class="">aberracja chromatyczna
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/raw-chromatic-aberrations/" class="">aberracja chromatyczna raw
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/white-balance/" class="">balans bieli
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/color-balance/" class="">balans kolorów
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/color-balance-rgb/" class="">balans kolorów rgb
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/rgb-primaries/" class="">barwy podstawowe rgb
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/censorize/" class="">cenzor
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/shadows-and-highlights/" class="">cienie i światła
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/dither-or-posterize/" class="">dithering lub posteryzacja
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/diffuse/" class="">dyfuzja lub wyostrzenie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/split-toning/" class="">dzielone tonowanie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/lowpass/" class="">filtr dolnoprzepustowy
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/highpass/" class="">filtr górnoprzepustowy
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/graduated-density/" class="">filtr połówkowy
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/color-calibration/" class="">kalibracja koloru
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/colorize/" class="">koloryzacja
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/color-contrast/" class="">kontrast kolorów
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/local-contrast/" class="">kontrast miejscowy
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/color-correction/" class="">korekcja koloru
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/tone-equalizer/" class="">korektor tonów
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/base-curve/" class="">krzywa bazowa
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/rgb-curve/" class="">krzywa rgb
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/tone-curve/" class="">krzywa tonalna
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/liquify/" class="">liquify
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/lut-3d/" class="">LUT 3D
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/color-mapping/" class="">mapowanie kolorów
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/monochrome/" class="">monochromatyczność
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/unbreak-input-profile/" class="">naprawa profilu wejściowego
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/rotate-pixels/" class="">obracanie pikseli
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/framing/" class="">obramowanie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/rotate-perspective/" class="">obrót i perspektywa
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/denoise-profiled/" class="">odszumianie (profilowane)
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/raw-denoise/" class="">odszumianie (raw)
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/astrophoto-denoise/" class="">odszumianie astrofotograficzne
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/lowlight-vision/" class="">ograniczenie światła
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/orientation/" class="">orientacja
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/bloom/" class="">poświata
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/raw-black-white-point/" class="">punkt czerni/bieli raw
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/highlight-reconstruction/" class="">ratowanie prześwietleń
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/color-reconstruction/" class="">rekonstrukcja koloru
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/blurs/" class="">rozmycie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/surface-blur/" class="">rozmywanie powierzchni
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/sigmoid/" class="">sigmoida
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/color-zones/" class="">strefy kolorów
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/color-look-up-table/" class="">tablica kolorów
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/haze-removal/" class="">usuwanie zamglenia
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/velvia/" class="">velvia
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/vignetting/" class="">winietowanie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/sharpen/" class="">wyostrzenie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/grain/" class="">ziarno
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/soften/" class="">zmiękczenie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/watermark/" class="">znak wodny
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/basic-adjustments/" class="">(deprecated) basic adjustments
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/channel-mixer/" class="">(deprecated) channel mixer
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/contrast-brightness-saturation/" class="">(deprecated) contrast brightness saturation
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/crop-rotate/" class="">(deprecated) crop and rotate
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/defringe/" class="">(deprecated) defringe
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/global-tonemap/" class="">(deprecated) global tonemap
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/levels/" class="">(deprecated) levels
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/spot-removal/" class="">(deprecated) spot removal
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/tone-mapping/" class="">(deprecated) tone mapping
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/module-reference/processing-modules/vibrance/" class="">(deprecated) vibrance
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #169f5a;">
+   
+
+      <a href="/dtdocs/pl/preferences-settings/" class=""><span class="dt-dot" aria-hidden="true"></span>Ustawienia darktable
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/preferences-settings/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/preferences-settings/darkroom/" class="">ciemnia
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/preferences-settings/presets/" class="">presety
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #1586b2;">
+   
+
+      <a href="/dtdocs/pl/lua/" class=""><span class="dt-dot" aria-hidden="true"></span>Scripting
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul></ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #3362e2;">
+   
+
+      <a href="/dtdocs/pl/guides-tutorials/" class=""><span class="dt-dot" aria-hidden="true"></span>Przewodniki i tutoriale
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/guides-tutorials/monochrome/" class="">wywoływanie zdjęć monochromatycznych
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/guides-tutorials/batch-editing/" class="">wsadowa edycja zdjęć
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent" style="--dt-nav-color: #8231d9;">
+   
+
+      <a href="/dtdocs/pl/special-topics/" class=""><span class="dt-dot" aria-hidden="true"></span>Tematy specjalne
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/special-topics/color-pipeline/" class="">kolejka przetwarzania koloru w darktable
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/color-pipeline/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/color-pipeline/color-spaces/" class="">przestrzenie barwne darktable
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/color-pipeline/unbounded-colors/" class="">kolory spoza zakresu
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/color-pipeline/color-artifacts/" class="">możliwe artefakty koloru
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/special-topics/color-management/" class="">zarządzanie kolorem
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/color-management/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/color-management/display-profile/" class="">profil monitora
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/color-management/rendering-method/" class="">metoda renderingu
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/color-management/rendering-intent/" class="">sposób odwzorowania barw
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/special-topics/opencl/" class="">OpenCL
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/opencl/setting-up/" class="">setting up OpenCL
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/opencl/problems-solutions/" class="">możliwe problemy i rozwiązania
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/opencl/multiple-devices/" class="">wiele urządzeń
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/opencl/still-doesnt-work/" class="">OpenCL still does not run for me
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/special-topics/ai/" class="">AI features
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul></ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/special-topics/darktable-chart/" class="">użycie darktable-chart
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/darktable-chart/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/darktable-chart/usage/" class="">użycie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/darktable-chart/source-image/" class="">obraz źródłowy
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/darktable-chart/reference-values/" class="">wartości referencyjne
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/darktable-chart/process/" class="">praca ze zdjęciem
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/darktable-chart/making-input-images/" class="">tworzenie zdjęć wejściowych dla darktable-chart
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent">
+   
+
+      <a href="/dtdocs/pl/special-topics/program-invocation/" class="">uruchomienie programu
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="false" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/program-invocation/darktable-cli/" class="">darktable-cli
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/program-invocation/darktable-generate-cache/" class="">darktable-generate-cache
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/program-invocation/darktable-chart/" class="">darktable-chart
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/program-invocation/darktable-cltest/" class="">darktable-cltest
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/program-invocation/darktable-cmstest/" class="">darktable-cmstest
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/program-invocation/purge_non_existing_images_sh/" class="">purge_non_existing_images.sh
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/special-topics/variables/" class="">zmienne
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   
+   
+   <li class="parent in-trail open" style="--dt-nav-color: #d000d0;">
+   
+
+      <a href="/dtdocs/pl/contributing/" class=""><span class="dt-dot" aria-hidden="true"></span>Contributing to the Docs
+      </a>
+
+      <button type="button" class="dt-nav-toggle" aria-expanded="true" aria-label="Show or hide subpages">
+          <i class="fa fa-angle-right" aria-hidden="true"></i>
+      </button>
+   <ul>
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/contributing/overview/" class="">przegląd
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/contributing/development-deployment/" class="">tworzenie i wdrażanie
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/contributing/workflow/" class="">organizacja pracy
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/contributing/translations-setup/" class=" active" aria-current="page">konfiguracja tłumaczeń
+      </a>
+
+   </li>
+   
+   
+   <li>
+   
+
+      <a href="/dtdocs/pl/contributing/translators-guide/" class="">przewodnik dla tłumaczy
+      </a>
+
+   </li>
+   </ul>
+   </li>
+   </ul>
+
+                    </div>
+                    <div class="dt-nav-switchers d-md-none">
+                        <div class="dt-switcher dropup">
+  <button
+    class="dt-switcher__toggle dropdown-toggle"
+    type="button"
+    data-toggle="dropdown"
+    aria-expanded="false"
+  >
+    <span>Version: /dtdocs</span>
+  </button>
+  <div class="dropdown-menu">
+    <a class="dropdown-item" href="/usermanual/development/pl/contributing/translations-setup/">Development (Master)</a>
+    <a class="dropdown-item" href="/usermanual/5.6/pl/contributing/translations-setup/">Version 5.6</a>
+  </div>
+</div>
+
+                        
+<div class="dt-switcher dropup">
+  <button
+    class="dt-switcher__toggle dropdown-toggle"
+    type="button"
+    data-toggle="dropdown"
+    aria-expanded="false"
+    aria-label="Languages: Polish"
+  >
+    <i class="fa fa-globe" aria-hidden="true"></i>
+    <span>Polish</span>
+  </button>
+  <div class="dropdown-menu dropdown-menu-right">
+    <a
+      class="dropdown-item"
+      aria-current="true"
+      hreflang="pl"
+      lang="pl"
+      href="https://darktable-org.github.io/dtdocs/pl/contributing/translations-setup/"
+      >Polish</a
+    >
+    
+      <a
+        class="dropdown-item"
+        hreflang="en"
+        lang="en"
+        href="https://darktable-org.github.io/dtdocs/en/contributing/translations-setup/"
+        >English</a
+      >
+    
+      <a
+        class="dropdown-item"
+        hreflang="fr"
+        lang="fr"
+        href="https://darktable-org.github.io/dtdocs/fr/contributing/translations-setup/"
+        >Français</a
+      >
+    
+      <a
+        class="dropdown-item"
+        hreflang="de"
+        lang="de"
+        href="https://darktable-org.github.io/dtdocs/de/contributing/translations-setup/"
+        >German</a
+      >
+    
+      <a
+        class="dropdown-item"
+        hreflang="lo"
+        lang="lo"
+        href="https://darktable-org.github.io/dtdocs/lo/contributing/translations-setup/"
+        >Lao</a
+      >
+    
+      <a
+        class="dropdown-item"
+        hreflang="uk"
+        lang="uk"
+        href="https://darktable-org.github.io/dtdocs/uk/contributing/translations-setup/"
+        >Ukrainian</a
+      >
+    
+  </div>
+</div>
+
+                    </div>
+                </nav>
+                <main class="content" id="dtMain" tabindex="-1">
+                    <div class="dt-content-inner">
+                        
+
+
+
+<nav class="crumbs" aria-label="Breadcrumbs"><a href="/dtdocs/pl/contributing/">Contributing to the Docs</a><span class="crumbs__sep" aria-hidden="true">/</span><span class="crumbs__current" aria-current="page">konfiguracja tłumaczeń</span>
+</nav>
+
+
+<article>
+
+    <h1 class="title">
+        konfiguracja tłumaczeń
+    </h1>
+
+    
+<details class="dt-toc-inline d-xl-none">
+    <summary>Table of Contents</summary>
+    <nav aria-label="Table of Contents">
+  <ul>
+    <li><a href="#przegląd-konfiguracji-oraz-przepływu-informacji-w-procesie-tłumaczeń-z-wykorzystaniem-weblate">Przegląd konfiguracji oraz przepływu informacji w procesie tłumaczeń z wykorzystaniem Weblate</a>
+      <ul>
+        <li><a href="#z-githuba-do-weblate-synchronizacja-źródłowych-łańcuchów-znaków">Z GitHuba do Weblate: synchronizacja źródłowych łańcuchów znaków</a></li>
+        <li><a href="#z-weblate-do-githuba-synchronizacja-tłumaczeń">Z Weblate do GitHuba: synchronizacja tłumaczeń</a></li>
+        <li><a href="#generowanie-tłumaczeń">Generowanie tłumaczeń</a></li>
+      </ul>
+    </li>
+    <li><a href="#dodawanie-nowego-języka">Dodawanie nowego języka</a></li>
+    <li><a href="#aktywacja-i-deaktywacja-języków">Aktywacja i deaktywacja języków</a></li>
+    <li><a href="#translating-theme-strings-for-website-epub-and-pdf">Translating theme strings for website, EPUB, and PDF</a></li>
+    <li><a href="#generate-translationssh">generate-translations.sh</a></li>
+  </ul>
+</nav>
+</details>
+
+
+    <p>Tłumaczenie dokumentacji darktable utrzymywane jest na <a href="https://hosted.weblate.org/projects/darktable-documentation/" target="_blank" data-new-tab="opens in a new tab">Weblate</a>.</p>
+<h2 id="przegląd-konfiguracji-oraz-przepływu-informacji-w-procesie-tłumaczeń-z-wykorzystaniem-weblate">Przegląd konfiguracji oraz przepływu informacji w procesie tłumaczeń z wykorzystaniem Weblate<a class="dt-anchor" href="#przegl%c4%85d-konfiguracji-oraz-przep%c5%82ywu-informacji-w-procesie-t%c5%82umacze%c5%84-z-wykorzystaniem-weblate" aria-label="Link to this section">#</a></h2>
+<p>W skrócie:</p>
+<ol>
+<li>Dokumentacja jest utrzymywana głównie w języku angielskim w plikach <code>.md</code>, znajdujących się w katalogu <code>content/*.md</code>.</li>
+<li>Na ich podstawie tworzony jest plik POT (<code>po/content.pot</code>), zawierający wszystkie ciągi znaków możliwe do przetłumaczenia.</li>
+<li>Platforma Weblate zarządza poszczególnymi plikami PO dla każdego języka (<code>po/content.{lang}.po</code>), które zawierają już przetłumaczone treści.</li>
+<li>Podczas publikacji dokumentacji, za pomocą skryptu <code>generate-translations.sh</code> generowane są pliki <code>.md</code> dla poszczególnych języków; następnie narzędzie Hugo przekształca je w pliki <code>.html</code> oraz wersje w formatach EPUB i PDF.</li>
+</ol>
+<h3 id="z-githuba-do-weblate-synchronizacja-źródłowych-łańcuchów-znaków">Z GitHuba do Weblate: synchronizacja źródłowych łańcuchów znaków<a class="dt-anchor" href="#z-githuba-do-weblate-synchronizacja-%c5%bar%c3%b3d%c5%82owych-%c5%82a%c5%84cuch%c3%b3w-znak%c3%b3w" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>
+<p>Oryginalne pliki w języku angielskim (<code>content/*.md</code>) są modyfikowane za pośrednictwem pull requesta w serwisie GitHub (zob. <a href="/dtdocs/pl/contributing/workflow/">workflow</a>).</p>
+</li>
+<li>
+<p>Nocna akcja w usłudze GitHub Actions aktualizuje plik POT (<code>po/content.pot</code>), zawierający wszystkie ciągi znaków przeznaczone do tłumaczenia, za pomocą polecenia <code>generate-translations.sh --no-translations</code>. Warto zaznaczyć, że choć skrypt aktualizuje zarówno pliki POT, jak i PO, te drugie nie są commitowane w repozytorium – w naszym modelu pracy pliki PO są w całości zarządzane przez platformę Weblate, co pozwala uniknąć konfliktów przy scalaniu zmian.</p>
+</li>
+<li>
+<p>Weblate automatycznie pobiera zaktualizowany plik POT (wyzwalane przez aplikację Weblate dla GitHub) i wewnętrznie uzupełnia plik PO dla każdego tłumaczonego języka o nowe lub zaktualizowane ciągi znaków.</p>
+</li>
+<li>
+<p>Weblate commituje zmiany do GitHuba poprzez otwarcie pull requestu.</p>
+</li>
+<li>
+<p>Pull request zostaje scalny w procesie przeglądu.</p>
+</li>
+</ol>
+<h3 id="z-weblate-do-githuba-synchronizacja-tłumaczeń">Z Weblate do GitHuba: synchronizacja tłumaczeń<a class="dt-anchor" href="#z-weblate-do-githuba-synchronizacja-t%c5%82umacze%c5%84" aria-label="Link to this section">#</a></h3>
+<ol>
+<li>
+<p>Tłumaczenia odbywają się w serwisie Weblate. Wskazówki dotyczące tłumaczenia znajdziesz w <a href="/dtdocs/pl/contributing/translators-guide/">przewodniku dla tłumaczy</a>.</p>
+</li>
+<li>
+<p>Weblate wewnętrznie aktualizuje pliki PO dla poszczególnych języków i przesyła je do serwisu GitHub za pośrednictwem pull requestów. Aby ograniczyć liczbę takich zgłoszeń, proces ten odbywa się partiami.</p>
+</li>
+</ol>
+<h3 id="generowanie-tłumaczeń">Generowanie tłumaczeń<a class="dt-anchor" href="#generowanie-t%c5%82umacze%c5%84" aria-label="Link to this section">#</a></h3>
+<p>Podczas publikacji w serwisie <a href="https://docs.darktable.org" target="_blank" data-new-tab="opens in a new tab">docs.darktable.org</a> przetłumaczone pliki <code>.md</code> są generowane na podstawie plików <code>.po</code> znajdujących się w katalogu <code>/po/</code> przy użyciu polecenia <code>generate-translations.sh --no-update</code>. Ten krok jest wyłączony w procesie automatycznego budowania strony w <a href="https://darktable-org.github.io/dtdocs/" target="_blank" data-new-tab="opens in a new tab">GitHub Pages</a>.</p>
+<h2 id="dodawanie-nowego-języka">Dodawanie nowego języka<a class="dt-anchor" href="#dodawanie-nowego-j%c4%99zyka" aria-label="Link to this section">#</a></h2>
+<ol>
+<li>
+<p>Dodaj nowy język do Weblate. Informacje na temat tego, jak to zrobić, znajdziesz w <a href="https://docs.weblate.org/en/latest/devel/translations.html#adding-new-translations" target="_blank" data-new-tab="opens in a new tab">dokumentacji Weblate</a>. Upewnij się, że nowo utworzony plik PO został zatwierdzony (commited) w repozytorium dtdocs.</p>
+</li>
+<li>
+<p>W plikach <code>config.yaml</code>, <code>config-pdf.yaml</code> oraz <code>config-epub.yaml</code>znajdź linie <code>languages:</code>.</p>
+</li>
+<li>
+<p>Dodaj język, który chcesz tłumaczyć. Przykładowy wpis dla języka angielskiego wygląda tak:</p>
+<pre tabindex="0"><code>  en-us:
+    title: darktable user manual
+    weight: 1
+</code></pre></li>
+<li>
+<p>Add new language files in the Hugo theme directories (<code>themes/hugo-darktable-docs-epub-theme/i18n</code>, <code>themes/hugo-darktable-docs-pdf-theme/i18n</code>, and <code>themes/hugo-darktable-docs-theme/i18n</code>).</p>
+</li>
+</ol>
+<h2 id="aktywacja-i-deaktywacja-języków">Aktywacja i deaktywacja języków<a class="dt-anchor" href="#aktywacja-i-deaktywacja-j%c4%99zyk%c3%b3w" aria-label="Link to this section">#</a></h2>
+<p>Języki kontrolowane są przez dwa niezależne systemy, które muszą być synchronizowane ręcznie.</p>
+<ul>
+<li>
+<p><strong><code>config.yaml</code> oraz <code>config-pdf.yaml</code></strong> — konfiguracja systemu hugo. Języki wymienione w tych plikach otrzymują własną sekcję w wygenerowanej witrynie internetowej lub pliku PDF.</p>
+</li>
+<li>
+<p><strong><code>disable-languages</code></strong> — Lista kodów języków, oddzielonych spacjami, znajdująca się w katalogu głównym repozytorium. Skrypt <code>generate-translations.sh</code> odczytuje ten plik i pomija generowanie plików <code>.{lang}.md</code> dla wszystkich języków wymienionych na liście, niezależnie od tego, czy istnieje dla nich plik PO.</p>
+</li>
+</ul>
+<p>Przełącznik języków w motywie wyświetla dany język tylko wtedy, gdy dla bieżącej strony istnieją przetłumaczone pliki z rozszerzeniem <code>.{lang}.md</code>. Mechanizm ten wykorzystuje zmienne Hugo <code>.IsTranslated</code> oraz <code>.Translations</code>, które odnoszą się do rzeczywistych plików zapisanych na dysku, a nie do wpisów w pliku <code>config.yaml</code>. W rezultacie język uwzględniony w <code>config.yaml</code>, ale jednocześnie wymieniony na liście <code>disable-languages</code>, nie pojawi się w przełączniku, ponieważ nie są dla niego generowane żadne przetłumaczone pliki. Wpis dotyczący tego języka w <code>config.yaml</code> pozostaje nieaktywny, dopóki nie zostanie on usunięty z listy <code>disable-languages</code>.</p>
+<p>Aby włączyć język, musi on znajdować się w plikach <code>config.yaml</code>, <code>config-pdf.yaml</code> oraz <code>config-epub.yaml</code> i nie może być uwzględniony w sekcji <code>disable-languages</code>.</p>
+<p>Aby wyłączyć język, należy umieścić go w <code>disable-languages</code>. Wpisy w plikach <code>config.yaml</code>, <code>config-pdf.yaml</code> oraz <code>config-epub.yaml</code> mogą pozostać na swoim miejscu – przydadzą się, jeśli język zostanie ponownie włączony.</p>
+<h2 id="translating-theme-strings-for-website-epub-and-pdf">Translating theme strings for website, EPUB, and PDF<a class="dt-anchor" href="#translating-theme-strings-for-website-epub-and-pdf" aria-label="Link to this section">#</a></h2>
+<p>Istnieją trzy motywy dokumentacji darktable: jeden dla strony HTML, jeden dla EPUB i jeden dla pliku PDF. Każdy z nich posiada zestaw kilku łańcuchów znakowych interfejsu (np. &ldquo;Spis treści&rdquo;, &ldquo;Copyright&rdquo;, &ldquo;Wyszukiwanie&rdquo;), które muszą być przetłumaczone ręcznie — te ciągi znaków nie są objęte systemem Weblate.</p>
+<ol>
+<li>
+<p>Go to <code>themes/hugo-darktable-docs-theme/i18n</code>.</p>
+</li>
+<li>
+<p>Copy the file <code>en-us.yaml</code> and name the new file after your language using a locale code with a dash (e.g. <code>de-de.yaml</code>, <code>fr-fr.yaml</code>).</p>
+</li>
+<li>
+<p>Translate the strings in the new yaml file.</p>
+</li>
+<li>
+<p>Sprawdź przetłumaczony plik yaml w git, wypchnij go na GitHub i otwórz pull request, aby zmiany zostały zaakceptowane.</p>
+</li>
+<li>
+<p>Powtórz te czynności dla katalogów <code>themes/hugo-darktable-docs-epub-theme/i18n</code> oraz <code>themes/hugo-darktable-docs-pdf-theme/i18n</code>. Motywy te wykorzystują krótsze kody ustawień regionalnych, zawierające jedynie kod języka (np. <code>de.yaml</code>) lub – w przypadku wariantów regionalnych – kod z podkreśleniem (np. <code>pt_br.yaml</code>).</p>
+</li>
+</ol>
+<h2 id="generate-translationssh">generate-translations.sh<a class="dt-anchor" href="#generate-translationssh" aria-label="Link to this section">#</a></h2>
+<p>Ten skrypt jest używany przez nocne zadanie w GitHub Actions; może być również uruchamiany lokalnie przez osoby utrzymujące projekt, jeśli muszą one ręcznie zaktualizować tłumaczenia lub przeprowadzić debugowanie procesu budowania.</p>
+<p>Skrypt stanowi nakładkę na narzędzie <code>po4a</code>, służącą do koordynowania współpracy między oryginalnymi plikami <code>.md</code> a ich tłumaczeniami. Skrypt odczytuje plik <code>disable-languages</code> znajdujący się w katalogu głównym repozytorium, wyklucza z procesu języki wymienione w tym pliku, tworzy tymczasowy plik konfiguracyjny dla <code>po4a</code> (uwzględniający wszystkie pliki z katalogu <code>content/**/*.md</code>), a następnie wywołuje polecenie <code>po4a $1 --verbose $po4a_conf</code> — przekazując podany argument bezpośrednio do <code>po4a</code>.
+Wymagane jest podanie jednego z trzech argumentów.</p>
+<dl>
+<dt id="--no-translations"><code>--no-translations</code></dt>
+<dd>Generuje pliki POT oraz PO (<code>po/content.pot</code> i <code>po/content.{lang}.po</code>) na podstawie źródłowych plików <code>.md</code> (<code>content/*.md</code>). <em>Nie</em> tworzy żadnych przetłumaczonych plików wyjściowych. Nowe lub zmienione fragmenty tekstu ze plików źródłowych są przenoszone do plików POT/PO, jednak pliki <code>*.{lang}.md</code> nie są tworzone. Opcja ta jest używana po wprowadzeniu zmian w angielskich plikach źródłowych, w celu przygotowania plików POT i PO dla systemu Weblate.</dd>
+<dt id="--no-update"><code>--no-update</code></dt>
+<dd>Generuje przetłumaczone pliki Markdown na podstawie istniejących plików PO, bez aktualizowania plików POT/PO. Oznacza to, że pliki źródłowe (<code>content/*.md</code>) nie są ponownie odczytywane; istniejące tłumaczenia są bezpośrednio przekształcane w zlokalizowane pliki <code>.{lang}.md</code>.</dd>
+<dt id="--rm-translations"><code>--rm-translations</code></dt>
+<dd>Usuwa wygenerowane przetłumaczone pliki. <code>po4a</code> usuwa zlokalizowane pliki wyjściowe <code>*.{lang}.md</code>, utworzone wcześniej za pomocą opcji <code>--no-update</code>. Pliki PO/POT pozostają nienaruszone.</dd>
+</dl>
+
+
+    
+    <h2 class="translations_head">Translations</h2>
+    <ul class="translations">
+        
+        <li><a href="/dtdocs/en/contributing/translations-setup/">
+            English: translations setup
+        </a></li>
+        
+        <li><a href="/dtdocs/fr/contributing/translations-setup/">
+            Français: Configuration des traductions
+        </a></li>
+        
+        <li><a href="/dtdocs/de/contributing/translations-setup/">
+            German: Übersetzungs-Abläufe
+        </a></li>
+        
+        <li><a href="/dtdocs/lo/contributing/translations-setup/">
+            Lao: ການຕັ້ງຄ່າການແປພາສາ
+        </a></li>
+        
+        <li><a href="/dtdocs/uk/contributing/translations-setup/">
+            Ukrainian: Налаштування перекладів
+        </a></li>
+        
+    </ul>
+    
+</article>
+
+<nav class="prev-next" aria-label="Page navigation">
+    
+    <a href="/dtdocs/pl/contributing/workflow/" class="prev-next__link prev-next__link--prev">
+        <span class="prev-next__label">Previous</span>
+        <span class="prev-next__title">organizacja pracy</span>
+    </a>
+    
+    
+    <a href="/dtdocs/pl/contributing/translators-guide/" class="prev-next__link prev-next__link--next">
+        <span class="prev-next__label">Next</span>
+        <span class="prev-next__title">przewodnik dla tłumaczy</span>
+    </a>
+    
+</nav>
+
+
+<div class="dt-page-meta">
+    <a href="/dtdocs/pl/darktable_user_manual.pdf"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>Download manual (PDF)</a>
+</div>
+
+
+
+                    </div>
+                </main>
+                <aside class="dt-toc d-none d-xl-block">
+                    
+<div class="dt-toc__inner">
+    <a class="dt-toc__title" href="#" title="Back to top" aria-label="Table of Contents, Back to top">Table of Contents</a>
+    <nav id="TableOfContents" aria-label="Table of Contents">
+  <ul>
+    <li><a href="#przegląd-konfiguracji-oraz-przepływu-informacji-w-procesie-tłumaczeń-z-wykorzystaniem-weblate">Przegląd konfiguracji oraz przepływu informacji w procesie tłumaczeń z wykorzystaniem Weblate</a>
+      <ul>
+        <li><a href="#z-githuba-do-weblate-synchronizacja-źródłowych-łańcuchów-znaków">Z GitHuba do Weblate: synchronizacja źródłowych łańcuchów znaków</a></li>
+        <li><a href="#z-weblate-do-githuba-synchronizacja-tłumaczeń">Z Weblate do GitHuba: synchronizacja tłumaczeń</a></li>
+        <li><a href="#generowanie-tłumaczeń">Generowanie tłumaczeń</a></li>
+      </ul>
+    </li>
+    <li><a href="#dodawanie-nowego-języka">Dodawanie nowego języka</a></li>
+    <li><a href="#aktywacja-i-deaktywacja-języków">Aktywacja i deaktywacja języków</a></li>
+    <li><a href="#translating-theme-strings-for-website-epub-and-pdf">Translating theme strings for website, EPUB, and PDF</a></li>
+    <li><a href="#generate-translationssh">generate-translations.sh</a></li>
+  </ul>
+</nav>
+</div>
+
+                </aside>
+            </div>
+            
+        </div>
+
+    </body>
+</html>
