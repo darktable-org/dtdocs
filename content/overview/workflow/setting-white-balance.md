@@ -1,6 +1,6 @@
 ---
 title: setting white balance
-id: white-balance
+id: setting-white-balance
 weight: 32
 ---
 

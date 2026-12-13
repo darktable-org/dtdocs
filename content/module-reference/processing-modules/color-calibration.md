@@ -24,6 +24,14 @@ output
 
 {{< /details >}}
 
+
+---
+
+**Note:** this page documents the _color calibration_ module. In order to understand how white balancing is done in darktable, and how various modules work together, please read [setting white balance](../../overview/workflow/setting-white-balance.md).
+
+---
+
+
 A fully-featured color-space correction, white balance adjustment and channel mixer module.
 
 This simple yet powerful module can be used in the following ways:

@@ -23,6 +23,12 @@ output
 
 {{< /details >}}
 
+---
+
+**Note:** this page documents the _white balance_ module. In order to understand how white balancing is done in darktable, and how various modules work together, please read [setting white balance](../../overview/workflow/setting-white-balance.md).
+
+---
+
 Adjust the white balance of the image by altering the temperature and tint, defining a coefficient for each RGB channel, or choosing from list of predefined white balance settings.
 
 The default settings for this module are derived from the camera white balance stored in the image's Exif data.
@@ -31,7 +37,7 @@ White balance is not intended as a "creative" module -- its primary goal is to t
 
 ---
 
-**Note:** The [_color calibration_](./color-calibration.md) module now provides a more accurate method, and, if desired, an alternative way of controlling white balance. The _color calibration_ module can be enabled by default for new images by selecting "scene-referred" (filmic, sigmoid, AgX or spektrafilm) in [preferences > processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the comuptations performed by _color calibration_, ensuring a single point to control white balance.
+**Note:** The [_color calibration_](./color-calibration.md) module now provides a more accurate method, and, if desired, an alternative way of controlling white balance. The _color calibration_ module can be enabled by default for new images by selecting "scene-referred" (filmic, sigmoid, AgX or spektrafilm) in [preferences > processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the computations performed by _color calibration_, ensuring a single point to control white balance.
 
 ---
 
@@ -49,7 +55,7 @@ tint
 
 ## white balance presets
 
-setting
+settings
 : Choose from a predetermined list of white balances. The available settings are derived from the presets available in the camera used to take the photograph. The following options are provided in addition to any camera-defined white balance presets.
 
 : - _as shot_: The white balance as reported by the camera
@@ -58,16 +64,14 @@ setting
 
 : - _user modified_: The most recently modified setting. Manual adjustment of temperature, tint or r/g/b channel coefficients will automatically select this option. Choose this setting after selecting any other preset to return parameters to the most recent user-modified state
 
-: New with darktable 5.8: the modes above can be combined with _prepare data for color calibration_. The _as shot to reference_ mode has been removed, replaced by _as shot_ and _prepare data for color calibration_. Please see the details below.
-
 : - _camera reference_: Set the temperature to the camera reference white point, which is assumed to be D65 (or ~6502K). The white balance channel multipliers are calculated such that pure white in the camera colorspace is converted into pure white in sRGB D65 (where pure white means that each color channel has an equal value).
 
+: For convenience these modes can also be set by clicking on one of the buttons in the [button bar](#button-bar) above the _settings_ drop-down.
+
 prepare data for color calibration
-: In darktable versions before 5.8
+: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact method of applying white balance), and is therefore checked by default if using one of the [scene-referred workflows](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults). It should be turned off, and is therefore unchecked by default, when using the [_display-referred (legacy)_ or _none_ workflow](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults). For the technical background, please see [setting white balance > input color profile](../../overview/workflow/setting-white-balance.md#input-color-profile).
 
-which will then use them to calculate the required chromatic adaptation if its illuminant is set to _from the white balance module_. Previously, only _as shot_ could be used in a similar fashion, via the _as shot to reference_ mode, and _color calibration_ required setting the illuminant explicitly. The _as shot to reference_ has been removed, it is equivalent with mode _as shot_ and _prepare data for color calibration_ checked. The change enables central control of white balance via the _white balance_ module. The selected white balance is used in processing modules before [_input color profile_](./input-color-profile.md) for slightly better results in [_highlights reconstruction_](./highlight-reconstruction.md), [_raw chromatic aberrations_](./raw-chromatic-aberrations.md), [_demosaic_](./demosaic.md) or [_denoise (profiled)_](./denoise-profiled.md). The setting is then reverted later in the pipe in _input color profile_ to the camera reference white point as in _camera reference_; that is the white balance the camera profile was optimised for. The final white balance is then set by _color calibration_, which calculates the adaptation from the settings of _white balance_ by default. Please note that, in a few cases, the coefficients reported by the camera for 'as shot' are bad so you might prefer _camera reference_ for those cameras.
-
-: For convenience these modes can also be set by clicking on one of the buttons in the [button bar](#button-bar) above the _setting_ drop-down.
+: **Note:** Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
 
 finetune
 : Finetune a camera-specific white balance preset. This is only shown if it is available for the camera in question. The direction of adjustment is dependent on the provided presets. If your camera doesn't have white balance presets available, check [this guide](https://github.com/darktable-org/darktable/wiki/White-balance-presets) to see how you can submit your own.
