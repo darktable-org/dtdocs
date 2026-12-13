@@ -25,6 +25,12 @@ output
 
 Attempt to reconstruct color information for pixels that are clipped in one or more RGB channel.
 
+---
+
+**Note:** This module is enabled by default for all raw images, except those from monochrome sensors. When an unedited raw image is first opened in the darkroom with the default "inpaint opposed" method and no clipped pixels are detected, the module is automatically disabled.
+
+---
+
 # clipping
 
 Clipping occurs when the amount of captured light exceeds either the capacity of a camera's sensor to record that light (photosite saturation) or the capacity of the Raw file to store it (digital clipping). Once a pixel is clipped we can no longer know the precise brightness of that pixel -- only that it is equal to or greater than the maximum value that pixel can store.
