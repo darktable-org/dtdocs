@@ -65,8 +65,8 @@ includes white balance) were merged into darktable; both are now under
   written; the outdated preference name (`color-calibration.md:47`) is fixed
   after `315a096b`. Three optional points left.
 - [x] [02 "prepare data for color calibration" replaces "as shot to reference"](02-prepare-data-checkbox-replaces-as-shot-to-reference.md)
-  written (`315a096b`); one leftover (link the entry from
-  `color-calibration.md:69` and `:116`) and one optional point.
+  written (`315a096b`); linked from `color-calibration.md:69` and `:116`.
+  One optional point left; the link from "CAT warnings" waits for issue 06.
 - [ ] [03 white balance controls are locked unless color calibration follows white balance](03-white-balance-controls-lock.md)
   white balance and color calibration pages: what is locked, what is not, why,
   how to unlock. Not started.

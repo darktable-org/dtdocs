@@ -74,10 +74,11 @@ Line numbers at `315a096b`.
   defaults come from the camera's white balance.
 
 `module-reference/processing-modules/color-calibration.md`:
-- [ ] link the checkbox name to
+- [x] link the checkbox name to
   `white-balance.md#prepare-data-for-color-calibration` where "from the white
   balance module" is described (`:69`, `:116`; issue 01) and in "CAT
-  warnings" (issue 06).
+  warnings" (issue 06). Done at `:69` and `:116`. "CAT warnings" doesn't
+  name the checkbox yet: link it when issue 06 rewrites that section.
 
 ## Status (2026-12-13, `315a096b`)
 

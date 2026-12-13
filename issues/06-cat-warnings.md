@@ -32,6 +32,8 @@ The warnings that color calibration sets on itself and on white balance
   data for color calibration" first). Keep "can be ignored" only for the
   D65-screen workaround.
 - [ ] add item 1 and item 3.
+- [ ] where the section names "prepare data for color calibration", link it to
+  `./white-balance.md#prepare-data-for-color-calibration` (issue 02).
 - **:148**: still correct, no change.
 
 `module-reference/processing-modules/white-balance.md`:
