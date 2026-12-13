@@ -196,17 +196,22 @@ Checked against darktable `dad43d1ae5` and dtdocs:
 Missing compared with the outline:
 - [ ] **Section 2, setting the white balance in color calibration instead**:
   only mixed light is covered. The lock and its reason (issue 03) are in
-  the new section "set the illuminant once" (uncommitted, 2026-12-13). Not
+  the new section "set the illuminant once" (`2d3add32`). Not
   mentioned: light far from daylight (issue 09); the
   D65-screen workaround (issue 07). "white balance for the impatient" says
   "for most images and cameras"; the exceptions need a sentence each, or a
   link.
 - [x] **The unticked checkbox**: what happens (same result as "as shot in
   camera", both modules warn; issue 06).
-  Moved from `color-calibration.md:69` on 2026-12-13 (uncommitted) to the
-  new "notes on interactions" section, subsection "when _prepare data for
-  color calibration_ is unchecked"; the color calibration page keeps "it
-  needs ... checked" and links there.
+  Moved from `color-calibration.md:69` in `2d3add32` to the new "notes on
+  interactions" section, subsection "when _prepare data for color
+  calibration_ is unchecked"; the color calibration page keeps "it needs
+  ... checked" and links there, and so does the white balance checkbox
+  entry. The subsection notes the "camera reference" exception (checkbox
+  hidden); "set the illuminant once" links to it. In `e5bfe6c2`:
+  the subsection says the checkbox is checked by default for new
+  scene-referred edits of color raw images, and the section intro's typo is
+  fixed.
 - [ ] **Section 5, other cases**: display-referred and "none" (no color
   calibration by default), non-raw images (color calibration not
   auto-applied, checkbox unticked), monochrome raws.

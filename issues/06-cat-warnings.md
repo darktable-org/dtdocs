@@ -44,7 +44,7 @@ The warnings that color calibration sets on itself and on white balance
 Not started. The conditions and texts are unchanged in `dad43d1ae5`. What
 the unticked checkbox does is now explained on the workflow page
 (`setting-white-balance.md`, "when _prepare data for color calibration_ is
-unchecked", 2026-12-13); the CAT tab text links there. Warning 1 can link
+unchecked", `2d3add32`); the CAT tab text links there. Warning 1 can link
 there instead of repeating it.
 
 ## Questions users asked (thread)

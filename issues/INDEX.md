@@ -41,6 +41,15 @@ Then in `315a096b`:
   setting-white-balance`); notes at the top of the white balance and color
   calibration pages link to it (04, 13)
 
+Then in `64bf6645`, `19fbd602`, `2d3add32` and `e5bfe6c2`:
+- color calibration: links to the checkbox (02), the adaptation option
+  renamed _none (bypass)_ as in darktable
+- the workflow page: new section "notes on interactions" with "set the
+  illuminant once" (03) and "when _prepare data for color calibration_ is
+  unchecked" (13); the module pages link there instead of repeating them
+- white balance: the "prepare data for color calibration" entry split into
+  paragraphs, its display-referred wording revised (02)
+
 A Hugo 0.170.1 build of `315a096b` (the version `flake.lock` pins) has no
 broken links in the English pages, `#section` links included.
 
@@ -67,12 +76,14 @@ includes white balance) were merged into darktable; both are now under
   after `315a096b`. Three optional points left.
 - [x] [02 "prepare data for color calibration" replaces "as shot to reference"](02-prepare-data-checkbox-replaces-as-shot-to-reference.md)
   written (`315a096b`); linked from `color-calibration.md:69` and `:116`.
-  One optional point left; the link from "CAT warnings" waits for issue 06.
+  The entry links to the workflow page's unchecked-checkbox subsection
+  (`2d3add32`), and is split into paragraphs (`e5bfe6c2`). One optional
+  point left; the link from "CAT warnings" waits for issue 06.
 - [ ] [03 white balance controls are locked unless color calibration follows white balance](03-white-balance-controls-lock.md)
   explanation moved to the workflow page's "set the illuminant once"
   section (rule, reason, how to unlock); white balance keeps a short note
-  (rule, reason, label), color calibration one sentence and a link.
-  Missing: what stays available.
+  (rule, reason, label), color calibration one sentence and a link
+  (`2d3add32`). Missing on the white balance page: what stays available.
 - [ ] [04 Where to set the white balance now (workflow guidance)](04-where-to-set-white-balance.md)
   the white balance note is rewritten and the module pages link to the
   workflow page; color calibration, preferences > processing, `process.md` and

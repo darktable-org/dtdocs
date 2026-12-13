@@ -56,7 +56,7 @@ there" (`temperature.c:2298-2305`).
   controls.
 
 `overview/workflow/setting-white-balance.md` (issue 13):
-- [ ] mention the lock in one sentence, with the reason, where the page
+- [x] mention the lock in one sentence, with the reason, where the page
   describes setting the white balance in color calibration. Its first
   version (`60ddaef1`) doesn't. The details above stay on the white balance
   page.
@@ -66,7 +66,7 @@ there" (`temperature.c:2298-2305`).
 The code is unchanged in `dad43d1ae5` (rule, locked controls, label and
 tooltip).
 
-Restructured on 2026-12-13 (uncommitted): the explanation and the ways to
+Restructured in `2d3add32`: the explanation and the ways to
 unlock moved to a new section "set the illuminant once" on the workflow
 page, so that the module pages don't repeat it.
 - color calibration: the note after the illuminant list (the rule and the
@@ -76,8 +76,11 @@ page, so that the module pages don't repeat it.
 - white balance: a note at the start of "module controls" gives the rule,
   the reason, the label, and links to the new section. Not covered: what
   stays available.
-- workflow page: section "set the illuminant once" gives the rule, the
-  reason, and the two ways to unlock (more than the one sentence planned).
+- workflow page: section "set the illuminant once" (under "notes on
+  interactions") gives the rule, the reason, and the two ways to unlock
+  (more than the one sentence planned). Ticked above. The part on setting
+  the white balance in color calibration (issue 13, section 2) is not
+  written yet; when it is, it can link to this section.
 
 ## Questions users asked (thread)
 

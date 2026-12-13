@@ -106,8 +106,7 @@ Checked against darktable `dad43d1ae5`:
 
 Left to do:
 - [x] **`:47`** (`:55` in `315a096b`): named "auto-apply chromatic adaptation
-  defaults" with "modern"/"legacy" values. Fixed in an uncommitted change
-  after `315a096b`: it now names "auto-apply pixel workflow defaults" with
+  defaults" with "modern"/"legacy" values. Fixed in `93dbfc33`: it now names "auto-apply pixel workflow defaults" with
   the scene-referred options, and _display-referred (legacy)_ or _none_ for
   white balance without color calibration, linking to the preference's
   entry. Checked against `darktableconfig.xml.in:4264-4274` and
@@ -128,8 +127,10 @@ Left to do:
   illuminant", `channelmixerrgb.c:2222-2229`).
 - [ ] Optional, **`:108`**: the entry doesn't say that the adaptation dropdown
   is grayed out (`channelmixerrgb.c:4544`), nor that every other illuminant
-  locks white balance's controls (issue 03). The lock is now covered by the
-  note after the illuminant list (`:118-123`, uncommitted after `be87d1ae`).
+  locks white balance's controls (issue 03). The lock is now covered: the
+  entry ends with "Other illuminants usually disable most controls in
+  _white balance_" and a link to the workflow page (`2d3add32`). The grayed-out
+  adaptation dropdown is still not mentioned.
 - [x] Optional: option names appear in quotes in the new paragraphs
   (`:49-65`) and in italics in the illuminant list (`:104-108`) and on the
   workflow page.

@@ -108,6 +108,18 @@ Rendered with Hugo 0.170.1: the entry is a proper definition list entry
 the `#auto-apply-pixel-workflow-defaults` and `#input-color-profile`
 anchors included.
 
+Changed after `315a096b`:
+- `2d3add32`: the entry links to the workflow page's new subsection "when
+  _prepare data for color calibration_ is unchecked" (issue 13), which now
+  holds what `color-calibration.md:69` said about the unticked checkbox.
+- `e5bfe6c2`: the entry is split into four paragraphs, each
+  starting with `: ` (checked when color calibration adapts, with the link;
+  display-referred and "none"; technical background; the "as shot to
+  reference" note). The display-referred paragraph now says the checkbox
+  "only makes sense if _color calibration_ does chromatic adaptation", which
+  by default it doesn't there. Rendered and link-checked: one definition,
+  no broken links.
+
 Users read the checkbox as passing white balance's settings to color
 calibration (thread #165, #168, #170, #174). The module page no longer says
 anything that suggests it; the workflow page should rule it out (issue 13).
