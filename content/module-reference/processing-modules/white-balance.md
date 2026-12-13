@@ -31,7 +31,7 @@ White balance is not intended as a "creative" module -- its primary goal is to t
 
 ---
 
-**Note:** The [_color calibration_](./color-calibration.md) module now provides a more modern and flexible method of controlling white balance. The _color calibration_ module can be enabled by default for new images by selecting "scene-referred" (filmic or sigmoid) in [preferences > processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md). Some basic settings are still required (and applied automatically) in the _white balance_ module, so that [_demosaic_](./demosaic.md) works correctly.
+**Note:** The [_color calibration_](./color-calibration.md) module now provides a more accurate method, and, if desired, an alternative way of controlling white balance. The _color calibration_ module can be enabled by default for new images by selecting "scene-referred" (filmic, sigmoid, AgX or spektrafilm) in [preferences > processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the comuptations performed by _color calibration_, ensuring a single point to control white balance.
 
 ---
 
@@ -58,9 +58,14 @@ setting
 
 : - _user modified_: The most recently modified setting. Manual adjustment of temperature, tint or r/g/b channel coefficients will automatically select this option. Choose this setting after selecting any other preset to return parameters to the most recent user-modified state
 
+: New with darktable 5.8: the modes above can be combined with _prepare data for color calibration_. The _as shot to reference_ mode has been removed, replaced by _as shot_ and _prepare data for color calibration_. Please see the details below.
+
 : - _camera reference_: Set the temperature to the camera reference white point, which is assumed to be D65 (or ~6502K). The white balance channel multipliers are calculated such that pure white in the camera colorspace is converted into pure white in sRGB D65 (where pure white means that each color channel has an equal value).
 
-: - _as shot to reference_ (default): The white balance as reported by the camera is used in processing modules before [_input color profile_](./input-color-profile.md) for slightly better results in [_highlights reconstruction_](./highlight-reconstruction.md), [_raw chromatic aberrations_](./raw-chromatic-aberrations.md), [_demosaic_](./demosaic.md) or [_denoise (profiled)_](./denoise-profiled.md). This is corrected later in the pipe in _input color profile_ to the camera reference white point as in _camera reference_. Please note that, in a few cases, the coefficients reported by the camera for 'as shot' are bad so you might prefer _camera reference_ for those cameras.
+prepare data for color calibration
+: In darktable versions before 5.8
+
+which will then use them to calculate the required chromatic adaptation if its illuminant is set to _from the white balance module_. Previously, only _as shot_ could be used in a similar fashion, via the _as shot to reference_ mode, and _color calibration_ required setting the illuminant explicitly. The _as shot to reference_ has been removed, it is equivalent with mode _as shot_ and _prepare data for color calibration_ checked. The change enables central control of white balance via the _white balance_ module. The selected white balance is used in processing modules before [_input color profile_](./input-color-profile.md) for slightly better results in [_highlights reconstruction_](./highlight-reconstruction.md), [_raw chromatic aberrations_](./raw-chromatic-aberrations.md), [_demosaic_](./demosaic.md) or [_denoise (profiled)_](./denoise-profiled.md). The setting is then reverted later in the pipe in _input color profile_ to the camera reference white point as in _camera reference_; that is the white balance the camera profile was optimised for. The final white balance is then set by _color calibration_, which calculates the adaptation from the settings of _white balance_ by default. Please note that, in a few cases, the coefficients reported by the camera for 'as shot' are bad so you might prefer _camera reference_ for those cameras.
 
 : For convenience these modes can also be set by clicking on one of the buttons in the [button bar](#button-bar) above the _setting_ drop-down.
 
