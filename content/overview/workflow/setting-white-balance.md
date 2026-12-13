@@ -74,7 +74,7 @@ instances, one per light source. Set _white balance_ for the main light, and use
 # notes on interactions
 
 Since _white balance_ and _color calibration_ are coupled, the following section collects some notes that apply to both.
-You may which to skip this section on a first read, and refer back to them when linked by the individual modules'
+You may wish to skip this section on a first read, and refer back to it when linked by the individual modules'
 documentation.
 
 ## set the illuminant once
@@ -100,9 +100,10 @@ In the first case, _prepare data for color calibration_ must also be checked in 
 
 The _from the white balance module_ illuminant of _color calibration_ needs
 [_prepare data for color calibration_](../../module-reference/processing-modules/white-balance.md#prepare-data-for-color-calibration)
-checked in _white balance_. Otherwise, both modules show a warning, and _color calibration_ gives the same result as
+checked in _white balance_ (it is checked by default for new scene-referred edits of color raw images). Otherwise, both
+modules show a warning, and _color calibration_ gives the same result as
 [_as shot in camera_](../../module-reference/processing-modules/color-calibration.md#cat-tab-controls), no matter what
-_white balance_ is set to (except _camera reference_, which hides the checkbox): changing the coefficients in _white balance_ then only changes the brightness (a side effect
-of scaling the RGB channels).
+_white balance_ is set to (except _camera reference_, which hides the checkbox): changing the coefficients in
+_white balance_ then only changes the brightness (a side effect of scaling the RGB channels).
 
 For details, please see the documentation of [_white balance_](../../module-reference/processing-modules/white-balance.md) and [_color calibration_](../../module-reference/processing-modules/color-calibration.md).

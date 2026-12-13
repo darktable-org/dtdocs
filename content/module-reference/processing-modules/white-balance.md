@@ -79,7 +79,20 @@ settings
 : For convenience these modes can also be set by clicking on one of the buttons in the [button bar](#button-bar) above the _settings_ drop-down.
 
 prepare data for color calibration
-: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact method of applying white balance), and is therefore checked by default if using one of the _scene-referred_ workflows. It should be turned off, and is therefore unchecked by default, when using the _display-referred (legacy)_ or _none_ workflow (see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)). For the technical background, please see [setting white balance > input color profile](../../overview/workflow/setting-white-balance.md#input-color-profile). For what happens if it is unchecked while _color calibration_ uses the _from the white balance module_ illuminant, see [setting white balance > when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked).
+: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. This
+option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact
+method of applying white balance), and is therefore checked by default if using one of the _scene-referred_ workflows.
+See
+[setting white balance > when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked)
+for what happens if it is unchecked.
+
+: On the other hand, _prepare data for color calibration_ only makes sense if _color calibration_ does chromatic adaptation,
+which, by default, is not the case in the _display-referred (legacy)_ and _none_ workflows (see
+[preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)).
+Therefore, it remains unchecked by default in those cases.
+
+: For the technical background, please see
+[setting white balance > input color profile](../../overview/workflow/setting-white-balance.md#input-color-profile).
 
 : **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
 
