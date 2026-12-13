@@ -51,7 +51,7 @@ there" (`temperature.c:2298-2305`).
   reason (one place to set the white balance).
 
 `module-reference/processing-modules/color-calibration.md`:
-- [ ] a short cross-reference at the illuminant description (issue 01): any
+- [x] a short cross-reference at the illuminant description (issue 01): any
   illuminant other than "from the white balance module" locks white balance's
   controls.
 

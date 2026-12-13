@@ -128,7 +128,8 @@ Left to do:
   illuminant", `channelmixerrgb.c:2222-2229`).
 - [ ] Optional, **`:108`**: the entry doesn't say that the adaptation dropdown
   is grayed out (`channelmixerrgb.c:4544`), nor that every other illuminant
-  locks white balance's controls (issue 03).
-- [ ] Optional: option names appear in quotes in the new paragraphs
+  locks white balance's controls (issue 03). The lock is now covered by the
+  note after the illuminant list (`:118-123`, uncommitted after `be87d1ae`).
+- [x] Optional: option names appear in quotes in the new paragraphs
   (`:49-65`) and in italics in the illuminant list (`:104-108`) and on the
   workflow page.
