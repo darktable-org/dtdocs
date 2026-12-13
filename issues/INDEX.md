@@ -55,9 +55,10 @@ includes white balance) were merged into darktable; both are now under
 
 - [ ] [13 New page "setting white balance" in the workflow section](13-white-balance-workflow-page.md)
   `overview/workflow/setting-white-balance.md`: first version written (`60ddaef1`);
-  both module pages link to it (`315a096b`). Missing: setting the white
-  balance in color calibration instead, the unticked checkbox, the "other
-  cases" section, and links from `process.md` and `input-color-profile.md`.
+  both module pages link to it (`315a096b`). New section "notes on
+  interactions" (the lock, the unticked checkbox). Missing: setting the white
+  balance in color calibration instead, the "other cases" section, and links
+  from `process.md` and `input-color-profile.md`.
 
 ## Shipped in master: must be documented
 
@@ -68,8 +69,10 @@ includes white balance) were merged into darktable; both are now under
   written (`315a096b`); linked from `color-calibration.md:69` and `:116`.
   One optional point left; the link from "CAT warnings" waits for issue 06.
 - [ ] [03 white balance controls are locked unless color calibration follows white balance](03-white-balance-controls-lock.md)
-  white balance and color calibration pages: what is locked, what is not, why,
-  how to unlock. Not started.
+  explanation moved to the workflow page's "set the illuminant once"
+  section (rule, reason, how to unlock); white balance keeps a short note
+  (rule, reason, label), color calibration one sentence and a link.
+  Missing: what stays available.
 - [ ] [04 Where to set the white balance now (workflow guidance)](04-where-to-set-white-balance.md)
   the white balance note is rewritten and the module pages link to the
   workflow page; color calibration, preferences > processing, `process.md` and

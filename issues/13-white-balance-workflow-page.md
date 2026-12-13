@@ -195,13 +195,18 @@ Checked against darktable `dad43d1ae5` and dtdocs:
 
 Missing compared with the outline:
 - [ ] **Section 2, setting the white balance in color calibration instead**:
-  only mixed light is covered. Not mentioned: that white balance's controls
-  then lock, and why (issue 03); light far from daylight (issue 09); the
+  only mixed light is covered. The lock and its reason (issue 03) are in
+  the new section "set the illuminant once" (uncommitted, 2026-12-13). Not
+  mentioned: light far from daylight (issue 09); the
   D65-screen workaround (issue 07). "white balance for the impatient" says
   "for most images and cameras"; the exceptions need a sentence each, or a
   link.
-- [ ] **The unticked checkbox**: what happens (same result as "as shot in
+- [x] **The unticked checkbox**: what happens (same result as "as shot in
   camera", both modules warn; issue 06).
+  Moved from `color-calibration.md:69` on 2026-12-13 (uncommitted) to the
+  new "notes on interactions" section, subsection "when _prepare data for
+  color calibration_ is unchecked"; the color calibration page keeps "it
+  needs ... checked" and links there.
 - [ ] **Section 5, other cases**: display-referred and "none" (no color
   calibration by default), non-raw images (color calibration not
   auto-applied, checkbox unticked), monochrome raws.

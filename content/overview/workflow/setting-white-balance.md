@@ -71,4 +71,38 @@ finalized in _color calibration_, you drive it through _white balance_, which he
 Unlike _white balance_, _color calibration_ can be used in several masked
 instances, one per light source. Set _white balance_ for the main light, and use _from the white balance module_ in the _color calibration_ instance masked to the area it lights. Add more instances to cover additional light sources, each with [the corresponding mask and illuminant setting](../../module-reference/processing-modules/color-calibration.md#white-balance-in-the-chromatic-adaptation-transformation-cat-tab).
 
+# notes on interactions
+
+Since _white balance_ and _color calibration_ are coupled, the following section collects some notes that apply to both.
+You may which to skip this section on a first read, and refer back to them when linked by the individual modules'
+documentation.
+
+## set the illuminant once
+
+To avoid confusion, most controls in _white balance_ are disabled if _color calibration_ does chromatic adaptation,
+unless at least one instance of _color calibration_ has the illuminant set to _from the white balance module_. The
+reason is that white balance for the only or dominant illuminant should normally be controlled in one place, either in
+_white balance_ or in _color calibration_. Since _from the white balance module_ hands that control over to
+_white balance_, no illuminant control is possible in _color calibration_, and the sliders of _white balance_ are active.
+Conversely, if no _color calibration_ instance tasked with chromatic adaptation uses the illuminant _from the white
+balance module_ setting, all white balancing is done in _color calibration_, and there is no point in changing illuminant
+settings in _white balance_, so its controls are disabled.
+
+If you would like to set the image's white balance in the _white balance_ module, make sure there is an instance of
+_color calibration_ performing chromatic adaptation with its illuminant set to _from the white balance module_
+(this is the scene-referred default for new edits, so normally you don't need to change this), or do not use _color
+calibration_ for chromatic adaptation (you may still use it as a
+[channel mixer](../../module-reference/processing-modules/color-calibration.md#channel-mixing)).
+In the first case, _prepare data for color calibration_ must also be checked in _white balance_
+(see [below](#when-prepare-data-for-color-calibration-is-unchecked)).
+
+## when _prepare data for color calibration_ is unchecked
+
+The _from the white balance module_ illuminant of _color calibration_ needs
+[_prepare data for color calibration_](../../module-reference/processing-modules/white-balance.md#prepare-data-for-color-calibration)
+checked in _white balance_. Otherwise, both modules show a warning, and _color calibration_ gives the same result as
+[_as shot in camera_](../../module-reference/processing-modules/color-calibration.md#cat-tab-controls), no matter what
+_white balance_ is set to (except _camera reference_, which hides the checkbox): changing the coefficients in _white balance_ then only changes the brightness (a side effect
+of scaling the RGB channels).
+
 For details, please see the documentation of [_white balance_](../../module-reference/processing-modules/white-balance.md) and [_color calibration_](../../module-reference/processing-modules/color-calibration.md).

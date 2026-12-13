@@ -37,11 +37,21 @@ White balance is not intended as a "creative" module -- its primary goal is to t
 
 ---
 
-**Note**: The [_color calibration_](./color-calibration.md) module now provides a more accurate method, and, if desired, an alternative way of controlling white balance. The _color calibration_ module can be enabled by default for new images by selecting _scene-referred_ (filmic, sigmoid, AgX or spektrafilm) in [preferences > processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the computations performed by _color calibration_, ensuring a single point to control white balance.
+**Note**: The [_color calibration_](./color-calibration.md) module now provides a more accurate method, and, if desired, an alternative way of controlling white balance. The _color calibration_ module can be enabled by default for new images by selecting _scene-referred_ (using any of the supported tone mappers) in [preferences > processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the computations performed by _color calibration_, ensuring a single point to control white balance.
 
 ---
 
 # module controls
+
+---
+
+**Note**: most controls in _white balance_ are disabled if _color calibration_ is used for chromatic adaptation
+and no such instance has the illuminant set to [_from the white balance module_](./color-calibration.md#cat-tab-controls).
+The _white balance_ module then displays the message "the white balance is controlled in the color calibration module".
+The reason is that white balance should normally be controlled in one place, either in _white balance_ or in _color calibration_;
+for details, see [set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
+
+---
 
 ## scene illuminant temp
 
@@ -69,7 +79,7 @@ settings
 : For convenience these modes can also be set by clicking on one of the buttons in the [button bar](#button-bar) above the _settings_ drop-down.
 
 prepare data for color calibration
-: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact method of applying white balance), and is therefore checked by default if using one of the _scene-referred_ workflows. It should be turned off, and is therefore unchecked by default, when using the _display-referred (legacy)_ or _none_ workflow (see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)). For the technical background, please see [setting white balance > input color profile](../../overview/workflow/setting-white-balance.md#input-color-profile).
+: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact method of applying white balance), and is therefore checked by default if using one of the _scene-referred_ workflows. It should be turned off, and is therefore unchecked by default, when using the _display-referred (legacy)_ or _none_ workflow (see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)). For the technical background, please see [setting white balance > input color profile](../../overview/workflow/setting-white-balance.md#input-color-profile). For what happens if it is unchecked while _color calibration_ uses the _from the white balance module_ illuminant, see [setting white balance > when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked).
 
 : **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
 

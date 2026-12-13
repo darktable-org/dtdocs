@@ -63,8 +63,21 @@ there" (`temperature.c:2298-2305`).
 
 ## Status (2026-12-13)
 
-Not started. The code is unchanged in `dad43d1ae5` (rule, locked controls,
-label and tooltip).
+The code is unchanged in `dad43d1ae5` (rule, locked controls, label and
+tooltip).
+
+Restructured on 2026-12-13 (uncommitted): the explanation and the ways to
+unlock moved to a new section "set the illuminant once" on the workflow
+page, so that the module pages don't repeat it.
+- color calibration: the note after the illuminant list (the rule and the
+  reason) is removed; the _from the white balance module_ entry ends with
+  "Other illuminants usually disable most controls in _white balance_; see
+  set the illuminant once".
+- white balance: a note at the start of "module controls" gives the rule,
+  the reason, the label, and links to the new section. Not covered: what
+  stays available.
+- workflow page: section "set the illuminant once" gives the rule, the
+  reason, and the two ways to unlock (more than the one sentence planned).
 
 ## Questions users asked (thread)
 
