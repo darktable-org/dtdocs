@@ -33,16 +33,16 @@ It is applied automatically in the scene-referred workflow, darktable's default.
 
 # color calibration
 
-The color calibration module can perform _chromatic adaptation_, a kind of white balancing that takes human vision into
+The _color calibration_ module can perform _chromatic adaptation_, a kind of white balancing that takes human vision into
 account. Chromatic adaptation works on colors. While this seems like a trivial statement, it explains why it cannot be
 used directly for mosaiced color raw images, which make up an overwhelming majority of all raw images: those only have
 data for one channel at each sensel. The _white balance_ module can scale that value (it works by applying a separate
-coefficient for each channel), but chromatic adaptation, which requires color pixels reconstructed by demosaic, cannot be
+coefficient for each channel), but chromatic adaptation, which requires color pixels reconstructed by _demosaic_, cannot be
 performed that way.
 
 One option would be to apply chromatic adaptation only after demosaicing. However,
 [_highlight reconstruction_](../../module-reference/processing-modules/highlight-reconstruction.md) and [_raw chromatic aberrations_](../../module-reference/processing-modules/raw-chromatic-aberrations.md)
-work on raw data, before [_demosaic_](../../module-reference/processing-modules/demosaic.md); both of them, and demosaic itself, too, benefit from having correctly
+work on raw data, before [_demosaic_](../../module-reference/processing-modules/demosaic.md); both of them, and _demosaic_ itself, too, benefit from having correctly
 balanced input (meaning neutral grays and whites).
 
 # working in tandem
@@ -66,7 +66,7 @@ So, after all that description: where should you set white balance, if you use t
 The effective white balance depends on the illuminant (light source) set in _color calibration_. Its default illuminant,
 _from the white balance module_, is calculated from the settings of the _white balance_ module, so you don't
 have to set white balance twice and keep the two in sync. Even though white balance is
-finalized in _color calibration_, you drive it through _white balance_, which helps demosaic and the other modules, too.
+finalized in _color calibration_, you drive it through _white balance_, which helps _demosaic_ and the other modules, too.
 
 Unlike _white balance_, _color calibration_ can be used in several masked
 instances, one per light source. Set _white balance_ for the main light, and use _from the white balance module_ in the _color calibration_ instance masked to the area it lights. Add more instances to cover additional light sources, each with [the corresponding mask and illuminant setting](../../module-reference/processing-modules/color-calibration.md#white-balance-in-the-chromatic-adaptation-transformation-cat-tab).

@@ -25,7 +25,7 @@ output
 
 ---
 
-**Note:** this page documents the _white balance_ module. In order to understand how white balancing is done in darktable, and how various modules work together, please read [setting white balance](../../overview/workflow/setting-white-balance.md).
+**Note**: this page documents the _white balance_ module. In order to understand how white balancing is done in darktable, and how various modules work together, please read [setting white balance](../../overview/workflow/setting-white-balance.md).
 
 ---
 
@@ -37,7 +37,7 @@ White balance is not intended as a "creative" module -- its primary goal is to t
 
 ---
 
-**Note:** The [_color calibration_](./color-calibration.md) module now provides a more accurate method, and, if desired, an alternative way of controlling white balance. The _color calibration_ module can be enabled by default for new images by selecting "scene-referred" (filmic, sigmoid, AgX or spektrafilm) in [preferences > processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the computations performed by _color calibration_, ensuring a single point to control white balance.
+**Note**: The [_color calibration_](./color-calibration.md) module now provides a more accurate method, and, if desired, an alternative way of controlling white balance. The _color calibration_ module can be enabled by default for new images by selecting _scene-referred_ (filmic, sigmoid, AgX or spektrafilm) in [preferences > processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the computations performed by _color calibration_, ensuring a single point to control white balance.
 
 ---
 
@@ -45,7 +45,7 @@ White balance is not intended as a "creative" module -- its primary goal is to t
 
 ## scene illuminant temp
 
-This section provides scene-illuminant _temperature_ and _tint_ controls to adjust the white balance of the image. Click on the 'scene illuminant temp' section label to cycle between 3 different [color modes](#colored-sliders) for the temperature/tint sliders.
+This section provides scene-illuminant _temperature_ and _tint_ controls to adjust the white balance of the image. Click on the _scene illuminant temp_ section label to cycle between 3 different [color modes](#colored-sliders) for the temperature/tint sliders.
 
 temperature
 : Set the color temperature in kelvin.
@@ -69,16 +69,16 @@ settings
 : For convenience these modes can also be set by clicking on one of the buttons in the [button bar](#button-bar) above the _settings_ drop-down.
 
 prepare data for color calibration
-: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact method of applying white balance), and is therefore checked by default if using one of the [scene-referred workflows](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults). It should be turned off, and is therefore unchecked by default, when using the [_display-referred (legacy)_ or _none_ workflow](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults). For the technical background, please see [setting white balance > input color profile](../../overview/workflow/setting-white-balance.md#input-color-profile).
+: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact method of applying white balance), and is therefore checked by default if using one of the _scene-referred_ workflows. It should be turned off, and is therefore unchecked by default, when using the _display-referred (legacy)_ or _none_ workflow (see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)). For the technical background, please see [setting white balance > input color profile](../../overview/workflow/setting-white-balance.md#input-color-profile).
 
-: **Note:** Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
+: **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
 
 finetune
 : Finetune a camera-specific white balance preset. This is only shown if it is available for the camera in question. The direction of adjustment is dependent on the provided presets. If your camera doesn't have white balance presets available, check [this guide](https://github.com/darktable-org/darktable/wiki/White-balance-presets) to see how you can submit your own.
 
 ## channel coefficients
 
-The RGB channel coefficients are automatically calculated from the above parameters and, as such, are hidden by default. You can expand/collapse the channel coefficients section by clicking on either the 'channel coefficients' label or the adjacent triangular button.
+The RGB channel coefficients are automatically calculated from the above parameters and, as such, are hidden by default. You can expand/collapse the channel coefficients section by clicking on either the _channel coefficients_ label or the adjacent triangular button.
 
 red/green/blue
 : Set the value of each RGB channel coefficient from 0 to 8
@@ -87,7 +87,7 @@ red/green/blue
 
 ## colored sliders
 
-By default the module's sliders are monochrome. However, two flavors of colored sliders can be enabled by clicking on the 'scene illuminant temp' section label in the module.
+By default the module's sliders are monochrome. However, two flavors of colored sliders can be enabled by clicking on the _scene illuminant temp_ section label in the module.
 
 no color (default)
 : The background of the sliders is not colored.
