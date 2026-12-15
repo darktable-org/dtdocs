@@ -11,7 +11,7 @@ Besides the global color picker described here, many darktable modules (e.g. [_t
 
 You can right-click on the sampled color values to copy them to the clipboard.
 
-As the global color picker runs at the end of the preview pixelpipe, it receives data in display color space then converts it to histogram color space. If you are using a display color space which is not "well behaved" (this is common for a device profile), then colors that are outside of the gamut of the display profile will clip or distort.
+The global color picker takes its samples at the end of the preview pixelpipe, where the image has already been converted for the screen, and shows the values in the [histogram profile](../shared/scopes.md#histogram-profile). On platforms where darktable converts the image to your display profile itself -- Linux with X11, Wayland without color management by the compositor, and Windows (see [display profile](../../../special-topics/color-management/display-profile.md)) -- colors outside the gamut of that profile are clipped in this step, and the picker shows the clipped values. On Wayland with color management by the compositor and on macOS, darktable converts the image to a wide gamut color space instead, and nothing is clipped in this step.
 
 Hover over any of the color values to show a tooltip containing more detailed information about the picked color or live color sample. This information includes RGB and Lab values as well as an approximate color name. An attempt is also made to detect skin tones and provide an appropriate description. Skin tone detection needs proper Lightness scaling (44 to 48% for African and 58 to 64% for all others) and neutral white balance.
 
