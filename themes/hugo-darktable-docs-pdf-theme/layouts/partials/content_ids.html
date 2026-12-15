@@ -1,0 +1,12 @@
+{{- /* Return the rendered content of a page with the ids of definition terms
+       (markup.goldmark.parser.autoDefinitionTermID) prefixed with the page's
+       UniqueID. All pages are rendered into one HTML document, so unprefixed
+       ids would collide, and there is no render hook for definition lists.
+       Heading ids get the same prefix in render-heading.html, links in
+       render-link.html; footnote ids are made unique by
+       markup.goldmark.extensions.footnote.enableAutoIDPrefix. */ -}}
+{{- $content := .Content -}}
+{{- with .File -}}
+  {{- $content = replaceRE `<dt id="([^"]+)"` (printf `<dt id="%s-$1"` .UniqueID) $content | safeHTML -}}
+{{- end -}}
+{{- return $content -}}
