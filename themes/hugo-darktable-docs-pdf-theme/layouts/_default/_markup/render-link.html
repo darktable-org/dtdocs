@@ -1,17 +1,55 @@
-{{ $link := strings.Replace .Destination "_index.md" "" }}
-{{ $isRemote := strings.HasPrefix $link "http" }}
-{{ $isAnchored := strings.HasPrefix $link "#" }}
-{{- if not $isRemote -}}
-{{ $url := urls.Parse $link }}
-{{- if $url.Path -}}
-{{ $fragment := "" }}
-{{- with $url.Fragment }}{{ $fragment = printf "#%s" . }}{{ end -}}
-{{- with .Page.GetPage $url.Path }}{{ $link = printf "%s%s" .Page.File.UniqueID $fragment }}{{ end }}{{ end -}}
+{{- /* All pages of a language are rendered into one HTML document for the PDF.
+       Each page is wrapped in an element whose id is the page's UniqueID, and
+       ids inside a page are prefixed with "<UniqueID>-" (render-heading.html,
+       partials/content_ids.html). Internal links therefore point to
+       "#<UniqueID>" (page) or "#<UniqueID>-<fragment>" (section of a page).
+       Unlike the HTML theme there is no fallback to the English page: it is
+       not part of this language's PDF. */ -}}
+{{- $href := "" -}}
+{{- $u := "" -}}
+{{- with try (urls.Parse .Destination) -}}
+  {{- with .Err -}}
+    {{- /* e.g. "https://..." with a no-break space before the colon (from a
+           translation): render the text and report it */ -}}
+    {{- warnidf "pdf-link-invalid" "%s: invalid link destination %q" $.Position $.Destination -}}
+  {{- else -}}
+    {{- $u = .Value -}}
+  {{- end -}}
 {{- end -}}
-{{ if $isRemote }}
-    <a href="{{ $link | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }} target="_blank">{{ .Text | safeHTML }}</a>
-{{ else if $isAnchored }}
-    <a href="#{{ with .Page.File}}{{ .UniqueID }}{{ end }}{{ $link | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
-{{ else }}
-<a href="#{{ $link | safeURL }}"{{ with .Title}} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>
-{{ end }}
+{{- if not $u -}}
+  {{- /* invalid destination: no link */ -}}
+{{- else if $u.IsAbs -}}
+  {{- $href = .Destination -}}
+{{- else -}}
+  {{- $target := false -}}
+  {{- with $u.Path -}}
+    {{- $target = $.PageInner.GetPage . -}}
+  {{- else -}}
+    {{- /* fragment only: a section of the current page */ -}}
+    {{- $target = $.PageInner -}}
+  {{- end -}}
+  {{- with $target -}}
+    {{- $uid := "" -}}
+    {{- with .File }}{{ $uid = .UniqueID }}{{ end -}}
+    {{- $href = printf "#%s" $uid -}}
+    {{- with $u.Fragment -}}
+      {{- /* Link to the section only if the target page has it: in
+             translations the anchors are built from the translated heading
+             text, so an English fragment may not exist there. Fall back to
+             the start of the target page. */ -}}
+      {{- if $target.Fragments.Identifiers.Contains . -}}
+        {{- $href = printf "#%s-%s" $uid . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- /* No target in this PDF: the page is not translated into this language
+         (po4a skips files below the translation threshold), the path is
+         wrong, or it is not a page at all (e.g. the PDF/EPUB downloads).
+         A link would lead nowhere, so only the text is rendered. */ -}}
+{{- end -}}
+{{- if $href -}}
+<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text }}</a>
+{{- else -}}
+{{ .Text }}
+{{- end -}}
+{{- "" -}}
