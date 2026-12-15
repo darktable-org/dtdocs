@@ -6,6 +6,8 @@ weight: 10
 
 In the default mode images are displayed in a grid with an adjustable number of images per row.
 
+Click the ![filemanager icon](./filemanager/filemanager-layout.png#icon) icon in the [bottom panel](../lighttable-view-layout.md#bottom-panel) to enter filemanager mode.
+
 # controls
 
 zoom

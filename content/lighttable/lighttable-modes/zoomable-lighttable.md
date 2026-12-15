@@ -6,6 +6,8 @@ weight: 20
 
 The _zoomable lighttable_ mode provides an alternative way to navigate large collections of images, but with some similarities to the filemanager mode (described below).
 
+Click the ![zoomable lighttable icon](./zoomable-lighttable/zoomable-lighttable-layout.png#icon) icon in the [bottom panel](../lighttable-view-layout.md#bottom-panel) to enter zoomable lighttable mode.
+
 # controls
 
 zoom
