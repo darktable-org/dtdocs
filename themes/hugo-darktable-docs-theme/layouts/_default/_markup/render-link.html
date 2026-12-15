@@ -5,7 +5,21 @@
   {{- if $url.Path -}}
     {{- $fragment := "" -}}
     {{- with $url.Fragment }}{{ $fragment = printf "#%s" . }}{{ end -}}
-    {{- with .Page.GetPage $url.Path }}{{ $link = printf "%s%s" .RelPermalink $fragment }}{{ end -}}
+    {{- $target := .Page.GetPage $url.Path -}}
+    {{- if not $target -}}
+      {{- /* The target page is not translated into this language (po4a skips
+             files below the translation threshold): link to the default
+             language version instead of leaving a dead "*.md" link. The
+             path is resolved from the default language version of the
+             current page, which lies in the same content directory. */ -}}
+      {{- $defaultLang := hugo.Sites.Default.Language.Lang -}}
+      {{- range .Page.AllTranslations -}}
+        {{- if and (not $target) (eq .Language.Lang $defaultLang) -}}
+          {{- $target = .GetPage $url.Path -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $target }}{{ $link = printf "%s%s" .RelPermalink $fragment }}{{ end -}}
   {{- end -}}
 {{- end -}}
 <a href="{{ $link | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isRemote }} target="_blank" data-new-tab="{{ i18n "opens-in-new-tab" | default "opens in a new tab" }}"{{ end }}>{{ .Text | safeHTML }}</a>
