@@ -148,11 +148,11 @@ corner boost / sharp center (capture sharpen)
 
 Some DNG files contain a GainMap in their `OpcodeList3` tag. This is a correction for lens shading and color shading that the camera recorded but did not apply to the raw data -- DJI drones, for example, write such a map. Without the correction, these images show darkened corners and a color cast that the camera's own JPEG does not have.
 
-If a file contains such a GainMap, the demosaic module applies it automatically, directly after demosaicing. There is no control for this correction. Because it is applied before the detail mask is calculated, capture sharpening and dual demosaicing work on the corrected data.
+If a file contains a supported GainMap, the demosaic module applies it automatically, directly after demosaicing. There is no control for this correction. Capture sharpening and dual demosaicing are performed before the correction. The detail mask is calculated afterwards, so the _details threshold_ refinement of drawn and parametric masks in later modules works on the corrected data. GainMaps with an unsupported layout are ignored; start darktable with `-d imageio` to see why a map was rejected.
 
-Edits made before darktable 5.8 are left without the correction, so that they render as before. To apply the correction to such an edit, reset the demosaic module or discard the history stack.
+Images processed with a darktable version earlier than 5.8 are left without the correction, so that they render as before. Since there is no control for the correction, the only way to apply it to such an image is to reset the demosaic module or discard the history stack. Note that resetting the module also resets all other demosaic settings, such as the demosaicing method and capture sharpening.
 
-Linear DNG files are not demosaiced. For these files, the GainMap is applied by the _flat field correction_ setting of the [_raw black/white point_](./raw-black-white-point.md) module instead.
+Linear DNG files are not demosaiced, so the demosaic module does not correct them. If such a file also contains a GainMap in its `OpcodeList2` tag, the _flat field correction_ setting of the [_raw black/white point_](./raw-black-white-point.md) module applies both maps.
 
 # presets, styles and copy/paste
 
@@ -164,6 +164,7 @@ Defining demosaic [presets](../../darkroom/processing-modules/presets.md) or usi
     - X-Trans sensors fall back to _Markjestejn_
     - Bayer4 sensors always use _VNG4_.
     - dual demosaicing will also be available on Bayer and X-Trans sensors
+1. Presets, styles and history stacks created with a darktable version earlier than 5.8 switch the [DNG GainMap](#dng-gainmap) correction off when applied, since that correction did not exist when they were created.
 1. Extra options like _green equalizing_ will only be applied where they are supported by the current sensor.
 1. In auto-applied presets with capture sharpen enabled, you might want to use the auto-calculated radius (or contrast sensitivity) instead of using hard-coded values. To achieve this, you must set the radius (or contrast sensitivity) to zero before saving the preset. If this preset is then applied to another image, darktable accepts this as a request for these values to be automatically recalculated.
 
