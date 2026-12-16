@@ -1,35 +1,46 @@
 name: github pages
 
+# Deploys the development preview to https://darktable-org.github.io/dtdocs/.
+
 on:
-  push: #run on push to master
+  push:
     branches:
-      - master  # Set a branch to deploy
-  workflow_dispatch:  # allows manual triggering from the Actions UI
+      - master
+  workflow_dispatch:  # allows manual triggering
+
+permissions:
+  contents: read
+
+# Deploy one push at a time, in order
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
 
 jobs:
+  build-and-check:
+    uses: ./.github/workflows/build-and-check.yml
+
   deploy:
+    # forks usually have no Pages set up for GitHub Actions; remove this line temporarily to test the deployment on a fork
+    if: github.repository == 'darktable-org/dtdocs'
+    needs: build-and-check
     runs-on: ubuntu-latest
+    permissions:
+      pages: write     # deploy to GitHub Pages
+      id-token: write  # verify that the deployment comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v8
         with:
-          submodules: recursive  # Fetch Hugo themes (true OR recursive)
-          fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
-      - uses: cachix/install-nix-action@v25
+          name: site
+          path: public
+
+      - uses: actions/upload-pages-artifact@v5
         with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Install assets
-        run: nix develop --command bash -c "cd themes/hugo-darktable-docs-theme/assets/ && npm ci"
-
-      - name: Check for broken links
-        run: nix develop --command bash -c "hugo server --disableFastRender --logLevel debug --config config.yaml -b http://localhost:1313/dtdocs/ & sleep 30 && lychee --exclude \.*pdf$ --exclude \.*epub$ --exclude \.*#$ --no-progress http://localhost:1313/dtdocs/index.html && pkill hugo"
-
-      - name: build site
-        run: nix develop --command bash -c "./tools/build-all.sh https://darktable-org.github.io/dtdocs/"
+          path: public
 
       - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./public
-          force_orphan: true
+        id: deployment
+        uses: actions/deploy-pages@v5
