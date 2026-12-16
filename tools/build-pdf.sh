@@ -44,24 +44,56 @@ rm -r "${HUGO_DIR}"
 mkdir -p "$HUGO_DIR"
 
 #start hugo server
-env HUGO_DISABLELANGUAGES="$disabled_languages " hugo --logLevel debug --config "${HUGO_CONFIG}" server --bind 127.0.0.1 --port 1313 --disableFastRender -d "${HUGO_DIR}" &
+env HUGO_DISABLELANGUAGES="$disabled_languages " hugo --config "${HUGO_CONFIG}" server --bind 127.0.0.1 --port 1313 --disableFastRender -d "${HUGO_DIR}" &
+hugo_pid=$!
 
+#wait until the server delivers the English start page (at most 5 minutes;
+#index.html itself is answered with a redirect to the directory);
+#uses bash's /dev/tcp because curl is not available everywhere
+server_ready() {
+   (
+      exec 3<>/dev/tcp/127.0.0.1/1313 || exit 1
+      printf 'GET /dtdocs/en/ HTTP/1.0\r\nHost: 127.0.0.1\r\n\r\n' >&3
+      read -r status <&3
+      [[ "$status" == *" 200 "* ]]
+   ) 2>/dev/null
+}
 
-sleep 30
+for i in $(seq 300)
+do
+   server_ready && break
+   if ! kill -0 "$hugo_pid" 2>/dev/null
+   then
+      echo "hugo server exited, see the messages above"
+      exit 1
+   fi
+   sleep 1
+done
 
-#make pdfs for each language
+if ! server_ready
+then
+   echo "hugo server not ready after 5 minutes"
+   pkill hugo
+   exit 1
+fi
+
+#make pdfs for each language, one after the other; set PDF_JOBS to render
+#several in parallel (each WeasyPrint process needs a fair amount of memory)
+pdf_jobs=${PDF_JOBS:-1}
+
 for language in $languages
 do
-  echo "processing language $language"
-
   if [ -d "$HUGO_DIR/$language" ]
   then
-     echo $language
      mkdir -p "$HUGO_PUBLIC/$language"
-     weasyprint -v --pdf-variant pdf/ua-1 http://127.0.0.1:1313/dtdocs/$language/index.html "$HUGO_PUBLIC/$language/darktable_user_manual.pdf"
+     echo "$language"
   else
-     echo "$language directory not found"
+     echo "$language directory not found" >&2
   fi
-done
+done | xargs -P "$pdf_jobs" -I '{}' bash -c '
+   echo "processing language {}"
+   weasyprint --pdf-variant pdf/ua-1 "http://127.0.0.1:1313/dtdocs/{}/index.html" "$1/{}/darktable_user_manual.pdf" 2>&1 | sed "s/^/[{}] /"
+   echo "finished language {}"
+' _ "$HUGO_PUBLIC"
 
 pkill hugo

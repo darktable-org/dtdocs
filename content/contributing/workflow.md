@@ -88,7 +88,7 @@ Before you can preview the site with Hugo you need to generate the stylesheets:
 
 ````
 cd ./themes/hugo-darktable-docs-theme/assets/
-npm ci
+npm ci --ignore-scripts
 ````
 
 ### 3. Start the preview

@@ -31,10 +31,10 @@ If cloning the repo fresh, remember to build the bootstrap assets locally:
 
 ```
 cd ./themes/hugo-darktable-docs-theme/assets/
-npm ci
+npm ci --ignore-scripts
 ```
 
-`npm ci` installs exactly the versions pinned in `package-lock.json`. Run it again whenever `package-lock.json` changes.
+`npm ci` installs exactly the versions pinned in `package-lock.json`; `--ignore-scripts` prevents the packages from running install scripts, which none of them needs. Run it again whenever `package-lock.json` changes.
 
 ### Updating
 
@@ -51,6 +51,16 @@ And finally make sure the stylesheets are up to date by rebuilding them (see [Ge
 This site is built with the static site generator [Hugo](https://github.com/gohugoio/hugo). It also needs the dependency dart-sass.
 
 You can use a prebuilt binary of the latest  version for your system. A detailed guide for installation of the prebuilt binaries is given in the [Hugo installation documentation](https://gohugo.io/installation/).
+
+### Deployment image
+
+docs.darktable.org is built with `./tools/build-all.sh` inside the container image `registry.opensuse.org/home/darix/apps/containers/hugo:latest`. The GitHub workflows use the same image. It is the reference environment.
+
+To run the complete build (translations, HTML, EPUB and PDF) using said container with podman locally:
+
+```
+podman run --rm --user root -v "$PWD":/dtdocs:Z -w /dtdocs registry.opensuse.org/home/darix/apps/containers/hugo:latest ./tools/build-all.sh
+```
 
 ### Local Website for development
 

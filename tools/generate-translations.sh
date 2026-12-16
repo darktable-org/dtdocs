@@ -37,11 +37,14 @@ else
     exit 1
 fi
 
+#get list of all languages that have a PO file, disabled ones included
+all_languages=$(find po -name '*.po' | cut -d . -f 2 | sort -u)
+
 #get list of disabled languages
 disabled_languages=$(cat "$PROJECT_ROOT/disable-languages")
 
 #remove disabled languages from the list
-for lang in `find po -name '*.po' | cut -d . -f 2 | sort -u`
+for lang in $all_languages
 do
    if [[ ! "$disabled_languages" == *$lang* ]]
    then
@@ -62,8 +65,12 @@ for section in content; do
 [po4a_alias:markdown] text opt:"--option markdown" opt:"--option yfm_keys=title" opt:"--addendum-charset=UTF-8" opt:"--localized-charset=UTF-8" opt:"--master-charset=UTF-8" opt:"--option neverwrap"
 
 EOF
-    # for f in $section/*.md; do
-    for f in  $(find content -type f -name '*.md'); do
+    # Only the English sources are master files: skip the <name>.<lang>.md
+    # files that po4a generated on a previous run (for every language with a
+    # PO file, disabled ones included).
+    exclude=()
+    for lang in $all_languages; do exclude+=(! -name "*.$lang.md"); done
+    for f in $(find content -type f -name '*.md' "${exclude[@]}"); do
 	# Section index pages (_index.md) usually have only their title as a
 	# translatable string. We want to generate them for every language even when
 	# untranslated, so Hugo always has a section page in each language and
@@ -76,7 +83,7 @@ EOF
 	fi
 	echo "[type: markdown] $f \$lang:$(dirname $f)/$(basename $f .md).\$lang.md$keep_opt" >> $po4a_conf
     done
-    po4a $1 --verbose $po4a_conf &
+    po4a $1 $po4a_conf &
 done
 wait
 

@@ -1,0 +1,148 @@
+name: build and check
+
+# Builds the complete site (HTML, EPUB and PDF for all enabled languages) and
+# checks its links. Called by pr-tests.yml and gh-pages.yml.
+#
+# docs.darktable.org is built on the darktable server with tools/build-all.sh
+# inside registry.opensuse.org/home/darix/apps/containers/hugo:latest, so the
+# build here runs in the same image.
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # GitHub Pages preview; also the base URL of config-pdf.yaml
+  BASE_URL: https://darktable-org.github.io/dtdocs/
+  # render 4 PDFs in parallel (the runner has 4 CPUs and 16 GB of memory)
+  PDF_JOBS: 4
+
+jobs:
+  build:
+    name: build in deployment image
+    runs-on: ubuntu-latest
+    container:
+      image: registry.opensuse.org/home/darix/apps/containers/hugo:latest
+      # the image runs as user "hugo"; GitHub container jobs need root
+      options: --user root
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Tool versions
+        run: |
+          hugo version
+          po4a --version | head -n 1
+          weasyprint --version
+
+      - name: Build site, EPUB and PDF
+        run: ./tools/build-all.sh "$BASE_URL"
+
+      # The build scripts do not stop on errors (no "set -e") and build-all.sh
+      # returns the exit code of its last command only, so check the result.
+      - name: Check that every language has HTML, EPUB and PDF
+        if: ${{ !cancelled() }}
+        run: |
+          status=0
+          languages=0
+          rows=""
+          if [ ! -f public/en/index.html ]; then
+            echo "::error::public/en/index.html is missing, the HTML build failed"
+            status=1
+          fi
+          size() { if [ -s "$1" ]; then du -h "$1" | cut -f 1; else echo MISSING; fi; }
+          printf '%-8s %-6s %-8s %-8s\n' language HTML EPUB PDF
+          for dir in public/*/; do
+            lang=$(basename "$dir")
+            [ -f "$dir/index.html" ] || continue
+            languages=$((languages + 1))
+            epub=$(size "$dir/darktable_user_manual.epub")
+            pdf=$(size "$dir/darktable_user_manual.pdf")
+            printf '%-8s %-6s %-8s %-8s\n' "$lang" ok "$epub" "$pdf"
+            rows+="| $lang | ok | $epub | $pdf |"$'\n'
+            for file in darktable_user_manual.epub darktable_user_manual.pdf; do
+              if [ ! -s "$dir/$file" ]; then
+                echo "::error::$lang: $file is missing"
+                status=1
+              fi
+            done
+          done
+          if [ $status -eq 0 ]; then
+            result="All $languages languages have HTML, EPUB and PDF."
+          else
+            result="Some output is missing, see the errors above."
+          fi
+          echo "$result"
+          {
+            echo "# Build output"
+            echo
+            echo "| language | HTML | EPUB | PDF |"
+            echo "|---|---|---|---|"
+            printf '%s' "$rows"
+            echo
+            echo "$result"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: site
+          path: public/
+          retention-days: 3
+
+  links:
+    name: check links
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      # The site is built for .../dtdocs/, so its root-relative links look like
+      # /dtdocs/en/... Placing it in site/dtdocs/ lets lychee resolve them with
+      # --root-dir.
+      - uses: actions/download-artifact@v8
+        with:
+          name: site
+          path: site/dtdocs
+
+      # Offline: only links inside the built site, no requests to other sites.
+      # Excluded: the version switcher (/usermanual/<version>/...) points to the
+      # other deployments on docs.darktable.org, and the 404 pages.
+      - name: Check links of the English manual
+        uses: lycheeverse/lychee-action@v2
+        with:
+          lycheeVersion: v0.24.2
+          output: lychee/en.md
+          args: >-
+            --offline
+            --include-fragments
+            --index-files index.html
+            --root-dir ${{ github.workspace }}/site
+            --exclude '/usermanual/'
+            --exclude-path '/404\.html$'
+            --no-progress
+            'site/dtdocs/en/**/*.html'
+
+      # Report only. Anchors are not checked: translated headings get translated
+      # ids while links keep the English anchors.
+      - name: Check links of the translations (report only)
+        if: ${{ !cancelled() }}
+        uses: lycheeverse/lychee-action@v2
+        with:
+          lycheeVersion: v0.24.2
+          output: lychee/translations.md
+          fail: false
+          args: >-
+            --offline
+            --index-files index.html
+            --root-dir ${{ github.workspace }}/site
+            --exclude '/usermanual/'
+            --exclude-path '/404\.html$'
+            --exclude-path '^site/dtdocs/en/'
+            --no-progress
+            'site/dtdocs/**/*.html'

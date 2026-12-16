@@ -2,37 +2,11 @@ name: Pull Request tests
 
 on:
   pull_request:
-    types: [opened, synchronize]
+  workflow_dispatch:  # allows manual triggering from the Actions UI
+
+permissions:
+  contents: read
 
 jobs:
-  pull-request-tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: recursive  # Fetch Hugo themes (true OR recursive)
-          fetch-depth: 0    # Fetch all history for .GitInfo and .Lastmod
-      - uses: cachix/install-nix-action@v25
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Install assets
-        run: nix develop --command bash -c "cd themes/hugo-darktable-docs-theme/assets/ && npm ci"
-
-      - name: Check for broken links
-        run: nix develop --command bash -c "hugo server --disableFastRender --logLevel debug --config config.yaml -b http://localhost:1313/dtdocs/ & sleep 30 && lychee --exclude \.*pdf$ --exclude \.*epub$ --exclude \.*#$ --no-progress http://localhost:1313/dtdocs/index.html && pkill hugo"
-
-      - name: Generate translated files
-        run: nix develop --command bash -c "cd tools && bash generate-translations.sh --no-update"
-
-      - name: Clear
-        run: nix develop --command bash -c "rm -rf public"
-
-      - name: Build
-        run: nix develop --command bash -c "hugo"
-
-      - name: Build epub
-        run: nix develop --command bash -c "cd tools && bash build-epub.sh"
-
-      - name: Build PDF
-        run: nix develop --command bash -c "hugo server --disableFastRender --config config-pdf.yaml & sleep 30 && weasyprint -v http://localhost:1313/dtdocs/en/index.html ./public/darktable_user_manual.pdf && pkill hugo"
+  build-and-check:
+    uses: ./.github/workflows/build-and-check.yml

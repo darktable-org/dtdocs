@@ -11,9 +11,6 @@ on:
     # Note: GitHub cron runs in UTC. 00:00 UTC = 01:00 CET / 02:00 CEST.
     - cron: '0 0 * * *'
   workflow_dispatch:  # allows manual triggering from the Actions UI
-#  push:
-#    branches:
-#      - master  # Set a branch to deploy
 
 # Grant the GITHUB_TOKEN write access so the job can push back
 permissions:
@@ -28,20 +25,25 @@ jobs:
   generate-pot:
     if: github.repository == 'darktable-org/dtdocs'
     runs-on: ubuntu-latest
+    # same image as the build on the darktable server, so the template is
+    # generated with the same po4a version
+    container:
+      image: registry.opensuse.org/home/darix/apps/containers/hugo:latest
+      # the image runs as user "hugo"; GitHub container jobs need root
+      options: --user root
+    defaults:
+      run:
+        shell: bash
     steps:
-      - uses: actions/checkout@v5
-        with:
-          submodules: recursive   # fetch the Hugo theme submodule
-          fetch-depth: 0          # full history (.GitInfo/.Lastmod)
+      - uses: actions/checkout@v7
 
-      - uses: cachix/install-nix-action@v31
-        with:
-          github_access_token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Mark workspace as safe for git
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
 
       # po4a updates the POT and (as a side effect) the .po files. We keep
       # only the POT below, so the .po rewrites are discarded with the runner.
       - name: Regenerate translation template
-        run: nix develop --command bash -c "./tools/generate-translations.sh --no-translations"
+        run: ./tools/generate-translations.sh --no-translations
 
       - name: Commit and push the template only
         run: |
