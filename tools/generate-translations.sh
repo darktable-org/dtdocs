@@ -83,7 +83,7 @@ EOF
 	fi
 	echo "[type: markdown] $f \$lang:$(dirname $f)/$(basename $f .md).\$lang.md$keep_opt" >> $po4a_conf
     done
-    po4a $1 --verbose $po4a_conf &
+    po4a $1 $po4a_conf &
 done
 wait
 

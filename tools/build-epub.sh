@@ -44,7 +44,7 @@ rm -r "$HUGO_DIR"
 mkdir -p "$HUGO_DIR"
 
 #build epub hugo files
-env HUGO_DISABLELANGUAGES="$disabled_languages " hugo --logLevel debug --config "${HUGO_CONFIG}" -d "${HUGO_DIR}"
+env HUGO_DISABLELANGUAGES="$disabled_languages " hugo --config "${HUGO_CONFIG}" -d "${HUGO_DIR}"
 
 if [ ! -d "$HUGO_DIR/en" ]
 then
@@ -124,7 +124,7 @@ do
      mv *.html content.opf toc.xhtml toc.ncx index.html style.css darktable-logo* OEBPS
 
      #create epub
-     zip -rX "$HUGO_PUBLIC/$language/darktable_user_manual.epub" mimetype OEBPS META-INF
+     zip -qrX "$HUGO_PUBLIC/$language/darktable_user_manual.epub" mimetype OEBPS META-INF
 
   else
      echo "$language directory not found"
