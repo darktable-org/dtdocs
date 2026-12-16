@@ -10,7 +10,7 @@ To fetch the assets (versions are pinned in `assets/package-lock.json`):
 
 ```
 cd assets
-npm ci
+npm ci --ignore-scripts
 ```
 
 ## Site Search

@@ -31,10 +31,10 @@ If cloning the repo fresh, remember to build the bootstrap assets locally:
 
 ```
 cd ./themes/hugo-darktable-docs-theme/assets/
-npm ci
+npm ci --ignore-scripts
 ```
 
-`npm ci` installs exactly the versions pinned in `package-lock.json`. Run it again whenever `package-lock.json` changes.
+`npm ci` installs exactly the versions pinned in `package-lock.json`; `--ignore-scripts` prevents the packages from running install scripts, which none of them needs. Run it again whenever `package-lock.json` changes.
 
 ### Updating
 
