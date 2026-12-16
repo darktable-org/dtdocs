@@ -52,6 +52,16 @@ This site is built with the static site generator [Hugo](https://github.com/gohu
 
 You can use a prebuilt binary of the latest  version for your system. A detailed guide for installation of the prebuilt binaries is given in the [Hugo installation documentation](https://gohugo.io/installation/).
 
+### Deployment image
+
+docs.darktable.org is built with `./tools/build-all.sh` inside the container image `registry.opensuse.org/home/darix/apps/containers/hugo:latest`. The GitHub workflows use the same image. It is the reference environment.
+
+To run the complete build (translations, HTML, EPUB and PDF) using said container with podman locally:
+
+```
+podman run --rm --user root -v "$PWD":/dtdocs:Z -w /dtdocs registry.opensuse.org/home/darix/apps/containers/hugo:latest ./tools/build-all.sh
+```
+
 ### Local Website for development
 
 Building the site to test locally can be done from the root of the repo.
