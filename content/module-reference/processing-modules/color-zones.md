@@ -40,7 +40,7 @@ _**Note:** This module should be used with care, as transitions between colors m
 The _color zones_ module offers three different methods for selecting which pixels you want to adjust. They are:
 
 select by hue (default)
-: Select pixels to manipulate based on their hue. For example, you may want to darken a blue sky, or to change a red porche into a yellow one. The following image shows the full range of hues that you can choose to operate on:
+: Select pixels to manipulate based on their hue. For example, you may want to darken a blue sky, or to change a red Porsche into a yellow one. The following image shows the full range of hues that you can choose to operate on:
 
 : ![color zones choose hue](./color-zones/color-zones-choose-hue.png#w33)
 

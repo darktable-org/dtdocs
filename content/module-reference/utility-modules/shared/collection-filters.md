@@ -151,7 +151,7 @@ The button to the right of the attribute selection allows you to choose whether 
 
 ## custom sort
 
-Setting the sort order to "custom sort" presents images in any sequence you define. Images are initally ordered by an image property (import order, image capture time, file name, etc.) but you can then incrementally alter "custom sort" sequences by dragging-and-dropping images within the lighttable view. Be careful: an erroneous drag-and-drop can easily ruin one or more painstakingly-created image sequences.
+Setting the sort order to "custom sort" presents images in any sequence you define. Images are initially ordered by an image property (import order, image capture time, file name, etc.) but you can then incrementally alter "custom sort" sequences by dragging-and-dropping images within the lighttable view. Be careful: an erroneous drag-and-drop can easily ruin one or more painstakingly-created image sequences.
 
 ### warnings
 
@@ -209,7 +209,7 @@ You may relocate a single image (unselected or single selection) or a selected s
     - Select the images to be sequenced, and
     - in the right-hand panel at _tagging_ (bottom half) add a new tag or click on an existing tag.
     - The tag is now attached to the selected images in the displayed sequence. Note the tag's increased image count.
-    - Change _collections_ selection crierion to "tag" and choose the newly-applied tag. Note that the newly-tagged images are shown.
+    - Change _collections_ selection criterion to "tag" and choose the newly-applied tag. Note that the newly-tagged images are shown.
 
 1. Long-distance drags are difficult because neither _filemanager_ nor _filmstrip_ scroll while you drag. Try to fit drag sources and targets onto the same screen by maximizing the the window and scrolling the display. If that's not sufficient:
 

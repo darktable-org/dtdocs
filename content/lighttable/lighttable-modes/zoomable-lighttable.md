@@ -19,7 +19,7 @@ select
 : As with the filemanager mode, you can select the image under the pointer by clicking on its thumbnail or by pressing Enter. To select a range of images, click on the first image and then Shift+click on the last one. To add or remove images in a selection, Ctrl+click on a thumbnail or hover over a thumbnail and press Spacebar.
 
 hover
-: Hovering over a thumbnail highlights and impicitly selects it for keyboard shortcuts as in filemanager mode. However, dragging pans the entire thumbnail display, so you cannot change images' [custom sort](../../module-reference/utility-modules/shared/collection-filters.md#custom-sort) order in this mode.
+: Hovering over a thumbnail highlights and implicitly selects it for keyboard shortcuts as in filemanager mode. However, dragging pans the entire thumbnail display, so you cannot change images' [custom sort](../../module-reference/utility-modules/shared/collection-filters.md#custom-sort) order in this mode.
 
 ---
 
