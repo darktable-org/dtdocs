@@ -93,8 +93,4 @@ npm ci --ignore-scripts
 
 ### 3. Start the preview
 
-Execute `hugo server -D --disableFastRender` (or `hugo server …` to use a hugo version installed via package manager) from the base directory of your local repository. When no errors are encountered, the terminal reports `Web Server is available at http://localhost:1313/usermanual/development/` and the site is available at that URL. Hugo will monitor the directory for changes and redeploy upon changing files automatically. When you have a specific page open and make changes to the corresponding .md file the browser should also reload the page after hugo has automatically redeployed. 
-
-
-
-
+Execute `hugo server -D --disableFastRender` from the base directory of your local repository. When no errors are encountered, the terminal reports `Web Server is available at http://localhost:1313/usermanual/development/` and the site is available at that URL. Hugo will monitor the directory for changes and redeploy upon changing files automatically. When you have a specific page open and make changes to the corresponding .md file the browser should also reload the page after hugo has automatically redeployed.
