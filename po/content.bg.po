@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-14 11:54+0000\n"
+"POT-Creation-Date: 2026-12-17 04:11+0000\n"
 "PO-Revision-Date: 2024-04-02 14:01+0000\n"
 "Last-Translator: Bojidar <vbs@users.noreply.weblate.pixls.us>\n"
 "Language-Team: Bulgarian <https://hosted.weblate.org/projects/darktable-"
@@ -654,7 +654,7 @@ msgstr ""
 #. type: Plain text
 #: content/contributing/development-deployment.md
 #, no-wrap
-msgid "Requirements: Hugo, `weasyprint`, and `po4a` for the translation step. \n"
+msgid "Requirements: `Hugo`, `dart-sass`, `npm`, `weasyprint`, and `po4a` for the translation step. \n"
 msgstr ""
 
 #. type: Title ##
@@ -666,7 +666,13 @@ msgstr ""
 #. type: Plain text
 #: content/contributing/development-deployment.md
 #, no-wrap
-msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh`, which generates HTML, EPUB and PDF outputs. These are committed to the repository's [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) branch and served via GitHub Pages at https://darktable-org.github.io/dtdocs/. Generation of translated pages is disabled in the GitHub pages deployment.\n"
+msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh` in the same container image as the official deployment, which generates HTML, EPUB and PDF outputs for all enabled languages. The links within the built site are then checked; broken links in the English manual stop the deployment. The outputs are then published with GitHub's own Pages deployment and served at https://darktable-org.github.io/dtdocs/.\n"
+msgstr ""
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "Pull requests run the same build and link check.\n"
 msgstr ""
 
 #. type: Title ##
@@ -685,6 +691,24 @@ msgstr ""
 #: content/contributing/development-deployment.md
 #, no-wrap
 msgid "The repositories are pulled regularly and the documentation is built with Hugo, including translations as well as EPUB and PDF outputs. The build log can be found [here](https://docs.darktable.org/buildlog.txt).\n"
+msgstr ""
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "The official deployment uses the container `registry.opensuse.org/home/darix/apps/containers/hugo:latest`, which is the reference environment. The CI on Github uses the same container. \n"
+msgstr ""
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "To run the complete build (translations, HTML, EPUB and PDF) using said container with podman locally:\n"
+msgstr ""
+
+#. type: Fenced code block
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "podman run --rm --user root -v \"$PWD\":/dtdocs:Z -w /dtdocs registry.opensuse.org/home/darix/apps/containers/hugo:latest ./tools/build-all.sh\n"
 msgstr ""
 
 #. type: Title ##
@@ -1639,7 +1663,7 @@ msgstr ""
 #, no-wrap
 msgid ""
 "cd ./themes/hugo-darktable-docs-theme/assets/\n"
-"npm ci\n"
+"npm ci --ignore-scripts\n"
 msgstr ""
 
 #. type: Title ###
@@ -36278,7 +36302,7 @@ msgstr ""
 #, no-wrap
 msgid ""
 "scroll utility modules to the top when expanded\n"
-": With this option enabled the side panerepresent will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
+": With this option enabled the side panel will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
 msgstr ""
 
 #. type: Plain text

@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-14 11:54+0000\n"
+"POT-Creation-Date: 2026-12-17 04:11+0000\n"
 "PO-Revision-Date: 2026-12-17 04:11+0000\n"
 "Last-Translator: Victor Forsiuk <vvforce@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/darktable-"
@@ -693,8 +693,9 @@ msgstr "Це генерує перекладений контент з PO-фай
 
 #. type: Plain text
 #: content/contributing/development-deployment.md
-#, no-wrap
-msgid "Requirements: Hugo, `weasyprint`, and `po4a` for the translation step. \n"
+#, fuzzy, no-wrap
+#| msgid "Requirements: Hugo, `weasyprint`, and `po4a` for the translation step. \n"
+msgid "Requirements: `Hugo`, `dart-sass`, `npm`, `weasyprint`, and `po4a` for the translation step. \n"
 msgstr "Вимоги: Hugo, `weasyprint` та `po4a` для кроку перекладу. \n"
 
 #. type: Title ##
@@ -705,9 +706,16 @@ msgstr "Розгортання на GitHub Pages (для розробки)"
 
 #. type: Plain text
 #: content/contributing/development-deployment.md
-#, no-wrap
-msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh`, which generates HTML, EPUB and PDF outputs. These are committed to the repository's [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) branch and served via GitHub Pages at https://darktable-org.github.io/dtdocs/. Generation of translated pages is disabled in the GitHub pages deployment.\n"
+#, fuzzy, no-wrap
+#| msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh`, which generates HTML, EPUB and PDF outputs. These are committed to the repository's [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) branch and served via GitHub Pages at https://darktable-org.github.io/dtdocs/. Generation of translated pages is disabled in the GitHub pages deployment.\n"
+msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh` in the same container image as the official deployment, which generates HTML, EPUB and PDF outputs for all enabled languages. The links within the built site are then checked; broken links in the English manual stop the deployment. The outputs are then published with GitHub's own Pages deployment and served at https://darktable-org.github.io/dtdocs/.\n"
 msgstr "Для цілей розробки документація розгортається на сторінках GitHub при кожному push: GitHub Action запускає `tools/build-all.sh`, яка генерує виводи HTML, EPUB та PDF. Вони зберігаються у гілці репозиторію [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) та обслуговуються через GitHub Pages за адресою https://darktable-org.github.io/dtdocs/. Генерація перекладених сторінок вимкнена в розгортанні GitHub Pages.\n"
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "Pull requests run the same build and link check.\n"
+msgstr ""
 
 #. type: Title ##
 #: content/contributing/development-deployment.md
@@ -726,6 +734,24 @@ msgstr "Офіційне розгортання посібника знаход�
 #, no-wrap
 msgid "The repositories are pulled regularly and the documentation is built with Hugo, including translations as well as EPUB and PDF outputs. The build log can be found [here](https://docs.darktable.org/buildlog.txt).\n"
 msgstr "Репозиторії регулярно витягуються, а документація створюється за допомогою Hugo, включаючи переклади, а також виводи у форматах EPUB та PDF.\n"
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "The official deployment uses the container `registry.opensuse.org/home/darix/apps/containers/hugo:latest`, which is the reference environment. The CI on Github uses the same container. \n"
+msgstr ""
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "To run the complete build (translations, HTML, EPUB and PDF) using said container with podman locally:\n"
+msgstr ""
+
+#. type: Fenced code block
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "podman run --rm --user root -v \"$PWD\":/dtdocs:Z -w /dtdocs registry.opensuse.org/home/darix/apps/containers/hugo:latest ./tools/build-all.sh\n"
+msgstr ""
 
 #. type: Title ##
 #: content/contributing/development-deployment.md
@@ -1747,10 +1773,13 @@ msgstr "Перш ніж ви зможете переглянути сайт за
 
 #. type: Fenced code block
 #: content/contributing/workflow.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "cd ./themes/hugo-darktable-docs-theme/assets/\n"
+#| "npm ci\n"
 msgid ""
 "cd ./themes/hugo-darktable-docs-theme/assets/\n"
-"npm ci\n"
+"npm ci --ignore-scripts\n"
 msgstr ""
 "cd ./themes/hugo-darktable-docs-theme/assets/\n"
 "npm ci\n"
@@ -39759,10 +39788,13 @@ msgstr ""
 
 #. type: Plain text
 #: content/preferences-settings/lighttable.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "scroll utility modules to the top when expanded\n"
+#| ": With this option enabled the side panerepresent will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
 msgid ""
 "scroll utility modules to the top when expanded\n"
-": With this option enabled the side panerepresent will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
+": With this option enabled the side panel will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
 msgstr ""
 "Підняти розгорнутий сервісний модуль якнайвище в панелі\n"
 ": Якщо цю опцію увімкнено, бічні панелі будуть прокручувати сервісний модуль до верхньої частини панелі, коли його буде розгорнуто. (за замовчуванням вимкнено)\n"
@@ -47452,12 +47484,7 @@ msgstr "Використання Little CMS 2"
 #: content/special-topics/color-management/rendering-method.md
 #, no-wrap
 msgid "darktable can render colors either with its own internal algorithms or by using the external library LittleCMS2. darktable's internal method is, by an order of magnitude, faster than the external one. The external option gives you a choice of the rendering intent and might offer a slightly higher accuracy in some cases.\n"
-msgstr ""
-"Darktable може відображати кольори або за допомогою власних внутрішніх "
-"алгоритмів, або за допомогою зовнішньої бібліотеки Little CMS 2. Внутрішній "
-"метод Darktable на порядок швидший, ніж зовнішній. Зовнішня опція дає вам "
-"можливість вибору методу візуалізації і може запропонувати дещо вищу "
-"точність у деяких випадках.\n"
+msgstr "Darktable може відображати кольори або за допомогою власних внутрішніх алгоритмів, або за допомогою зовнішньої бібліотеки Little CMS 2. Внутрішній метод Darktable на порядок швидший, ніж зовнішній. Зовнішня опція дає вам можливість вибору методу візуалізації і може запропонувати дещо вищу точність у деяких випадках.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/rendering-method.md

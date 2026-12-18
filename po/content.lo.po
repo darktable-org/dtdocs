@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"POT-Creation-Date: 2026-12-14 11:54+0000\n"
+"POT-Creation-Date: 2026-12-17 04:11+0000\n"
 "PO-Revision-Date: 2026-11-18 05:35+0000\n"
 "Last-Translator: Dietmar Kaiser <deekayhd@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Lao <https://hosted.weblate.org/projects/darktable-"
@@ -698,7 +698,7 @@ msgstr ""
 #| msgid ""
 #| "Requirements: Hugo (extended), `weasyprint`, and `po4a` for the\n"
 #| "translation step. \n"
-msgid "Requirements: Hugo, `weasyprint`, and `po4a` for the translation step. \n"
+msgid "Requirements: `Hugo`, `dart-sass`, `npm`, `weasyprint`, and `po4a` for the translation step. \n"
 msgstr ""
 "ຄວາມຕ້ອງການ: Hugo (ຮຸ່ນ extended), `weasyprint`, ແລະ `po4a` ສຳລັບ\n"
 "ຂັ້ນຕອນການແປ. \n"
@@ -711,9 +711,16 @@ msgstr "ການນຳໃຊ້ GitHub Pages (ສຳລັບການພັດ
 
 #. type: Plain text
 #: content/contributing/development-deployment.md
-#, no-wrap
-msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh`, which generates HTML, EPUB and PDF outputs. These are committed to the repository's [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) branch and served via GitHub Pages at https://darktable-org.github.io/dtdocs/. Generation of translated pages is disabled in the GitHub pages deployment.\n"
+#, fuzzy, no-wrap
+#| msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh`, which generates HTML, EPUB and PDF outputs. These are committed to the repository's [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) branch and served via GitHub Pages at https://darktable-org.github.io/dtdocs/. Generation of translated pages is disabled in the GitHub pages deployment.\n"
+msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh` in the same container image as the official deployment, which generates HTML, EPUB and PDF outputs for all enabled languages. The links within the built site are then checked; broken links in the English manual stop the deployment. The outputs are then published with GitHub's own Pages deployment and served at https://darktable-org.github.io/dtdocs/.\n"
 msgstr "ເພື່ອຈຸດປະສົງໃນການພັດທະນາ, ເອກະສານຈະຖືກນຳໃຊ້ໃນ GitHub Pages ທຸກຄັ້ງທີ່ມີການ push: GitHub Action ຈະລັນ `tools/build-all.sh` ເພື່ອສ້າງ HTML, EPUB ແລະ PDF. ສິ່ງເຫຼົ່ານີ້ຈະຖືກ commit ໄປທີ່ branch [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) ຂອງຄັງເກັບ ແລະ ເຜີຍແຜ່ຜ່ານ GitHub Pages ທີ່ https://darktable-org.github.io/dtdocs/. ການສ້າງໜ້າເວັບທີ່ແປພາສາແມ່ນຖືກປິດໄວ້ໃນການນຳໃຊ້ຜ່ານ GitHub pages.\n"
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "Pull requests run the same build and link check.\n"
+msgstr ""
 
 #. type: Title ##
 #: content/contributing/development-deployment.md
@@ -733,6 +740,24 @@ msgstr ""
 #| msgid "The official home of the docs is the pixls.us server infrastructure at https://docs.darktable.org/usermanual/development/. There, the repository is pulled regularly and the documentation is built with Hugo, including translations as well as EPUB and PDF outputs. The build log can be found [here](https://docs.darktable.org/buildlog.txt).\n"
 msgid "The repositories are pulled regularly and the documentation is built with Hugo, including translations as well as EPUB and PDF outputs. The build log can be found [here](https://docs.darktable.org/buildlog.txt).\n"
 msgstr "ທີ່ຢູ່ຫຼັກຢ່າງເປັນທາງການຂອງເອກະສານແມ່ນໂຄງສ້າງພື້ນຖານເຊີເວີ pixls.us ທີ່ https://docs.darktable.org/usermanual/development/. ຢູ່ທີ່ນັ້ນ, ຄັງເກັບຈະຖືກ pull ເປັນປະຈຳ ແລະ ເອກະສານຈະຖືກສ້າງດ້ວຍ Hugo, ລວມທັງການແປພາສາ, EPUB ແລະ PDF. ສາມາດເບິ່ງບັນທຶກການສ້າງ (build log) ໄດ້ [ທີ່ນີ້](https://docs.darktable.org/buildlog.txt).\n"
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "The official deployment uses the container `registry.opensuse.org/home/darix/apps/containers/hugo:latest`, which is the reference environment. The CI on Github uses the same container. \n"
+msgstr ""
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "To run the complete build (translations, HTML, EPUB and PDF) using said container with podman locally:\n"
+msgstr ""
+
+#. type: Fenced code block
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "podman run --rm --user root -v \"$PWD\":/dtdocs:Z -w /dtdocs registry.opensuse.org/home/darix/apps/containers/hugo:latest ./tools/build-all.sh\n"
+msgstr ""
 
 #. type: Title ##
 #: content/contributing/development-deployment.md
@@ -1776,7 +1801,7 @@ msgstr ""
 #| msgid "Go to `themes/hugo-darktable-docs-theme/i18n`.\n"
 msgid ""
 "cd ./themes/hugo-darktable-docs-theme/assets/\n"
-"npm ci\n"
+"npm ci --ignore-scripts\n"
 msgstr "ໄປທີ່ `themes/hugo-darktable-docs-theme/i18n`.\n"
 
 #. type: Title ###
@@ -39921,10 +39946,13 @@ msgstr ""
 
 #. type: Plain text
 #: content/preferences-settings/lighttable.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "scroll utility modules to the top when expanded\n"
+#| ": With this option enabled the side panerepresent will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
 msgid ""
 "scroll utility modules to the top when expanded\n"
-": With this option enabled the side panerepresent will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
+": With this option enabled the side panel will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
 msgstr ""
 "ເລື່ອນໂມດູນເຄື່ອງມືໄປທາງເທິງເມື່ອຂະຫຍາຍອອກ\n"
 ": ເມື່ອເປີດໃຊ້ງານຕົວເລືອກນີ້ ແຖບດ້ານຂ້າງຈະເລື່ອນໂມດູນເຄື່ອງມືໄປທາງເທິງສຸດຂອງແຖບເມື່ອມັນຖືກຂະຫຍາຍອອກ (ຄ່າເລີ່ມຕົ້ນແມ່ນປິດ).\n"

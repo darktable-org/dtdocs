@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-14 11:54+0000\n"
+"POT-Creation-Date: 2026-12-17 04:11+0000\n"
 "PO-Revision-Date: 2026-12-17 04:11+0000\n"
 "Last-Translator: Łukasz Karcz <pan.karcz@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/darktable-"
@@ -409,10 +409,7 @@ msgstr ""
 #: content/contributing/translations-setup.md
 #, no-wrap
 msgid "Add new language files in the Hugo theme directories (`themes/hugo-darktable-docs-epub-theme/i18n`, `themes/hugo-darktable-docs-pdf-theme/i18n`, and `themes/hugo-darktable-docs-theme/i18n`).\n"
-msgstr ""
-"Dodaj nowe pliki językowe w katalogach motywów Hugo (`themes/hugo-darktable-"
-"docs-epub-theme/i18n`, `themes/hugo-darktable-docs-pdf-theme/i18n` oraz "
-"`themes/hugo-darktable-docs-theme/i18n`).\n"
+msgstr "Dodaj nowe pliki językowe w katalogach motywów Hugo (`themes/hugo-darktable-docs-epub-theme/i18n`, `themes/hugo-darktable-docs-pdf-theme/i18n` oraz `themes/hugo-darktable-docs-theme/i18n`).\n"
 
 #. type: Title #
 #: content/contributing/translations-setup.md
@@ -478,9 +475,7 @@ msgstr "Przejdź do `themes/hugo-darktable-docs-theme/i18n`.\n"
 #: content/contributing/translations-setup.md
 #, no-wrap
 msgid "Copy the file `en-us.yaml` and name the new file after your language using a locale code with a dash (e.g. `de-de.yaml`, `fr-fr.yaml`).\n"
-msgstr ""
-"Skopiuj lik `en.yaml` i nazwij nowy plik z użyciem oznaczenia Twojego języka "
-"z myślnikiem, (np. `<pl-pl.yaml>`).\n"
+msgstr "Skopiuj lik `en.yaml` i nazwij nowy plik z użyciem oznaczenia Twojego języka z myślnikiem, (np. `<pl-pl.yaml>`).\n"
 
 #. type: Bullet: '3. '
 #: content/contributing/translations-setup.md
@@ -698,8 +693,9 @@ msgstr "Powoduje to wygenerowanie przetłumaczonej zawartości z plików PO, a n
 
 #. type: Plain text
 #: content/contributing/development-deployment.md
-#, no-wrap
-msgid "Requirements: Hugo, `weasyprint`, and `po4a` for the translation step. \n"
+#, fuzzy, no-wrap
+#| msgid "Requirements: Hugo, `weasyprint`, and `po4a` for the translation step. \n"
+msgid "Requirements: `Hugo`, `dart-sass`, `npm`, `weasyprint`, and `po4a` for the translation step. \n"
 msgstr "Wymagania: Hugo, `weasyprint` oraz `po4a` (do etapu tłumaczenia). \n"
 
 #. type: Title ##
@@ -710,9 +706,16 @@ msgstr "Wdrożenie w GitHub Pages (do prac rozwojowych)"
 
 #. type: Plain text
 #: content/contributing/development-deployment.md
-#, no-wrap
-msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh`, which generates HTML, EPUB and PDF outputs. These are committed to the repository's [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) branch and served via GitHub Pages at https://darktable-org.github.io/dtdocs/. Generation of translated pages is disabled in the GitHub pages deployment.\n"
+#, fuzzy, no-wrap
+#| msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh`, which generates HTML, EPUB and PDF outputs. These are committed to the repository's [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) branch and served via GitHub Pages at https://darktable-org.github.io/dtdocs/. Generation of translated pages is disabled in the GitHub pages deployment.\n"
+msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh` in the same container image as the official deployment, which generates HTML, EPUB and PDF outputs for all enabled languages. The links within the built site are then checked; broken links in the English manual stop the deployment. The outputs are then published with GitHub's own Pages deployment and served at https://darktable-org.github.io/dtdocs/.\n"
 msgstr "Na potrzeby prac rozwojowych dokumentacja jest publikowana w serwisie GitHub Pages przy każdym wypchnięciu zmian (push): GitHub Action uruchamia skrypt `tools/build-all.sh`, który generuje pliki w formatach HTML, EPUB oraz PDF. Są one następnie zatwierdzane w gałęzi repozytorium [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) i udostępniane za pośrednictwem GitHub Pages pod adresem https://darktable-org.github.io/dtdocs/. W ramach publikacji w serwisie GitHub Pages generowanie przetłumaczonych wersji stron jest wyłączone.\n"
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "Pull requests run the same build and link check.\n"
+msgstr ""
 
 #. type: Title ##
 #: content/contributing/development-deployment.md
@@ -731,6 +734,24 @@ msgstr "Oficjalna wersja podręcznika jest udostępniona na serwerze pixls.us: p
 #, no-wrap
 msgid "The repositories are pulled regularly and the documentation is built with Hugo, including translations as well as EPUB and PDF outputs. The build log can be found [here](https://docs.darktable.org/buildlog.txt).\n"
 msgstr "Repozytoria są regularnie pobierane, a dokumentacja generowana za pomocą narzędzia Hugo – obejmuje ona również tłumaczenia oraz pliki w formatach EPUB i PDF. Dziennik procesu budowania można znaleźć [tutaj](https://docs.darktable.org/buildlog.txt).\n"
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "The official deployment uses the container `registry.opensuse.org/home/darix/apps/containers/hugo:latest`, which is the reference environment. The CI on Github uses the same container. \n"
+msgstr ""
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "To run the complete build (translations, HTML, EPUB and PDF) using said container with podman locally:\n"
+msgstr ""
+
+#. type: Fenced code block
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "podman run --rm --user root -v \"$PWD\":/dtdocs:Z -w /dtdocs registry.opensuse.org/home/darix/apps/containers/hugo:latest ./tools/build-all.sh\n"
+msgstr ""
 
 #. type: Title ##
 #: content/contributing/development-deployment.md
@@ -874,9 +895,7 @@ msgstr "style i konwencje"
 #: content/contributing/styles-conventions.md
 #, no-wrap
 msgid "The following details the writing style and documentation conventions used in this manual.\n"
-msgstr ""
-"Poniżej szczegółowo opisano styl pisania i konwencje dokumentacji stosowane "
-"w tym podręczniku.\n"
+msgstr "Poniżej szczegółowo opisano styl pisania i konwencje dokumentacji stosowane w tym podręczniku.\n"
 
 #. type: Title #
 #: content/contributing/styles-conventions.md
@@ -1062,9 +1081,7 @@ msgstr "wskazówki dotyczące ogólnego stylu"
 #: content/contributing/styles-conventions.md
 #, no-wrap
 msgid "All content should be authored in plain markdown without shortcodes and HTML should be kept to an absolute minimum, if used at all\n"
-msgstr ""
-"Cała treść powinna być napisana w zwykłym markdown bez skrótów, a kod HTML "
-"powinien być ograniczony do absolutnego minimum, jeśli w ogóle.\n"
+msgstr "Cała treść powinna być napisana w zwykłym markdown bez skrótów, a kod HTML powinien być ograniczony do absolutnego minimum, jeśli w ogóle.\n"
 
 #. type: Bullet: '- '
 #: content/contributing/styles-conventions.md
@@ -1094,11 +1111,7 @@ msgstr "Nagłówki w pliku nie powinny mieć więcej poziomów zagnieżdżenia, 
 #: content/contributing/styles-conventions.md
 #, no-wrap
 msgid "The primary authoring language is American English (which is what the application uses). Avoid idiomatic language where possible as the English version of the documentation may be read by people for whom English is not their native language\n"
-msgstr ""
-"Podstawowym językiem autorskim jest amerykański angielski (tego języka używa "
-"aplikacja). Jeśli to możliwe, unikaj języka idiomatycznego, ponieważ "
-"angielska wersja dokumentacji może być czytana przez osoby, dla których "
-"angielski nie jest językiem ojczystym\n"
+msgstr "Podstawowym językiem autorskim jest amerykański angielski (tego języka używa aplikacja). Jeśli to możliwe, unikaj języka idiomatycznego, ponieważ angielska wersja dokumentacji może być czytana przez osoby, dla których angielski nie jest językiem ojczystym\n"
 
 #. type: Bullet: '- '
 #: content/contributing/styles-conventions.md
@@ -1200,10 +1213,7 @@ msgstr "Nazwane klawisze na klawiaturze opisuj z wykorzystaniem CamelCase (Ctrl,
 #: content/contributing/styles-conventions.md
 #, no-wrap
 msgid "Reference single letter keys in upper case. Quotation marks might help with clarification (press \"H\" to see a list of active shortcuts)\n"
-msgstr ""
-"Pojedyncze klawisze oznaczaj wielkimi literami. Dla większej przejrzystości "
-"można użyć cudzysłowu (naciśnij „H”, aby wyświetlić listę aktywnych skrótów)"
-".\n"
+msgstr "Pojedyncze klawisze oznaczaj wielkimi literami. Dla większej przejrzystości można użyć cudzysłowu (naciśnij „H”, aby wyświetlić listę aktywnych skrótów).\n"
 
 #. type: Bullet: '- '
 #: content/contributing/styles-conventions.md
@@ -1215,9 +1225,7 @@ msgstr "Odwołuj się do działań myszy, używając małych liter i wielu słó
 #: content/contributing/styles-conventions.md
 #, no-wrap
 msgid "Connect combinations of keys/actions with a plus sign (Ctrl+Shift+H, Shift+double-click)\n"
-msgstr ""
-"Łącz kombinacje klawiszy/działań za pomocą znaku plus (Ctrl+Shift+H, "
-"Shift+podwójne kliknięcie)\n"
+msgstr "Łącz kombinacje klawiszy/działań za pomocą znaku plus (Ctrl+Shift+H, Shift+podwójne kliknięcie)\n"
 
 #. type: Title ##
 #: content/contributing/styles-conventions.md
@@ -1229,9 +1237,7 @@ msgstr "listy definicji"
 #: content/contributing/styles-conventions.md
 #, no-wrap
 msgid "The standard method of presenting information about darktable module controls is with the use of definition lists.\n"
-msgstr ""
-"Standardowym sposobem prezentowania informacji na temat elementów "
-"sterujących modułów w darktable jest stosowanie list definicji.\n"
+msgstr "Standardowym sposobem prezentowania informacji na temat elementów sterujących modułów w darktable jest stosowanie list definicji.\n"
 
 #. type: Plain text
 #: content/contributing/styles-conventions.md
@@ -1256,11 +1262,8 @@ msgid ""
 "![module on/off (power)](./styles-conventions/active-icon.png#icon) a control accessed through a button with an icon\n"
 ": When a control is activated using an icon, take a screenshot of the icon using the standard darktable theme (darktable-elegant-grey) and add it before the name of the control\n"
 msgstr ""
-"![module on/off (power)](./styles-conventions/active-icon.png#icon) a "
-"control accessed through a button with an icon\n"
-": Gdy dany element sterujący jest aktywowany za pomocą ikony, wykonaj zrzut "
-"ekranu tej ikony (przy użyciu standardowego motywu darktable – darktable-"
-"elegant-grey) i umieść go przed nazwą tego elementu.\n"
+"![module on/off (power)](./styles-conventions/active-icon.png#icon) a control accessed through a button with an icon\n"
+": Gdy dany element sterujący jest aktywowany za pomocą ikony, wykonaj zrzut ekranu tej ikony (przy użyciu standardowego motywu darktable – darktable-elegant-grey) i umieść go przed nazwą tego elementu.\n"
 
 #. type: Plain text
 #: content/contributing/styles-conventions.md
@@ -1280,11 +1283,7 @@ msgstr ""
 #: content/contributing/styles-conventions.md
 #, no-wrap
 msgid "Definition lists are also used throughout the document, wherever a named piece of functionality needs to be defined. See, for example, [darktable-cli](../special-topics/program-invocation/darktable-cli.md).\n"
-msgstr ""
-"W całym dokumencie stosowane są również listy definicji – wszędzie tam, "
-"gdzie zachodzi potrzeba zdefiniowania konkretnej funkcjonalności. Zobacz na "
-"przykład [darktable-cli](../special-topics/program-invocation/darktable-"
-"cli.md).\n"
+msgstr "W całym dokumencie stosowane są również listy definicji – wszędzie tam, gdzie zachodzi potrzeba zdefiniowania konkretnej funkcjonalności. Zobacz na przykład [darktable-cli](../special-topics/program-invocation/darktable-cli.md).\n"
 
 #. type: Title ##
 #: content/contributing/styles-conventions.md
@@ -1362,9 +1361,7 @@ msgstr "Link do konkretnego ustawienia: [ustawienia > ogólne > język interfejs
 #: content/contributing/styles-conventions.md
 #, no-wrap
 msgid "Each header within a page can be linked to directly with an anchor link: [contributing/notes](#notes)\n"
-msgstr ""
-"Do każdego nagłówka na stronie można prowadzić bezpośrednio za pomocą "
-"odsyłacza typu „kotwica” (anchor link): [contributing/notes](#notes)\n"
+msgstr "Do każdego nagłówka na stronie można prowadzić bezpośrednio za pomocą odsyłacza typu „kotwica” (anchor link): [contributing/notes](#notes)\n"
 
 #. type: Title ##
 #: content/contributing/styles-conventions.md
@@ -1392,10 +1389,7 @@ msgid ""
 ": To insert an image as an icon, include `#icon` after the image name in the link. The markdown `![squirrel icon](./styles-conventions/squirrel.png#icon)` outputs the following: ![squirrel icon](./styles-conventions/squirrel.png#icon)\n"
 msgstr ""
 "ikona\n"
-": Aby wstawić obraz jako ikonę, należy dodać `#icon` po nazwie pliku "
-"graficznego w odnośniku. Zapis w języku Markdown `![ikona wiewiórki](./"
-"styles-conventions/squirrel.png#icon)` daje następujący efekt: ![squirrel "
-"icon](./styles-conventions/squirrel.png#icon)\n"
+": Aby wstawić obraz jako ikonę, należy dodać `#icon` po nazwie pliku graficznego w odnośniku. Zapis w języku Markdown `![ikona wiewiórki](./styles-conventions/squirrel.png#icon)` daje następujący efekt: ![squirrel icon](./styles-conventions/squirrel.png#icon)\n"
 
 #. type: Plain text
 #: content/contributing/styles-conventions.md
@@ -1409,9 +1403,7 @@ msgid ""
 ": ![squirrel](./styles-conventions/squirrel.png#w75)\n"
 msgstr ""
 "szerokość obrazu\n"
-": Szerokość obrazu można ustawić na 25, 33, 50, 66, 75 lub 100 procent "
-"szerokości renderowanej strony, dodając `#wxx` po nazwie pliku graficznego w "
-"odnośniku, gdzie `xx` oznacza wybraną szerokość. Na przykład:\n"
+": Szerokość obrazu można ustawić na 25, 33, 50, 66, 75 lub 100 procent szerokości renderowanej strony, dodając `#wxx` po nazwie pliku graficznego w odnośniku, gdzie `xx` oznacza wybraną szerokość. Na przykład:\n"
 ": `![squirrel](./styles-conventions/squirrel.png#w25)` daje wynik:\n"
 ": ![squirrel](./styles-conventions/squirrel.png#w25)\n"
 ": `![squirrel](./styles-conventions/squirrel.png#w75)` daje wynik:\n"
@@ -1426,11 +1418,8 @@ msgid ""
 ": `![squirrel](./styles-conventions/squirrel.png#w25#inline)` outputs ![squirrel](./styles-conventions/squirrel.png#w25#inline)\n"
 msgstr ""
 "inline\n"
-": Z wyjątkiem ikon, obrazy są domyślnie wstawiane jako elementy blokowe. "
-"Można to zmienić, dodając `#inline` po nazwie pliku obrazu. Opcję tę można "
-"łączyć z ustawieniem szerokości, w następujący sposób:\n"
-": `![squirrel](./styles-conventions/squirrel.png#w25#inline)` daje wynik "
-"![squirrel](./styles-conventions/squirrel.png#w25#inline)\n"
+": Z wyjątkiem ikon, obrazy są domyślnie wstawiane jako elementy blokowe. Można to zmienić, dodając `#inline` po nazwie pliku obrazu. Opcję tę można łączyć z ustawieniem szerokości, w następujący sposób:\n"
+": `![squirrel](./styles-conventions/squirrel.png#w25#inline)` daje wynik ![squirrel](./styles-conventions/squirrel.png#w25#inline)\n"
 
 #. type: Plain text
 #: content/contributing/styles-conventions.md
@@ -1441,10 +1430,7 @@ msgid ""
 ": ![squirrel](./styles-conventions/squirrel.png)\n"
 msgstr ""
 "Domyślnie\n"
-": Domyślnie obrazy są prezentowane jako elementy blokowe o szerokości 100%. "
-"Zatem zapisy `![squirrel](./styles-conventions/squirrel.png#w100)` oraz "
-"`![squirrel](./styles-conventions/squirrel.png)` są równoważne i oba dają "
-"następujący rezultat:\n"
+": Domyślnie obrazy są prezentowane jako elementy blokowe o szerokości 100%. Zatem zapisy `![squirrel](./styles-conventions/squirrel.png#w100)` oraz `![squirrel](./styles-conventions/squirrel.png)` są równoważne i oba dają następujący rezultat:\n"
 ": ![squirrel](./styles-conventions/squirrel.png)\n"
 
 #. type: Title #
@@ -1787,10 +1773,13 @@ msgstr "Zanim będziesz mógł przeglądać witrynę z Hugo, potrzebujesz wygene
 
 #. type: Fenced code block
 #: content/contributing/workflow.md
-#, no-wrap
+#, fuzzy, no-wrap
+#| msgid ""
+#| "cd ./themes/hugo-darktable-docs-theme/assets/\n"
+#| "npm ci\n"
 msgid ""
 "cd ./themes/hugo-darktable-docs-theme/assets/\n"
-"npm ci\n"
+"npm ci --ignore-scripts\n"
 msgstr ""
 "cd ./themes/hugo-darktable-docs-theme/assets/\n"
 "npm ci\n"
@@ -2054,9 +2043,7 @@ msgstr "Widok środkowy zawiera miniaturki twoich zdjęć – to, jak są wyświ
 #: content/lighttable/overview.md
 #, no-wrap
 msgid "While the mouse is over an image thumbnail or images are selected, there are a number of actions you can perform:\n"
-msgstr ""
-"Gdy kursor myszy znajduje się nad miniaturą obrazu lub gdy wybrano obrazy, "
-"można wykonać szereg działań:\n"
+msgstr "Gdy kursor myszy znajduje się nad miniaturą obrazu lub gdy wybrano obrazy, można wykonać szereg działań:\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/lighttable/overview.md
@@ -2070,9 +2057,7 @@ msgstr "skróty klawiszowe"
 #: content/lighttable/overview.md
 #, no-wrap
 msgid "The following keyboard shortcuts are enabled by default in the lighttable view:\n"
-msgstr ""
-"W widoku stołu podświetlanego domyślnie włączone są następujące skróty "
-"klawiszowe:\n"
+msgstr "W widoku stołu podświetlanego domyślnie włączone są następujące skróty klawiszowe:\n"
 
 #. type: Bullet: '-   '
 #: content/lighttable/overview.md
@@ -6312,17 +6297,8 @@ msgid ""
 ": For HDR output (an output profile with a PQ or HLG transfer function), target white is multiplied by the headroom of the output -- its peak divided by the 203 nit reference white -- so that the highlights extend to the peak of the export. HLG peaks at 1000 nits, and PQ at the _PQ peak_ set in the [_export_](../utility-modules/shared/export.md#global-options) module (default 1000 nits). The result is capped at 1600% (3248 nits). SDR output is not affected.\n"
 msgstr ""
 "wzór bieli\n"
-": Górna granica, do której zbiega się krzywa sigmoidalna, gdy wartość sceny "
-"zbliża się do nieskończoności — zwykle należy ją pozostawić niezmienioną. "
-"Można tego użyć do przycięcia bieli przy określonej intensywności sceny.\n"
-": W przypadku wyjścia HDR (profil wyjściowy z funkcją transferu PQ lub HLG) "
-"docelowa biel jest mnożona przez zapas mocy wyjściowej – jej wartość "
-"szczytową podzieloną przez biel referencyjną o jasności 203 nitów – tak aby "
-"jasne obszary rozciągały się aż do wartości szczytowej eksportu. HLG osiąga "
-"szczyt przy 1000 nitach, a PQ przy piku _PQ_ ustawionym w module [_eksportu_]"
-"(../utility-modules/shared/export.md#global-options) (domyślnie 1000 nitów). "
-"Wynik jest ograniczony do 1600% (3248 nitów). Nie ma to wpływu na wyjście "
-"SDR.\n"
+": Górna granica, do której zbiega się krzywa sigmoidalna, gdy wartość sceny zbliża się do nieskończoności — zwykle należy ją pozostawić niezmienioną. Można tego użyć do przycięcia bieli przy określonej intensywności sceny.\n"
+": W przypadku wyjścia HDR (profil wyjściowy z funkcją transferu PQ lub HLG) docelowa biel jest mnożona przez zapas mocy wyjściowej – jej wartość szczytową podzieloną przez biel referencyjną o jasności 203 nitów – tak aby jasne obszary rozciągały się aż do wartości szczytowej eksportu. HLG osiąga szczyt przy 1000 nitach, a PQ przy piku _PQ_ ustawionym w module [_eksportu_](../utility-modules/shared/export.md#global-options) (domyślnie 1000 nitów). Wynik jest ograniczony do 1600% (3248 nitów). Nie ma to wpływu na wyjście SDR.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/sigmoid.md
@@ -6332,12 +6308,7 @@ msgid ""
 ": This checkbox is only shown for edits made before darktable supported HDR output, and only while it is unticked. Such edits keep _target white_ as set, so they render exactly as before, also when exported as PQ or HLG. Tick it to scale _target white_ to the peak of an HDR output, as described above. SDR output does not change. New instances of the module always follow the output peak.\n"
 msgstr ""
 "podążaj za szczytem wyjściowym\n"
-": To pole wyboru jest widoczne tylko w przypadku zmian wprowadzonych przed "
-"wyjściem HDR obsługującym darktable i tylko wtedy, gdy jest odznaczone. "
-"Takie zmiany powodują, że _wzór bieli_ jest ustawiony tak, jak poprzednio, "
-"także po wyeksportowaniu jako PQ lub HLG. Zaznacz, aby przeskalować _wzór "
-"bieli_ do szczytu wyjścia HDR, jak opisano powyżej. Wyjście SDR nie zmienia "
-"się. Nowe instancje modułu zawsze podążają za szczytem wyjściowym.\n"
+": To pole wyboru jest widoczne tylko w przypadku zmian wprowadzonych przed wyjściem HDR obsługującym darktable i tylko wtedy, gdy jest odznaczone. Takie zmiany powodują, że _wzór bieli_ jest ustawiony tak, jak poprzednio, także po wyeksportowaniu jako PQ lub HLG. Zaznacz, aby przeskalować _wzór bieli_ do szczytu wyjścia HDR, jak opisano powyżej. Wyjście SDR nie zmienia się. Nowe instancje modułu zawsze podążają za szczytem wyjściowym.\n"
 
 #. type: Title #
 #: content/module-reference/processing-modules/sigmoid.md
@@ -6376,13 +6347,7 @@ msgid ""
 ": Attenuate (decrease) the [purity](../../special-topics/color-pipeline/color-dimensions/#purity) of the red, green or blue primaries before the signal is processed through _sigmoid_'s per-channel curves. An important consequence is that now even the brightest and most pure inputs get smoothly degraded to achromatic at the high end. This avoids posterization and flat-looking patches, which are often seen with, for example, blue LED lights.\n"
 msgstr ""
 "czystość czerwieni/zieleni/niebieskiego\n"
-": Tłumi (zmniejsza) [czystość](../../special-topics/color-management/color-"
-"dimensions.md#definicje) czerwonych/zielonych lub niebieskich kolorów "
-"podstawowych przed przetworzeniem sygnału przez krzywe kanałów modułu "
-"_sigmoidy_. Ważną konsekwencją jest to, że teraz nawet najjaśniejsze i "
-"najczystsze sygnały wejściowe są płynnie degradowane do achromatycznego w "
-"górnym zakresie. Pozwala to uniknąć posteryzacji i płaskich plam, które "
-"często można zobaczyć na przykład w przypadku niebieskich świateł LED.\n"
+": Tłumi (zmniejsza) [czystość](../../special-topics/color-management/color-dimensions.md#definicje) czerwonych/zielonych lub niebieskich kolorów podstawowych przed przetworzeniem sygnału przez krzywe kanałów modułu _sigmoidy_. Ważną konsekwencją jest to, że teraz nawet najjaśniejsze i najczystsze sygnały wejściowe są płynnie degradowane do achromatycznego w górnym zakresie. Pozwala to uniknąć posteryzacji i płaskich plam, które często można zobaczyć na przykład w przypadku niebieskich świateł LED.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/sigmoid.md
@@ -6392,10 +6357,7 @@ msgid ""
 ": Rotate the primaries where the per-channel curves are applied. This affects the hue paths when approaching white in the high end. These controls should not normally need large adjustments from the starting values given in the \"smooth\" preset.\n"
 msgstr ""
 "barwa czerwieni/zieleni/niebieskiego\n"
-": Obraca kolory podstawowe, w których zastosowano krzywe dla poszczególnych "
-"kanałów. Ma to wpływ na ścieżki odcieni przy zbliżaniu się do bieli w górnym "
-"zakresie. Te elementy sterujące zwykle nie powinny wymagać dużych korekt w "
-"stosunku do wartości początkowych podanych w \"gładkim” presecie.\n"
+": Obraca kolory podstawowe, w których zastosowano krzywe dla poszczególnych kanałów. Ma to wpływ na ścieżki odcieni przy zbliżaniu się do bieli w górnym zakresie. Te elementy sterujące zwykle nie powinny wymagać dużych korekt w stosunku do wartości początkowych podanych w \"gładkim” presecie.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/sigmoid.md
@@ -6405,14 +6367,7 @@ msgid ""
 ": Recover some of the original purity. A value of 100 causes all of the attenuations to be restored after the per-channel process is done. This lands the middle range values near their original purities. A value of 0 doesn’t restore the purity at all, so the more you apply attenuation, the less purity there is in the final image. The rotations are always restored regardless of the value of this slider. When this slider is at 0, the output of the module is guaranteed to remain within the gamut footprint of the chosen base primaries.\n"
 msgstr ""
 "odzyskaj czystość barwy\n"
-": Odzyskuje część pierwotnej czystości. Wartość 100 powoduje przywrócenie "
-"wszystkich tłumień po zakończeniu procesu dla poszczególnych kanałów. To "
-"powoduje, że wartości średniego zakresu są zbliżone do ich pierwotnej "
-"czystości. Wartość 0 w ogóle nie przywraca czystości, więc im większe "
-"tłumienie zastosujesz, tym mniejsza będzie czystość końcowego obrazu. Obroty "
-"są zawsze przywracane niezależnie od wartości tego suwaka. Gdy suwak ten "
-"znajduje się w pozycji 0, moc wyjściowa modułu na pewno pozostanie w "
-"zakresie gamutu wybranych barw podstawowych.\n"
+": Odzyskuje część pierwotnej czystości. Wartość 100 powoduje przywrócenie wszystkich tłumień po zakończeniu procesu dla poszczególnych kanałów. To powoduje, że wartości średniego zakresu są zbliżone do ich pierwotnej czystości. Wartość 0 w ogóle nie przywraca czystości, więc im większe tłumienie zastosujesz, tym mniejsza będzie czystość końcowego obrazu. Obroty są zawsze przywracane niezależnie od wartości tego suwaka. Gdy suwak ten znajduje się w pozycji 0, moc wyjściowa modułu na pewno pozostanie w zakresie gamutu wybranych barw podstawowych.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/sigmoid.md
@@ -6651,24 +6606,15 @@ msgstr ""
 "    | Reguła | Węzły | &nbsp; Pozycja węzła &nbsp; | Charakter |\n"
 "    |------| :-------: |----------------|-----------|\n"
 "    | **Monochromatyczne** | 1 | 0° | Jedna rodzina odcieni |\n"
-"    | **Analogiczne** | 3 | 0°, −30°, +30° | Sąsiadujące odcienie; "
-"naturalny, spójny efekt |\n"
-"    | **Analogiczne komplementarne** | 4 | 0°, −30°, +30°, +180° | Triada "
-"analogowa i jej przeciwieństwo |\n"
-"    | **Komplementarne** | 2 | 0°, +180° | Bezpośrednie przeciwieństwa, "
-"maksymalny kontrast |\n"
-"    | **Komplementarne rozdzielone** | 3 | 0°, +150°, +210° | Baza + 2 "
-"sąsiadujące z dopełnieniem |\n"
-"    | **Diada** | 2 | −30°, +30° | Kolor bazowy to oś symetrii (nie węzeł) "
-"|\n"
-"    | **Triada** | 3 | 0°, +120°, +240° | Równe rozmieszczenie, "
-"zrównoważone, barwne zestawienie |\n"
-"    | **Tetrada** | 4 | −30°, +30°, +150°, +210°  &nbsp;| Dwie pary diad; "
-"kolor bazowy to oś symetrii, nie węzeł |\n"
-"    | **Kwadrat** | 4 | 0°, +90°, +180°, +270° | 4 odcienie w równych "
-"odstępach |\n"
-"    | **Niestandardowy** | 2–4 | Dowolne rozmieszczenie | Pozycje węzłów "
-"zdefiniowane przez użytkownika |\n"
+"    | **Analogiczne** | 3 | 0°, −30°, +30° | Sąsiadujące odcienie; naturalny, spójny efekt |\n"
+"    | **Analogiczne komplementarne** | 4 | 0°, −30°, +30°, +180° | Triada analogowa i jej przeciwieństwo |\n"
+"    | **Komplementarne** | 2 | 0°, +180° | Bezpośrednie przeciwieństwa, maksymalny kontrast |\n"
+"    | **Komplementarne rozdzielone** | 3 | 0°, +150°, +210° | Baza + 2 sąsiadujące z dopełnieniem |\n"
+"    | **Diada** | 2 | −30°, +30° | Kolor bazowy to oś symetrii (nie węzeł) |\n"
+"    | **Triada** | 3 | 0°, +120°, +240° | Równe rozmieszczenie, zrównoważone, barwne zestawienie |\n"
+"    | **Tetrada** | 4 | −30°, +30°, +150°, +210°  &nbsp;| Dwie pary diad; kolor bazowy to oś symetrii, nie węzeł |\n"
+"    | **Kwadrat** | 4 | 0°, +90°, +180°, +270° | 4 odcienie w równych odstępach |\n"
+"    | **Niestandardowy** | 2–4 | Dowolne rozmieszczenie | Pozycje węzłów zdefiniowane przez użytkownika |\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -6701,14 +6647,10 @@ msgid ""
 "The color swatch strip below the slider shows the actual node colors for quick visual feedback.\n"
 msgstr ""
 "odcień kotwicy\n"
-": Podstawowy odcień, z którego pochodzą wszystkie pozycje węzłów (nie jest "
-"pokazywany w trybie *niestandardowym*). Wyrażony\n"
-"jako znormalizowana wartość wyświetlana w stopniach. Dostępna jest pipeta ![]"
-"(./color-harmonizer/eye-dropper.png#icon#nolink), umożliwiająca bezpośrednie "
-"próbkowanie koloru\n"
+": Podstawowy odcień, z którego pochodzą wszystkie pozycje węzłów (nie jest pokazywany w trybie *niestandardowym*). Wyrażony\n"
+"jako znormalizowana wartość wyświetlana w stopniach. Dostępna jest pipeta ![](./color-harmonizer/eye-dropper.png#icon#nolink), umożliwiająca bezpośrednie próbkowanie koloru\n"
 "z obrazu.\n"
-"Pasek próbek kolorów pod suwakiem pokazuje rzeczywiste kolory węzłów, co "
-"umożliwia szybką ocenę wizualną.\n"
+"Pasek próbek kolorów pod suwakiem pokazuje rzeczywiste kolory węzłów, co umożliwia szybką ocenę wizualną.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -6734,10 +6676,8 @@ msgid ""
 ": Imports the harmony rule and anchor hue currently configured in the vectorscope panel, then\n"
 "switches the histogram panel to the vectorscope view.\n"
 msgstr ""
-"![](./color-harmonizer/import-from-vectorscope.png#icon#nolink) import z "
-"Vectorscope *(tylko tryby standardowe)*\n"
-": Importuje regułę harmonii i odcień kotwicy aktualnie skonfigurowany w "
-"panelu wektoroskopu, a następnie\n"
+"![](./color-harmonizer/import-from-vectorscope.png#icon#nolink) import z Vectorscope *(tylko tryby standardowe)*\n"
+": Importuje regułę harmonii i odcień kotwicy aktualnie skonfigurowany w panelu wektoroskopu, a następnie\n"
 "przełącza panel histogramu na widok wektoroskopu.\n"
 
 #. type: Plain text
@@ -6762,10 +6702,8 @@ msgid ""
 "desired hue directly from the image.\n"
 msgstr ""
 "suwaki odcieni węzłów *(tylko tryb niestandardowy)*\n"
-": Jeden wiersz na aktywny węzeł. W każdym rzędzie znajduje się próbka koloru "
-"i suwak odcienia z pipetą. \n"
-"Suwak odcienia ustawia położenie węzła na kole odcieni (0°–360°). Użyj "
-"zakraplacza, aby pobrać próbkę\n"
+": Jeden wiersz na aktywny węzeł. W każdym rzędzie znajduje się próbka koloru i suwak odcienia z pipetą. \n"
+"Suwak odcienia ustawia położenie węzła na kole odcieni (0°–360°). Użyj zakraplacza, aby pobrać próbkę\n"
 "żądanego odcienia bezpośrednio z obrazu.\n"
 
 #. type: Title ##
@@ -6783,18 +6721,14 @@ msgid ""
 "and weakest (or zero) for pixels exactly on a node.\n"
 msgstr ""
 "siła przyciągania\n"
-": Kolory zostaną przesunięte w zależności od ich bliskości do węzłów. "
-"Przesunięcie jest najsilniejsze dla pikseli pomiędzy węzłami,\n"
+": Kolory zostaną przesunięte w zależności od ich bliskości do węzłów. Przesunięcie jest najsilniejsze dla pikseli pomiędzy węzłami,\n"
 "i najsłabsze (lub zero) dla pikseli dokładnie w węźle.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-harmonizer.md
 #, no-wrap
 msgid "    Note: pull strength scales the **hue** correction only. The saturation correction (per-node saturation multipliers) is applied independently, at full strength regardless of this slider.\n"
-msgstr ""
-"    Uwaga: siła przyciągania skaluje tylko korekcję **odcienia**. Korekta "
-"nasycenia (mnożniki nasycenia na węzeł) jest stosowana niezależnie, z pełną "
-"mocą, niezależnie od tego suwaka.\n"
+msgstr "    Uwaga: siła przyciągania skaluje tylko korekcję **odcienia**. Korekta nasycenia (mnożniki nasycenia na węzeł) jest stosowana niezależnie, z pełną mocą, niezależnie od tego suwaka.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -6815,18 +6749,14 @@ msgid ""
 "harmonic, or when precise, surgical correction of specific hues is needed.\n"
 msgstr ""
 "**< 1 (wąski):** szybki zanik; przyciąga są tylko odcienie\n"
-"bardzo blisko węzła. Pozostała część koła barw jest ledwo dotykana. "
-"Przydatne w przypadku obrazów, które są już blisko\n"
-"harmonicznych lub gdy wymagana jest precyzyjna, chirurgiczna korekta "
-"określonych barw.\n"
+"bardzo blisko węzła. Pozostała część koła barw jest ledwo dotykana. Przydatne w przypadku obrazów, które są już blisko\n"
+"harmonicznych lub gdy wymagana jest precyzyjna, chirurgiczna korekta określonych barw.\n"
 
 #. type: Bullet: '- '
 #: content/module-reference/processing-modules/color-harmonizer.md
 #, no-wrap
 msgid "**= 1 (default):** medium decay — clean zone separation with smooth transitions.\n"
-msgstr ""
-"**= 1 (domyślnie):** średni zanik — czysta separacja stref z płynnymi "
-"przejściami.\n"
+msgstr "**= 1 (domyślnie):** średni zanik — czysta separacja stref z płynnymi przejściami.\n"
 
 #. type: Bullet: '- '
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -6836,18 +6766,13 @@ msgid ""
 "attracted noticeably regardless of how far they are from a node. Useful to suppress colors outside the target harmony.\n"
 msgstr ""
 "**> 1 (szeroko):** brak zaniku; wszystkie piksele są\n"
-"przyciągane zauważalnie, niezależnie od tego, jak daleko znajdują się od "
-"węzła. Przydatne do tłumienia kolorów poza docelową harmonią.\n"
+"przyciągane zauważalnie, niezależnie od tego, jak daleko znajdują się od węzła. Przydatne do tłumienia kolorów poza docelową harmonią.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-harmonizer.md
 #, no-wrap
 msgid "    Increasing pull width never displaces pixels that are already exactly on a harmony node — their angular distance to the nearest node is zero, so their hue shift is always zero.\n"
-msgstr ""
-"    Zwiększanie szerokości przyciągania nigdy nie powoduje przemieszczenia "
-"pikseli, które już znajdują się dokładnie w węźle harmonii — ich odległość "
-"kątowa do najbliższego węzła wynosi zero, więc ich przesunięcie odcienia "
-"wynosi zawsze zero.\n"
+msgstr "    Zwiększanie szerokości przyciągania nigdy nie powoduje przemieszczenia pikseli, które już znajdują się dokładnie w węźle harmonii — ich odległość kątowa do najbliższego węzła wynosi zero, więc ich przesunięcie odcienia wynosi zawsze zero.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -6868,10 +6793,8 @@ msgid ""
 "    protection to muted and pastel tones. Even at the maximum, vivid colors remain largely unaffected.\n"
 msgstr ""
 "    Suwak określa, jak agresywnie \n"
-"    piksele o niskim nasyceniu są pomijane: niskie wartości chronią tylko "
-"niemal absolutne odcienie szarości; wysokie wartości rozciągają \n"
-"    ochronę stonowanych i pastelowych tonów. Nawet przy maksymalnej wartości "
-"żywe kolory pozostają w dużej mierze niezmienione.\n"
+"    piksele o niskim nasyceniu są pomijane: niskie wartości chronią tylko niemal absolutne odcienie szarości; wysokie wartości rozciągają \n"
+"    ochronę stonowanych i pastelowych tonów. Nawet przy maksymalnej wartości żywe kolory pozostają w dużej mierze niezmienione.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -6901,12 +6824,9 @@ msgid ""
 "    span larger hue ranges and generate larger corrections, which can produce sharper spatial\n"
 "    boundaries when pixels near each other fall on opposite sides of a zone midpoint.\n"
 msgstr ""
-"    Rozmycie sigma skaluje się zarówno z tym suwakiem, jak i bieżącą "
-"szerokością przyciągania: szersze strefy przyciągania \n"
-"    obejmują większe zakresy odcieni i generują większe poprawki, co może "
-"zapewnić ostrzejszą przestrzeń \n"
-"    granic, gdy sąsiadujące ze sobą piksele znajdują się po przeciwnych "
-"stronach środka strefy.\n"
+"    Rozmycie sigma skaluje się zarówno z tym suwakiem, jak i bieżącą szerokością przyciągania: szersze strefy przyciągania \n"
+"    obejmują większe zakresy odcieni i generują większe poprawki, co może zapewnić ostrzejszą przestrzeń \n"
+"    granic, gdy sąsiadujące ze sobą piksele znajdują się po przeciwnych stronach środka strefy.\n"
 
 #. type: Bullet: '    - '
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -6915,17 +6835,14 @@ msgid ""
 "**0 (default, off):** transitions are handled purely by the Gaussian interpolation in hue space.\n"
 "Maximum detail is preserved. Recommended for most uses.\n"
 msgstr ""
-"**0 (domyślnie, wyłączone):** przejścia są obsługiwane wyłącznie poprzez "
-"interpolację Gaussa w przestrzeni odcieni.\n"
+"**0 (domyślnie, wyłączone):** przejścia są obsługiwane wyłącznie poprzez interpolację Gaussa w przestrzeni odcieni.\n"
 "Zachowana jest maksymalna szczegółowość. Zalecane do większości zastosowań.\n"
 
 #. type: Bullet: '    - '
 #: content/module-reference/processing-modules/color-harmonizer.md
 #, no-wrap
 msgid "**0.1–0.5:** subtle spatial averaging to reduce color noise in smooth areas.\n"
-msgstr ""
-"**0,1–0,5:** subtelne uśrednianie przestrzenne w celu zmniejszenia szumu "
-"kolorów w gładkich obszarach.\n"
+msgstr "**0,1–0,5:** subtelne uśrednianie przestrzenne w celu zmniejszenia szumu kolorów w gładkich obszarach.\n"
 
 #. type: Bullet: '    - '
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -6934,8 +6851,7 @@ msgid ""
 "**> 1.0:** broad spatial blending; can create a painterly effect but may bleed corrections\n"
 "across image edges.\n"
 msgstr ""
-"**> 1,0:** szerokie mieszanie przestrzenne; może stworzyć efekt malarski, "
-"ale może powodować zacieki podczas poprawek\n"
+"**> 1,0:** szerokie mieszanie przestrzenne; może stworzyć efekt malarski, ale może powodować zacieki podczas poprawek\n"
 "wzdłuż krawędzi obrazu.\n"
 
 #. type: Title ##
@@ -6974,9 +6890,7 @@ msgstr "**100% (domyślnie):** nasycenie pozostaje niezmienione.\n"
 #: content/module-reference/processing-modules/color-harmonizer.md
 #, no-wrap
 msgid "**< 100 %:** desaturates colors near this node, proportionally to their Gaussian proximity.\n"
-msgstr ""
-"**< 100%:** powoduje desaturację kolorów w pobliżu tego węzła, "
-"proporcjonalnie do ich bliskości Gaussa.\n"
+msgstr "**< 100%:** powoduje desaturację kolorów w pobliżu tego węzła, proporcjonalnie do ich bliskości Gaussa.\n"
 
 #. type: Bullet: '    - '
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -6992,12 +6906,9 @@ msgid ""
 "    modulated by **neutral color protection** so near-achromatic pixels are spared. At the node itself\n"
 "    (maximum weight) the saturation is multiplied by exactly the slider value.\n"
 msgstr ""
-"    Efekt jest ważony na podstawie gaussowskiej odległości piksela od węzła "
-"i dalej \n"
-"    modulowany przez **neutralną ochronę kolorów**, dzięki czemu oszczędzane "
-"są prawie achromatyczne piksele. W samym węźle \n"
-"    (maksymalna waga) nasycenie jest mnożone przez dokładnie wartość "
-"suwaka.\n"
+"    Efekt jest ważony na podstawie gaussowskiej odległości piksela od węzła i dalej \n"
+"    modulowany przez **neutralną ochronę kolorów**, dzięki czemu oszczędzane są prawie achromatyczne piksele. W samym węźle \n"
+"    (maksymalna waga) nasycenie jest mnożone przez dokładnie wartość suwaka.\n"
 
 #. type: Title ##
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -7025,10 +6936,8 @@ msgid ""
 "the scene — a sky, a garment, a skin tone — or drag the slider manually while watching the\n"
 "swatch strip.\n"
 msgstr ""
-"**Ustaw odcień kotwicy.** Użyj zakraplacza, aby wybrać dominujący lub "
-"najważniejszy kolor\n"
-"scenę — niebo, ubranie, odcień skóry — lub przeciągnij suwak ręcznie podczas "
-"oglądania\n"
+"**Ustaw odcień kotwicy.** Użyj zakraplacza, aby wybrać dominujący lub najważniejszy kolor\n"
+"scenę — niebo, ubranie, odcień skóry — lub przeciągnij suwak ręcznie podczas oglądania\n"
 "paska z próbkami.\n"
 
 #. type: Bullet: '2. '
@@ -7040,21 +6949,16 @@ msgid ""
 "complementary* often work well. Enable *vectorscope two-way sync* (under the harmony rule\n"
 "heading) to see the palette on the vectorscope while you choose.\n"
 msgstr ""
-"**Wybierz regułę harmonii.** W przypadku portretów *uzupełniający* (obiekt "
-"vs tło) lub\n"
-"*analogiczny* (ciepłe odcienie) to naturalny punkt wyjścia. W przypadku "
-"krajobrazów *triada* lub *komplementarne\n"
-"rozdzielone* często działają dobrze. Włącz *synchronizację dwukierunkową "
-"wektoroskopu* (zgodnie z regułą harmonii\n"
+"**Wybierz regułę harmonii.** W przypadku portretów *uzupełniający* (obiekt vs tło) lub\n"
+"*analogiczny* (ciepłe odcienie) to naturalny punkt wyjścia. W przypadku krajobrazów *triada* lub *komplementarne\n"
+"rozdzielone* często działają dobrze. Włącz *synchronizację dwukierunkową wektoroskopu* (zgodnie z regułą harmonii\n"
 "nagłówek), aby podczas wyboru zobaczyć paletę na wektoroskopie.\n"
 
 #. type: Bullet: '3. '
 #: content/module-reference/processing-modules/color-harmonizer.md
 #, no-wrap
 msgid "**Raise pull strength.** Start around 0.2–0.3. The effect is graduated.\n"
-msgstr ""
-"**Zwiększ siłę przyciągania.** Zacznij od około 0,2–0,3. Efekt jest "
-"stopniowany.\n"
+msgstr "**Zwiększ siłę przyciągania.** Zacznij od około 0,2–0,3. Efekt jest stopniowany.\n"
 
 #. type: Bullet: '4. '
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -7063,13 +6967,8 @@ msgid ""
 "**Adjust pull width if needed.** If many off-palette hues are not moving enough, widen the\n"
 "zones. If you want to correct only specific hue ranges without touching the rest, narrow them. The result may be very subtle if the image already has an inherent harmony and the module is set to match. In this case, setting both strength and width to their maximum values and then reducing them gradually may be a more effective strategy.\n"
 msgstr ""
-"**W razie potrzeby dostosuj szerokość przyciągania.** Jeśli wiele odcieni "
-"spoza palety nie przesuwa się wystarczająco, poszerz\n"
-"strefy. Jeśli chcesz skorygować tylko określone zakresy odcieni bez "
-"dotykania pozostałych, zawęź je. Wynik może być bardzo subtelny, jeśli obraz "
-"ma już wrodzoną harmonię, a moduł jest odpowiednio ustawiony. W tym "
-"przypadku bardziej skuteczną strategią może być ustawienie maksymalnej "
-"wartości siły i szerokości, a następnie stopniowe ich zmniejszanie.\n"
+"**W razie potrzeby dostosuj szerokość przyciągania.** Jeśli wiele odcieni spoza palety nie przesuwa się wystarczająco, poszerz\n"
+"strefy. Jeśli chcesz skorygować tylko określone zakresy odcieni bez dotykania pozostałych, zawęź je. Wynik może być bardzo subtelny, jeśli obraz ma już wrodzoną harmonię, a moduł jest odpowiednio ustawiony. W tym przypadku bardziej skuteczną strategią może być ustawienie maksymalnej wartości siły i szerokości, a następnie stopniowe ich zmniejszanie.\n"
 
 #. type: Bullet: '5. '
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -7078,10 +6977,8 @@ msgid ""
 "**Use neutral color protection to taste.** Raise it for images with many desaturated tones\n"
 "(architecture, faded film looks) to exempt pastels and muted tones from correction.\n"
 msgstr ""
-"**Użyj neutralnej ochrony kolorów według uznania.** Zwiększ ją w przypadku "
-"obrazów o wielu nienasyconych tonach\n"
-"(architektura, wyblakły wygląd filmu), aby uniknąć korekty pasteli i "
-"stonowanych tonów.\n"
+"**Użyj neutralnej ochrony kolorów według uznania.** Zwiększ ją w przypadku obrazów o wielu nienasyconych tonach\n"
+"(architektura, wyblakły wygląd filmu), aby uniknąć korekty pasteli i stonowanych tonów.\n"
 
 #. type: Bullet: '6. '
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -7091,10 +6988,8 @@ msgid ""
 "saturation section to boost or calm chroma per node — e.g. boost the warm nodes and desaturate\n"
 "the cool ones for a cinematic split-tone look.\n"
 msgstr ""
-"**Użyj sekcji nasycenia do wypolerowania palety.** Po ustawieniu "
-"przyciągania odcienia otwórz\n"
-"sekcję nasycenia, aby zwiększyć lub uspokoić barwę per węzeł — np. wzmocnij "
-"ciepłe węzły i zmniejsz nasycenie\n"
+"**Użyj sekcji nasycenia do wypolerowania palety.** Po ustawieniu przyciągania odcienia otwórz\n"
+"sekcję nasycenia, aby zwiększyć lub uspokoić barwę per węzeł — np. wzmocnij ciepłe węzły i zmniejsz nasycenie\n"
 "chłodnych, zapewniając kinowy wygląd split-toningu (rozdzielonych tonów).\n"
 
 #. type: Title ###
@@ -7107,9 +7002,7 @@ msgstr "Niestandardowy tryb harmonizatora"
 #: content/module-reference/processing-modules/color-harmonizer.md
 #, no-wrap
 msgid "Use *custom* when none of the geometric rules match the image's intended palette.\n"
-msgstr ""
-"Użyj opcji *niestandardowej*, jeśli żadna z reguł geometrycznych nie pasuje "
-"do zamierzonej palety obrazu.\n"
+msgstr "Użyj opcji *niestandardowej*, jeśli żadna z reguł geometrycznych nie pasuje do zamierzonej palety obrazu.\n"
 
 #. type: Bullet: '1. '
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -7117,9 +7010,7 @@ msgstr ""
 msgid ""
 "Set the harmony rule to *custom*. The previous rule's node positions are copied as a starting\n"
 "point.\n"
-msgstr ""
-"Ustaw regułę harmonii na *niestandardową*. Na początek kopiowane są pozycje "
-"węzłów z poprzedniej reguły\n"
+msgstr "Ustaw regułę harmonii na *niestandardową*. Na początek kopiowane są pozycje węzłów z poprzedniej reguły\n"
 
 #. type: Bullet: '2. '
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -7134,17 +7025,14 @@ msgid ""
 "Drag each node's hue slider or use its eyedropper to position nodes at the desired palette\n"
 "hues.\n"
 msgstr ""
-"Przeciągnij suwak odcienia każdego węzła lub użyj jego próbnika, aby ustawić "
-"węzły na żądanej palecie\n"
+"Przeciągnij suwak odcienia każdego węzła lub użyj jego próbnika, aby ustawić węzły na żądanej palecie\n"
 "odcieni.\n"
 
 #. type: Bullet: '4. '
 #: content/module-reference/processing-modules/color-harmonizer.md
 #, no-wrap
 msgid "Raise pull strength to pull off-palette colors toward the custom nodes.\n"
-msgstr ""
-"Zwiększ siłę przyciągania, aby wyciągnąć kolory z palety w kierunku "
-"niestandardowych węzłów.\n"
+msgstr "Zwiększ siłę przyciągania, aby wyciągnąć kolory z palety w kierunku niestandardowych węzłów.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -7153,8 +7041,7 @@ msgid ""
 "Custom nodes are synced to the vectorscope as free-floating angle markers (the vectorscope shows\n"
 "no standard rule name for custom palettes).\n"
 msgstr ""
-"Węzły niestandardowe są synchronizowane z wektoroskopem jako swobodnie "
-"pływające znaczniki kąta (wektoroskop pokazuje\n"
+"Węzły niestandardowe są synchronizowane z wektoroskopem jako swobodnie pływające znaczniki kąta (wektoroskop pokazuje\n"
 "brak standardowej nazwy reguły dla palet niestandardowych).\n"
 
 #. type: Title ###
@@ -7172,14 +7059,10 @@ msgid ""
 "being corrected. Use this to verify the pull is moving in the intended direction.\n"
 "Aside from using the hue slider the anchor hue can be moved by scrolling with the cursor over the vectorscope.\n"
 msgstr ""
-"Po włączeniu *dwukierunkowej synchronizacji z wektoroskopem*, nakłada on "
-"prowadnicę harmonii na\n"
-"rozkład kolorów obrazu. Kolory wewnątrz łuków prowadzących są na palecie; "
-"kolory na zewnątrz są\n"
-"korygowane. Użyj tego, aby sprawdzić, czy ciągnięcie porusza się w "
-"zamierzonym kierunku.\n"
-"Oprócz użycia suwaka odcienia, odcień kotwicy można przesuwać, przesuwając "
-"kursor nad wektoroskopem.\n"
+"Po włączeniu *dwukierunkowej synchronizacji z wektoroskopem*, nakłada on prowadnicę harmonii na\n"
+"rozkład kolorów obrazu. Kolory wewnątrz łuków prowadzących są na palecie; kolory na zewnątrz są\n"
+"korygowane. Użyj tego, aby sprawdzić, czy ciągnięcie porusza się w zamierzonym kierunku.\n"
+"Oprócz użycia suwaka odcienia, odcień kotwicy można przesuwać, przesuwając kursor nad wektoroskopem.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-harmonizer.md
@@ -7188,8 +7071,7 @@ msgid ""
 "To start from a palette already set in the vectorscope panel, click the *import from vectorscope*\n"
 "button (![](./color-harmonizer/import-from-vectorscope.png#icon#nolink)).\n"
 msgstr ""
-"Aby rozpocząć od palety już ustawionej w panelu wektoroskopu, kliknij "
-"przycisk *importuj z wektoroskopu*\n"
+"Aby rozpocząć od palety już ustawionej w panelu wektoroskopu, kliknij przycisk *importuj z wektoroskopu*\n"
 "(![](./color-harmonizer/import-from-vectorscope.png#icon#nolink)).\n"
 
 #. type: Yaml Front Matter Hash Value: title
@@ -7411,18 +7293,13 @@ msgid ""
 ": Automatically remove the camera exposure bias (taken from the image's Exif data). Intended to automatically correct the exposure during development after shooting [exposed to the right](https://en.wikipedia.org/wiki/Exposing_to_the_right). The number in brackets shows the exposure compensation found in the EXIF data. \n"
 msgstr ""
 "kompensuj ekspozycję aparatu (tryb ręczny)\n"
-": automatycznie usuwa błąd ekspozycji aparatu (pobrany z danych Exif zdjęcia)"
-". Ma na celu automatyczną korektę ekspozycji podczas wywoływania po "
-"zrobieniu zdjęcia [naświetlonego do prawej](https://en.wikipedia.org/wiki/"
-"Exposed_to_the_right). Liczba w nawiasach oznacza kompensację ekspozycji "
-"znalezioną w danych EXIF. \n"
+": automatycznie usuwa błąd ekspozycji aparatu (pobrany z danych Exif zdjęcia). Ma na celu automatyczną korektę ekspozycji podczas wywoływania po zrobieniu zdjęcia [naświetlonego do prawej](https://en.wikipedia.org/wiki/Exposed_to_the_right). Liczba w nawiasach oznacza kompensację ekspozycji znalezioną w danych EXIF. \n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/exposure.md
 #, no-wrap
 msgid ": E.g. a shot with exposure correction of -1.5 EV will automatically receive + 1.5 EV.\n"
-msgstr ""
-": Np. zdjęcie z korekcją ekspozycji -1,5 EV automatycznie otrzyma + 1,5 EV.\n"
+msgstr ": Np. zdjęcie z korekcją ekspozycji -1,5 EV automatycznie otrzyma + 1,5 EV.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/exposure.md
@@ -7432,22 +7309,13 @@ msgid ""
 ": Some cameras deliberately underexpose the raw file to protect highlights when a dynamic-range or highlight-protection mode is active: e.g. Canon's Auto Lighting Optimizer / Highlight Tone Priority, Fujifilm's Dynamic Range (DR200/DR400), Nikon's Active D-Lighting / HLG tone mode, Olympus's Gradation (Auto, Low Key), Pentax's Highlight Correction (D-Range Settings). \n"
 msgstr ""
 "tryb ochrony świateł (tryb ręczny)\n"
-": Niektóre aparaty celowo niedoświetlają plik raw, aby zabezpieczyć "
-"szczegóły w jasnych partiach obrazu (światłach), gdy aktywny jest tryb "
-"rozszerzonego zakresu dynamicznego lub ochrony świateł. Przykłady obejmują: "
-"funkcje „Auto Lighting Optimizer” / „Highlight Tone Priority” w aparatach "
-"Canon, „Dynamic Range” (DR200/DR400) w aparatach Fujifilm, „Active D-Lighting"
-"” / tryb tonalny HLG w aparatach Nikon, „Gradation” (Auto, Low Key) w "
-"aparatach Olympus oraz „Highlight Correction” (w ramach ustawień D-Range) w "
-"aparatach Pentax. \n"
+": Niektóre aparaty celowo niedoświetlają plik raw, aby zabezpieczyć szczegóły w jasnych partiach obrazu (światłach), gdy aktywny jest tryb rozszerzonego zakresu dynamicznego lub ochrony świateł. Przykłady obejmują: funkcje „Auto Lighting Optimizer” / „Highlight Tone Priority” w aparatach Canon, „Dynamic Range” (DR200/DR400) w aparatach Fujifilm, „Active D-Lighting” / tryb tonalny HLG w aparatach Nikon, „Gradation” (Auto, Low Key) w aparatach Olympus oraz „Highlight Correction” (w ramach ustawień D-Range) w aparatach Pentax. \n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/exposure.md
 #, fuzzy, no-wrap
 msgid ": When enabled, it restores the withheld exposure. The number in brackets shows how much exposure will be added. \n"
-msgstr ""
-": Po włączeniu funkcja przywraca wstrzymaną ekspozycję. Liczba w nawiasie "
-"wskazuje, o ile zostanie zwiększona ekspozycja. \n"
+msgstr ": Po włączeniu funkcja przywraca wstrzymaną ekspozycję. Liczba w nawiasie wskazuje, o ile zostanie zwiększona ekspozycja. \n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/exposure.md
@@ -7464,15 +7332,8 @@ msgid ""
 ": The [picker](../../darkroom/processing-modules/module-controls.md#pickers) tool on the right sets the exposure such that the average of the selected region matches the target lightness defined in [area exposure mapping](#area-exposure-mapping) options.\n"
 msgstr ""
 "ekspozycja (tryb ręczny)\n"
-": Zwiększa (przesunięciem w prawo) lub zmniejsza (przesunięciem w lewo) "
-"wartość ekspozycji (EV). Aby dostosować więcej, niż domyślne limity pokazane "
-"na suwaku, kliknij ppm i wprowadź żądaną wartość do +/-18 EV (patrz "
-"[sterowanie modułem](../../darkroom/processing-modules/module-controls.md))"
-".\n"
-": [Próbnik kolorów](../../darkroom/processing-modules/module-"
-"controls.md#pickers) po prawej stronie ustawia ekspozycję w taki sposób, aby "
-"średnia dla wybranego obszaru odpowiadała docelowej jasności zdefiniowanej w "
-"opcjach [obszarowego mapowania ekspozycji](#area-exposure-mapping).\n"
+": Zwiększa (przesunięciem w prawo) lub zmniejsza (przesunięciem w lewo) wartość ekspozycji (EV). Aby dostosować więcej, niż domyślne limity pokazane na suwaku, kliknij ppm i wprowadź żądaną wartość do +/-18 EV (patrz [sterowanie modułem](../../darkroom/processing-modules/module-controls.md)).\n"
+": [Próbnik kolorów](../../darkroom/processing-modules/module-controls.md#pickers) po prawej stronie ustawia ekspozycję w taki sposób, aby średnia dla wybranego obszaru odpowiadała docelowej jasności zdefiniowanej w opcjach [obszarowego mapowania ekspozycji](#area-exposure-mapping).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/exposure.md
@@ -7670,8 +7531,7 @@ msgid ""
 ": The bias toward the mid-tones. As the bias increases, the grain becomes less visible in the shadows and highlights.\n"
 msgstr ""
 "przesunięcie w stronę tonów średnich\n"
-": Tendencja do faworyzowania tonów średnich. Wraz ze wzrostem tego parametru "
-"ziarno staje się mniej widoczne w partiach cieni oraz świateł.\n"
+": Tendencja do faworyzowania tonów średnich. Wraz ze wzrostem tego parametru ziarno staje się mniej widoczne w partiach cieni oraz świateł.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/module-reference/processing-modules/lowpass.md
@@ -8894,10 +8754,7 @@ msgstr "![screen controls](./crop/screen-controls.png#w75)\n"
 #: content/module-reference/processing-modules/crop.md
 #, no-wrap
 msgid "Resize the crop by dragging the border and corner handles. During resizing, the dimensions (in pixels) and aspect ratio of the crop are shown in the center of the crop area.\n"
-msgstr ""
-"Zmień rozmiar obszaru kadrowania, przeciągając uchwyty na jego krawędziach i "
-"narożnikach. Podczas zmiany rozmiaru na środku kadrowanego obszaru "
-"wyświetlane są jego wymiary (w pikselach) oraz proporcje boków.\n"
+msgstr "Zmień rozmiar obszaru kadrowania, przeciągając uchwyty na jego krawędziach i narożnikach. Podczas zmiany rozmiaru na środku kadrowanego obszaru wyświetlane są jego wymiary (w pikselach) oraz proporcje boków.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/crop.md
@@ -8974,22 +8831,13 @@ msgstr "**Uwaga:** Kiedy zmieniasz rozmiar zdjęcia w trybie ręcznym, możesz z
 #: content/module-reference/processing-modules/crop.md
 #, no-wrap
 msgid "**Note 2:** The crop area is retained when changing [_orientation_](./orientation.md).\n"
-msgstr ""
-"**Uwaga 2:** Obszar przycięcia zostaje zachowany podczas zmiany "
-"[_orientacji_](./orientation.md).\n"
+msgstr "**Uwaga 2:** Obszar przycięcia zostaje zachowany podczas zmiany [_orientacji_](./orientation.md).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/crop.md
 #, no-wrap
 msgid "**Note 3:** Some RAW files (for example, from Canon or Olympus) can store in-camera aspect ratio information, for when the user selects an aspect ratio in the camera settings. If this information is present, the _crop_ module will be automatically enabled and initially set to the in-camera aspect ratio when you start to edit the image. The full image is still available for manual cropping when the crop module is active.\n"
-msgstr ""
-"**Uwaga 3:** Niektóre pliki RAW (na przykład z aparatów marek Canon lub "
-"Olympus) mogą zawierać informacje o proporcjach obrazu wybranych przez "
-"użytkownika w ustawieniach aparatu. Jeśli takie informacje są dostępne, "
-"moduł _kadrowania_ zostanie automatycznie aktywowany i wstępnie ustawiony "
-"zgodnie z proporcjami wybranymi w aparacie w momencie rozpoczęcia edycji "
-"zdjęcia. Gdy moduł kadrowania jest aktywny, pełny obraz pozostaje dostępny, "
-"co umożliwia ręczne dostosowanie kadru.\n"
+msgstr "**Uwaga 3:** Niektóre pliki RAW (na przykład z aparatów marek Canon lub Olympus) mogą zawierać informacje o proporcjach obrazu wybranych przez użytkownika w ustawieniach aparatu. Jeśli takie informacje są dostępne, moduł _kadrowania_ zostanie automatycznie aktywowany i wstępnie ustawiony zgodnie z proporcjami wybranymi w aparacie w momencie rozpoczęcia edycji zdjęcia. Gdy moduł kadrowania jest aktywny, pełny obraz pozostaje dostępny, co umożliwia ręczne dostosowanie kadru.\n"
 
 #. type: Title ##
 #: content/module-reference/processing-modules/crop.md
@@ -10146,15 +9994,7 @@ msgstr "Jeśli zresetujesz wartości L, h, c, wartością domyślną będzie kol
 #: content/module-reference/processing-modules/color-calibration.md
 #, no-wrap
 msgid "Note that the target value is not reset when you reset the module itself, but is stored indefinitely in darktable's configuration and will be available on next launch as well as for the next image you develop. Additionally, the position of the selected rectangle is also stored for ease of use when applying the picked correction value to multiple similar images (see below under \"match the target\"), though you may redraw the rectangle if the position of the target object changes between images.\n"
-msgstr ""
-"Warto pamiętać, że wartość docelowa nie jest resetowana w momencie zerowania "
-"ustawień samego modułu; jest ona trwale zapisywana w konfiguracji darktable "
-"i pozostaje dostępna zarówno przy kolejnym uruchomieniu aplikacji, jak i "
-"podczas pracy nad następnym zdjęciem. Ponadto program zapamiętuje położenie "
-"wybranego prostokąta, co ułatwia stosowanie tej samej korekty do wielu "
-"podobnych obrazów (patrz sekcja „dopasowanie do celu” poniżej). Jeśli jednak "
-"położenie obiektu docelowego zmieni się między zdjęciami, prostokąt można "
-"narysować na nowo.\n"
+msgstr "Warto pamiętać, że wartość docelowa nie jest resetowana w momencie zerowania ustawień samego modułu; jest ona trwale zapisywana w konfiguracji darktable i pozostaje dostępna zarówno przy kolejnym uruchomieniu aplikacji, jak i podczas pracy nad następnym zdjęciem. Ponadto program zapamiętuje położenie wybranego prostokąta, co ułatwia stosowanie tej samej korekty do wielu podobnych obrazów (patrz sekcja „dopasowanie do celu” poniżej). Jeśli jednak położenie obiektu docelowego zmieni się między zdjęciami, prostokąt można narysować na nowo.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-calibration.md
@@ -10193,16 +10033,7 @@ msgstr "mapowanie kolorów"
 #: content/module-reference/processing-modules/color-calibration.md
 #, fuzzy, no-wrap
 msgid "The settings you configured in _step 1_ are \"sticky\" -- they will stay active until you manually turn them off by resetting _lightness_ to 50 and _chroma_ to 0. Until then, _every_ time you use this module (even after closing and restarting darktable), those settings will affect the results of an auto-whitebalance operation. To remind you that color mapping is active, especially while the section is collapsed, the heading will change from \"area color mapping\" to \"area color mapping (active)\" whenever _chroma_ is nonzero or _lightness_ is other than 50.\n"
-msgstr ""
-"Ustawienia skonfigurowane w _kroku 1_ są „trwałe” – pozostaną aktywne, "
-"dopóki nie wyłączysz ich ręcznie, przywracając wartość _jasności_ na 50, a "
-"_chromatyczności_ na 0. Do tego momentu, za każdym razem, gdy będziesz "
-"korzystać z tego modułu (nawet po zamknięciu i ponownym uruchomieniu "
-"darktable), ustawienia te będą miały wpływ na wynik operacji automatycznego "
-"balansu bieli. Aby przypomnieć Ci, że mapowanie kolorów jest aktywne – "
-"zwłaszcza gdy sekcja jest zwinięta – nagłówek zmieni się z „mapowanie "
-"kolorów obszaru” na „mapowanie kolorów obszaru (aktywne)”, o ile wartość "
-"_chromatyczności_ jest różna od zera lub _jasność_ jest inna niż 50.\n"
+msgstr "Ustawienia skonfigurowane w _kroku 1_ są „trwałe” – pozostaną aktywne, dopóki nie wyłączysz ich ręcznie, przywracając wartość _jasności_ na 50, a _chromatyczności_ na 0. Do tego momentu, za każdym razem, gdy będziesz korzystać z tego modułu (nawet po zamknięciu i ponownym uruchomieniu darktable), ustawienia te będą miały wpływ na wynik operacji automatycznego balansu bieli. Aby przypomnieć Ci, że mapowanie kolorów jest aktywne – zwłaszcza gdy sekcja jest zwinięta – nagłówek zmieni się z „mapowanie kolorów obszaru” na „mapowanie kolorów obszaru (aktywne)”, o ile wartość _chromatyczności_ jest różna od zera lub _jasność_ jest inna niż 50.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-calibration.md
@@ -10676,31 +10507,19 @@ msgstr "Wyświetl białą powierzchnię na ekranie, na przykład otwierając pus
 #: content/module-reference/processing-modules/color-calibration.md
 #, no-wrap
 msgid "Take a blurry (out of focus) image of that surface with your camera, ensuring that you don't have any \"parasite\" light in the frame, you have no clipping, and are using an aperture between f/5.6 and f/8,\n"
-msgstr ""
-"Zrób aparatem rozmazane (nieostre) zdjęcie tej powierzchni, upewniając się, "
-"że w kadrze nie ma żadnego „pasożytniczego” światła, nie ma przycięcia i "
-"używasz przysłony od f/5,6 do f/8,\n"
+msgstr "Zrób aparatem rozmazane (nieostre) zdjęcie tej powierzchni, upewniając się, że w kadrze nie ma żadnego „pasożytniczego” światła, nie ma przycięcia i używasz przysłony od f/5,6 do f/8,\n"
 
 #. type: Bullet: '3. '
 #: content/module-reference/processing-modules/color-calibration.md
 #, no-wrap
 msgid "Open the image in darktable and extract the white balance by using the [picker](../../darkroom/processing-modules/module-controls.md#pickers) tool in the _white balance_ module on the center area of the image (non-central regions might be subject to chromatic aberrations). This will generate a set of 3 RGB coefficients.\n"
-msgstr ""
-"Otwórz zdjęcie w darktable i wyodrębnij balans bieli za pomocą [próbnika](../"
-"../darkroom/processing-modules/module-controls.md#pickers) w module _balansu "
-"bieli_ ze środkowej części obrazu (regiony niecentralne mogą być narażone na "
-"aberracje chromatyczne). Spowoduje to wygenerowanie zestawu 3 współczynników "
-"RGB.\n"
+msgstr "Otwórz zdjęcie w darktable i wyodrębnij balans bieli za pomocą [próbnika](../../darkroom/processing-modules/module-controls.md#pickers) w module _balansu bieli_ ze środkowej części obrazu (regiony niecentralne mogą być narażone na aberracje chromatyczne). Spowoduje to wygenerowanie zestawu 3 współczynników RGB.\n"
 
 #. type: Bullet: '4. '
 #: content/module-reference/processing-modules/color-calibration.md
 #, no-wrap
 msgid "[Save a preset](../../darkroom/processing-modules/presets.md#creating-and-editing-presets) for the _white balance_ module with these coefficients and auto-apply it to any color RAW image created by the same camera.\n"
-msgstr ""
-"[Zapisz preset](../../darkroom/processing-modules/presets.md#creating-and-"
-"editing-presets) dla modułu _balansu bieli_ z tymi współczynnikami i "
-"automatycznie zastosuj je do dowolnego kolorowego obrazu RAW utworzonego "
-"przez ten sam aparat.\n"
+msgstr "[Zapisz preset](../../darkroom/processing-modules/presets.md#creating-and-editing-presets) dla modułu _balansu bieli_ z tymi współczynnikami i automatycznie zastosuj je do dowolnego kolorowego obrazu RAW utworzonego przez ten sam aparat.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -10716,35 +10535,19 @@ msgid ""
 ": simulates the physical process of developing and printing analog film, using spectral emulsion and paper data from the [spektrafilm](https://github.com/andreavolpato/spektrafilm) project.\n"
 msgstr ""
 "opis\n"
-": symuluje fizyczny proces wywoływania i sporządzania odbitek z kliszy "
-"analogowej, wykorzystując dane spektralne emulsji oraz papieru pochodzące z "
-"projektu [spektrafilm](https://github.com/andreavolpato/spektrafilm).\n"
+": symuluje fizyczny proces wywoływania i sporządzania odbitek z kliszy analogowej, wykorzystując dane spektralne emulsji oraz papieru pochodzące z projektu [spektrafilm](https://github.com/andreavolpato/spektrafilm).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
 #, no-wrap
 msgid "**Spektrafilm aims to recreate the look of an analog film stock printed onto darkroom paper for digital images. It is not intended to replace [_negadoctor_](./negadoctor.md), but rather provides a software approach to emulate the process of developing film in the darkroom**\n"
-msgstr ""
-"**Celem Spektrafilm jest odwzorowanie w obrazach cyfrowych wyglądu "
-"analogowej taśmy filmowej, naświetlonej na papierze fotograficznym. "
-"Narzędzie to nie ma na celu zastąpienia [_doktora negatywów_](./"
-"negadoctor.md), lecz stanowi programowe podejście do emulacji procesu "
-"wywoływania filmu w ciemni.**\n"
+msgstr "**Celem Spektrafilm jest odwzorowanie w obrazach cyfrowych wyglądu analogowej taśmy filmowej, naświetlonej na papierze fotograficznym. Narzędzie to nie ma na celu zastąpienia [_doktora negatywów_](./negadoctor.md), lecz stanowi programowe podejście do emulacji procesu wywoływania filmu w ciemni.**\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
 #, no-wrap
 msgid "Most film emulations are a color recipe: someone photographed a scene on film, measured how the colors moved, and saved that as a curve or a LUT. This module works the other way round. It starts from laboratory measurements of what real film and real paper are made of -- how sensitive each color layer is to each wavelength of light and how much dye each one produces -- and simulates what physically happens to a photograph, step by step:\n"
-msgstr ""
-"Większość emulacji klisz filmowych to swego rodzaju „przepis na kolory”: "
-"ktoś fotografuje scenę na taśmie filmowej, analizuje sposób odwzorowania "
-"barw, a następnie zapisuje te dane w formie krzywej lub tablicy LUT. "
-"Niniejszy moduł działa w odwrotny sposób. Opiera się na laboratoryjnych "
-"pomiarach składu rzeczywistych materiałów światłoczułych – zarówno klisz, "
-"jak i papierów fotograficznych – uwzględniając czułość poszczególnych warstw "
-"barwnych na konkretne długości fal świetlnych oraz ilość barwnika "
-"wytwarzanego w każdej z nich. Dzięki temu moduł krok po kroku symuluje "
-"procesy fizyczne zachodzące podczas tworzenia fotografii.\n"
+msgstr "Większość emulacji klisz filmowych to swego rodzaju „przepis na kolory”: ktoś fotografuje scenę na taśmie filmowej, analizuje sposób odwzorowania barw, a następnie zapisuje te dane w formie krzywej lub tablicy LUT. Niniejszy moduł działa w odwrotny sposób. Opiera się na laboratoryjnych pomiarach składu rzeczywistych materiałów światłoczułych – zarówno klisz, jak i papierów fotograficznych – uwzględniając czułość poszczególnych warstw barwnych na konkretne długości fal świetlnych oraz ilość barwnika wytwarzanego w każdej z nich. Dzięki temu moduł krok po kroku symuluje procesy fizyczne zachodzące podczas tworzenia fotografii.\n"
 
 #. type: Bullet: '- '
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -10756,17 +10559,13 @@ msgstr "światło ze sceny pada na film i uwidacznia jego trójkolorowe warstwy,
 #: content/module-reference/processing-modules/spektrafilm.md
 #, no-wrap
 msgid "development turns that exposure into dye, with the layers chemically interfering with one another as they do in a real tank,\n"
-msgstr ""
-"wywołanie powoduje, że ta ekspozycja staje się barwnikiem, a warstwy "
-"chemicznie oddziałują na siebie tak, jak ma to miejsce w prawdziwym "
-"zbiorniku,\n"
+msgstr "wywołanie powoduje, że ta ekspozycja staje się barwnikiem, a warstwy chemicznie oddziałują na siebie tak, jak ma to miejsce w prawdziwym zbiorniku,\n"
 
 #. type: Bullet: '- '
 #: content/module-reference/processing-modules/spektrafilm.md
 #, no-wrap
 msgid "an enlarger shines light through the developed negative onto a sheet of paper,\n"
-msgstr ""
-"powiększalnik przepuszcza światło przez wywołany negatyw na arkusz papieru,\n"
+msgstr "powiększalnik przepuszcza światło przez wywołany negatyw na arkusz papieru,\n"
 
 #. type: Bullet: '- '
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -10784,20 +10583,13 @@ msgstr ""
 #: content/module-reference/processing-modules/spektrafilm.md
 #, no-wrap
 msgid "Because the module simulates the physical properties of light and its interaction with film exposure and the printing process, the same film and paper render differently under different lighting. Tungsten light and midday sun will not simply differ in white balance.\n"
-msgstr ""
-"Ponieważ moduł symuluje fizyczne właściwości światła oraz jego wpływ na "
-"naświetlanie filmu i proces odbitkowy, ten sam film i papier dają odmienne "
-"rezultaty w zależności od oświetlenia. Różnica między światłem żarowym a "
-"światłem słonecznym w południe nie sprowadza się jedynie do odmiennej "
-"temperatury barwowej (balansu bieli).\n"
+msgstr "Ponieważ moduł symuluje fizyczne właściwości światła oraz jego wpływ na naświetlanie filmu i proces odbitkowy, ten sam film i papier dają odmienne rezultaty w zależności od oświetlenia. Różnica między światłem żarowym a światłem słonecznym w południe nie sprowadza się jedynie do odmiennej temperatury barwowej (balansu bieli).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
 #, no-wrap
 msgid "The measurement data comes from the [spektrafilm](https://github.com/andreavolpato/spektrafilm) project by Andrea Volpato.\n"
-msgstr ""
-"Dane pomiarowe pochodzą z projektu [spektrafilm](https://github.com/"
-"andreavolpato/spektrafilm), którego autorem jest Andrea Volpato.\n"
+msgstr "Dane pomiarowe pochodzą z projektu [spektrafilm](https://github.com/andreavolpato/spektrafilm), którego autorem jest Andrea Volpato.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -10809,13 +10601,7 @@ msgstr ""
 #: content/module-reference/processing-modules/spektrafilm.md
 #, no-wrap
 msgid "Like other view transforms, modules placed before _spektrafilm_ in the pipeline operate in [scene-referred](../../../darkroom/pixelpipe/the-pixelpipe-and-module-order.md/#scene-referred-workflow) space. Modules after it work in [display-referred](../../../darkroom/pixelpipe/the-pixelpipe-and-module-order.md/#display-referred-workflow) space.\n"
-msgstr ""
-"Podobnie jak inne przekształcenia widoku, moduły umieszczone w kolejce "
-"przetwarzania przed modułem _spektrafilm_ operują w przestrzeni "
-"[scenocentrycznej](../../../darkroom/pixelpipe/the-pixelpipe-and-module-"
-"order.md/#scene-referred-workflow). Moduły znajdujące się za modułem "
-"_spektrafilm_ działają w przestrzeni [ekranocentrycznej](../../../darkroom/"
-"pixelpipe/the-pixelpipe-and-module-order.md/#display-referred-workflow).\n"
+msgstr "Podobnie jak inne przekształcenia widoku, moduły umieszczone w kolejce przetwarzania przed modułem _spektrafilm_ operują w przestrzeni [scenocentrycznej](../../../darkroom/pixelpipe/the-pixelpipe-and-module-order.md/#scene-referred-workflow). Moduły znajdujące się za modułem _spektrafilm_ działają w przestrzeni [ekranocentrycznej](../../../darkroom/pixelpipe/the-pixelpipe-and-module-order.md/#display-referred-workflow).\n"
 
 #. type: Title #
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -10831,15 +10617,7 @@ msgid ""
 ": The module needs a data pack -- the film and paper measurements it works from -- and cannot render anything without one. If none is installed, the module shows a single button that downloads it, and the rest of the controls appear once that finishes. Packs are checked against a checksum before being installed and are stored in darktable's data folder rather than the cache, so they survive clearing the cache (see _where data packs are stored_ below).\n"
 msgstr ""
 "najpierw zainstaluj dane\n"
-": Moduł wymaga pakietu danych – zawierającego wymiary filmów i papierów, na "
-"których bazuje jego działanie – bez którego nie jest w stanie wygenerować "
-"żadnego wyniku. Jeśli pakiet nie jest zainstalowany, w module widoczny jest "
-"tylko jeden przycisk służący do jego pobrania; pozostałe elementy sterujące "
-"pojawią się po zakończeniu tego procesu. Przed instalacją pakiety są "
-"weryfikowane za pomocą sumy kontrolnej i zapisywane w folderze danych "
-"darktable (a nie w pamięci podręcznej), dzięki czemu pozostają dostępne "
-"nawet po wyczyszczeniu pamięci podręcznej (szczegółowe informacje znajdują "
-"się w sekcji _gdzie przechowywane są pakiety danych_ poniżej).\n"
+": Moduł wymaga pakietu danych – zawierającego wymiary filmów i papierów, na których bazuje jego działanie – bez którego nie jest w stanie wygenerować żadnego wyniku. Jeśli pakiet nie jest zainstalowany, w module widoczny jest tylko jeden przycisk służący do jego pobrania; pozostałe elementy sterujące pojawią się po zakończeniu tego procesu. Przed instalacją pakiety są weryfikowane za pomocą sumy kontrolnej i zapisywane w folderze danych darktable (a nie w pamięci podręcznej), dzięki czemu pozostają dostępne nawet po wyczyszczeniu pamięci podręcznej (szczegółowe informacje znajdują się w sekcji _gdzie przechowywane są pakiety danych_ poniżej).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -10860,25 +10638,9 @@ msgid ""
 ": The module itself does not list installed packs; the _spectral upsampling_ list shows the methods they provide.\n"
 msgstr ""
 "gdzie przechowywane są pakiety danych\n"
-": Pobrane pakiety znajdują się w katalogu `darktable/spektrafilm/packs` "
-"wewnątrz folderu danych użytkownika – w systemach Linux i macOS jest to `~/"
-".local/share/darktable/spektrafilm/packs`, a w systemie Windows "
-"`%LOCALAPPDATA%\\darktable\\spektrafilm\\packs`. Każdy pakiet posiada własny "
-"podfolder, dzięki czemu można zainstalować ich kilka jednocześnie. Podfolder "
-"nosi nazwę odpowiadającą identyfikatorowi pakietu, którym jest 8-cyfrowy "
-"skrót szesnastkowy (hash). Pierwszy opublikowany pakiet (spektrafilm 0.3.3) "
-"nie posiada własnego identyfikatora, dlatego jego podfolder nosi nazwę "
-"odpowiadającą zawartej w nim tablicy próbkowania widmowego (`565f4ec4`, "
-"tablica _hanatos2025_).\n"
-": Pakiet można również zainstalować ręcznie, umieszczając jego pliki "
-"bezpośrednio w katalogu `darktable/spektrafilm` (poziom wyżej niż folder "
-"`packs`). Moduł nigdy nie nadpisuje zawartości tego folderu, a umieszczone w "
-"nim pakiety mają pierwszeństwo przed tymi pobranymi automatycznie. Jest to "
-"sposób na korzystanie z pakietów, które nie zostały udostępnione do "
-"pobrania, na przykład pakietów testowych.\n"
-": Sam moduł nie wyświetla listy zainstalowanych pakietów; lista w sekcji "
-"_spectral upsampling_ (próbkowanie widmowe) prezentuje jedynie metody, które "
-"te pakiety udostępniają.\n"
+": Pobrane pakiety znajdują się w katalogu `darktable/spektrafilm/packs` wewnątrz folderu danych użytkownika – w systemach Linux i macOS jest to `~/.local/share/darktable/spektrafilm/packs`, a w systemie Windows `%LOCALAPPDATA%\\darktable\\spektrafilm\\packs`. Każdy pakiet posiada własny podfolder, dzięki czemu można zainstalować ich kilka jednocześnie. Podfolder nosi nazwę odpowiadającą identyfikatorowi pakietu, którym jest 8-cyfrowy skrót szesnastkowy (hash). Pierwszy opublikowany pakiet (spektrafilm 0.3.3) nie posiada własnego identyfikatora, dlatego jego podfolder nosi nazwę odpowiadającą zawartej w nim tablicy próbkowania widmowego (`565f4ec4`, tablica _hanatos2025_).\n"
+": Pakiet można również zainstalować ręcznie, umieszczając jego pliki bezpośrednio w katalogu `darktable/spektrafilm` (poziom wyżej niż folder `packs`). Moduł nigdy nie nadpisuje zawartości tego folderu, a umieszczone w nim pakiety mają pierwszeństwo przed tymi pobranymi automatycznie. Jest to sposób na korzystanie z pakietów, które nie zostały udostępnione do pobrania, na przykład pakietów testowych.\n"
+": Sam moduł nie wyświetla listy zainstalowanych pakietów; lista w sekcji _spectral upsampling_ (próbkowanie widmowe) prezentuje jedynie metody, które te pakiety udostępniają.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -10888,11 +10650,7 @@ msgid ""
 ": New data packs are never downloaded automatically. Use _check for data pack updates_ at the bottom of the _advanced_ section of the _film_ tab to see whether a newer pack is published, and download it from the same button.\n"
 msgstr ""
 "aktualizacja danych\n"
-": Nowe pakiety danych nigdy nie są pobierane automatycznie. Aby sprawdzić, "
-"czy dostępny jest nowszy pakiet, należy użyć opcji _sprawdź dostępność "
-"aktualizacji pakietów danych_, znajdującej się na dole sekcji _zaawansowane_ "
-"w zakładce _film_; za pomocą tego samego przycisku można również pobrać "
-"pakiet.\n"
+": Nowe pakiety danych nigdy nie są pobierane automatycznie. Aby sprawdzić, czy dostępny jest nowszy pakiet, należy użyć opcji _sprawdź dostępność aktualizacji pakietów danych_, znajdującej się na dole sekcji _zaawansowane_ w zakładce _film_; za pomocą tego samego przycisku można również pobrać pakiet.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -10925,16 +10683,8 @@ msgid ""
 "some print stocks need manual print exposure\n"
 ": A few print stocks are not papers but print films made for projection -- Kodak 2302, 2383 and 2393 -- with a far greater density range than any paper. _auto print exposure_ can misjudge these stocks. If a print looks implausibly dark or bright with it on, correct it with _print exposure compensation_, or leave auto off for those stocks.\n"
 msgstr ""
-"Niektóre rodzaje materiały pozytywowych wymagają ręcznego ustawienia "
-"ekspozycji\n"
-": Niektóre materiały pozytywowe to nie papiery, lecz taśmy filmowe "
-"przeznaczone do projekcji – na przykład Kodak 2302, 2383 oraz 2393 – które "
-"charakteryzują się znacznie szerszym zakresem gęstości, niż jakikolwiek "
-"papier. Funkcja _automatycznego doboru ekspozycji_ może w przypadku takich "
-"materiałów błędnie ocenić wymagane parametry. Jeśli przy włączonej "
-"automatyce obraz na odbitce jest nienaturalnie ciemny lub jasny, należy "
-"skorygować ustawienia za pomocą funkcji _kompensacji ekspozycji_ lub "
-"całkowicie wyłączyć tryb automatyczny dla tych materiałów.\n"
+"Niektóre rodzaje materiały pozytywowych wymagają ręcznego ustawienia ekspozycji\n"
+": Niektóre materiały pozytywowe to nie papiery, lecz taśmy filmowe przeznaczone do projekcji – na przykład Kodak 2302, 2383 oraz 2393 – które charakteryzują się znacznie szerszym zakresem gęstości, niż jakikolwiek papier. Funkcja _automatycznego doboru ekspozycji_ może w przypadku takich materiałów błędnie ocenić wymagane parametry. Jeśli przy włączonej automatyce obraz na odbitce jest nienaturalnie ciemny lub jasny, należy skorygować ustawienia za pomocą funkcji _kompensacji ekspozycji_ lub całkowicie wyłączyć tryb automatyczny dla tych materiałów.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -10954,17 +10704,8 @@ msgid ""
 ": How to resolve: Experiment with different print stocks -- the print films _Kodak 2383_ and _Kodak 2393_ reach far deeper blacks than any of the papers -- place the black point with the _black and white point_ controls in the _scanner_ tab, or use an instance of [_tone curve_](tone-curve.md) or [_levels_](levels.md) set after _spektrafilm_.\n"
 msgstr ""
 "Dlaczego zakres tonalny nie osiąga pełnej czerni (100% czerni)?\n"
-": Cienie znajdują się w miejscu, w którym krzywa gęstości optycznej "
-"wypłaszcza się, osiągając swoje maksimum; powyżej pewnego punktu gęstość nie "
-"może już wzrosnąć, dlatego najciemniejsze tony nigdy nie stają się "
-"całkowicie czarne. Jeśli w zakładce _skaner_ zwiększysz parametr _odblasków_ "
-", światło otoczenia odbite od odbitki dodatkowo rozjaśni te partie obrazu.\n"
-": Jak to naprawić: Poeksperymentuj z różnymi nośnikami – taśmy filmowe, "
-"takie jak _Kodak 2383_ czy _Kodak 2393_, pozwalają uzyskać znacznie głębsze "
-"czernie niż jakikolwiek papier. Możesz również wyznaczyć punkt czerni za "
-"pomocą odpowiednich suwaków w zakładce _skaner_ lub zastosować [_krzywą "
-"tonalną_](tone-curve.md) bądź [_poziomy_](levels.md) na etapie następującym "
-"po module _spektrafilm_.\n"
+": Cienie znajdują się w miejscu, w którym krzywa gęstości optycznej wypłaszcza się, osiągając swoje maksimum; powyżej pewnego punktu gęstość nie może już wzrosnąć, dlatego najciemniejsze tony nigdy nie stają się całkowicie czarne. Jeśli w zakładce _skaner_ zwiększysz parametr _odblasków_ , światło otoczenia odbite od odbitki dodatkowo rozjaśni te partie obrazu.\n"
+": Jak to naprawić: Poeksperymentuj z różnymi nośnikami – taśmy filmowe, takie jak _Kodak 2383_ czy _Kodak 2393_, pozwalają uzyskać znacznie głębsze czernie niż jakikolwiek papier. Możesz również wyznaczyć punkt czerni za pomocą odpowiednich suwaków w zakładce _skaner_ lub zastosować [_krzywą tonalną_](tone-curve.md) bądź [_poziomy_](levels.md) na etapie następującym po module _spektrafilm_.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -11085,8 +10826,7 @@ msgid ""
 ": Overall development contrast, as though you had developed for longer or shorter. 1.0 is normal.\n"
 msgstr ""
 "gamma wywołania\n"
-": Ogólny kontrast wywołania – efekt odpowiadający wydłużeniu lub skróceniu "
-"czasu obróbki. Wartość 1,0 jest wartością neutralną (standardową).\n"
+": Ogólny kontrast wywołania – efekt odpowiadający wydłużeniu lub skróceniu czasu obróbki. Wartość 1,0 jest wartością neutralną (standardową).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -11122,13 +10862,7 @@ msgstr ""
 #: content/module-reference/processing-modules/spektrafilm.md
 #, no-wrap
 msgid "As one color layer develops, it releases a chemical that slows development in its neighbors. This is where the saturation of color negative film comes from, and it sharpens edges too: a bright area holds back development just beyond its own boundary, which reads as extra definition.\n"
-msgstr ""
-"W miarę jak jedna warstwa barwna ulega wywołaniu, uwalnia substancję "
-"chemiczną, która spowalnia proces wywoływania w warstwach sąsiednich. To "
-"właśnie z tego zjawiska wynika nasycenie barw w negatywach kolorowych; "
-"powoduje ono również wyostrzenie krawędzi – jasny obszar hamuje wywoływanie "
-"tuż poza swoją granicą, co jest odbierane jako zwiększona wyrazistość "
-"obrazu.\n"
+msgstr "W miarę jak jedna warstwa barwna ulega wywołaniu, uwalnia substancję chemiczną, która spowalnia proces wywoływania w warstwach sąsiednich. To właśnie z tego zjawiska wynika nasycenie barw w negatywach kolorowych; powoduje ono również wyostrzenie krawędzi – jasny obszar hamuje wywoływanie tuż poza swoją granicą, co jest odbierane jako zwiększona wyrazistość obrazu.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -11162,15 +10896,7 @@ msgid ""
 ": How far the released chemical spreads through the emulsion, in thousandths of a millimeter. The couplers are more of an edge effect rather than a purely tonal one: the further it spreads, the further a bright area reaches past its own boundary, and the more the result looks like added sharpening. Shorten it for a gentler, more purely tonal response. Each film carries its own value, which is what the slider returns to on reset; changing film keeps the value you set.\n"
 msgstr ""
 "rozprzestrzenianie się inhibitora\n"
-": Określa, jak daleko uwolniona substancja chemiczna rozprzestrzenia się w "
-"emulsji (w tysięcznych częściach milimetra). Działanie to ma charakter "
-"bardziej krawędziowy, niż czysto tonalny: im dalej substancja się "
-"rozprzestrzenia, tym bardziej jasny obszar wykracza poza swoje pierwotne "
-"granice, co daje efekt przypominający wyostrzenie obrazu. Zmniejszenie tej "
-"wartości pozwala uzyskać łagodniejszy rezultat, oparty wyłącznie na zmianach "
-"tonalnych. Każdy rodzaj filmu ma przypisaną własną wartość domyślną – do "
-"niej właśnie powraca suwak po zresetowaniu ustawień; przy zmianie filmu "
-"wybrana przez użytkownika wartość pozostaje zachowana.\n"
+": Określa, jak daleko uwolniona substancja chemiczna rozprzestrzenia się w emulsji (w tysięcznych częściach milimetra). Działanie to ma charakter bardziej krawędziowy, niż czysto tonalny: im dalej substancja się rozprzestrzenia, tym bardziej jasny obszar wykracza poza swoje pierwotne granice, co daje efekt przypominający wyostrzenie obrazu. Zmniejszenie tej wartości pozwala uzyskać łagodniejszy rezultat, oparty wyłącznie na zmianach tonalnych. Każdy rodzaj filmu ma przypisaną własną wartość domyślną – do niej właśnie powraca suwak po zresetowaniu ustawień; przy zmianie filmu wybrana przez użytkownika wartość pozostaje zachowana.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -11198,14 +10924,7 @@ msgstr "dyfuzja"
 #: content/module-reference/processing-modules/spektrafilm.md
 #, no-wrap
 msgid "Simulates a diffusion filter -- the physical piece of glass placed in the optical path to bloom highlights and soften contrast. Two diffusion stages are modeled at different points in the analog film process: one in front of the camera lens during exposure (this one in the film tab), and another in the enlarger when the developed negative is projected onto photographic paper (in the print tab).\n"
-msgstr ""
-"Symuluje działanie filtra dyfuzyjnego – fizycznego elementu szklanego "
-"umieszczanego na drodze światła, który powoduje rozmycie jasnych partii "
-"obrazu (tzw. efekt „bloom”) oraz złagodzenie kontrastu. Odwzorowano dwa "
-"etapy dyfuzji, odpowiadające różnym momentom procesu obróbki taśmy filmowej: "
-"pierwszy ma miejsce przed obiektywem kamery w trakcie naświetlania (dostępny "
-"w zakładce „film”), a drugi – w powiększalniku, podczas rzutowania "
-"wywołanego negatywu na papier fotograficzny (dostępny w zakładce „wydruk”).\n"
+msgstr "Symuluje działanie filtra dyfuzyjnego – fizycznego elementu szklanego umieszczanego na drodze światła, który powoduje rozmycie jasnych partii obrazu (tzw. efekt „bloom”) oraz złagodzenie kontrastu. Odwzorowano dwa etapy dyfuzji, odpowiadające różnym momentom procesu obróbki taśmy filmowej: pierwszy ma miejsce przed obiektywem kamery w trakcie naświetlania (dostępny w zakładce „film”), a drugi – w powiększalniku, podczas rzutowania wywołanego negatywu na papier fotograficzny (dostępny w zakładce „wydruk”).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -11490,13 +11209,8 @@ msgid ""
 ": The value that looks right depends on output size since it is measured in pixels rather than on the film. Raise it for large prints where one crystal covers several pixels; lower it for small output.\n"
 msgstr ""
 "rozmycie ziarna\n"
-": Stopień rozmycia ziarnistego filmu, w skali referencyjnej 0,89 piksela. To "
-"zmiękcza ziarno i detale obrazu pod nim: kryształy pozostają niezmienione, "
-"więc podniesienie go sprawia, że ziarno jest gładsze i mniej wyraźne, a nie "
-"grubsze. Użyj w tym celu opisanego wcześniej parametru _granularity_.\n"
-": Prawidłowa wartość zależy od rozmiaru wydruku, ponieważ jest mierzona w "
-"pikselach, a nie na filmie. Zwiększ ją w przypadku dużych wydruków, gdzie "
-"jeden kryształ pokrywa kilka pikseli; obniż ją w przypadku małych wydruków.\n"
+": Stopień rozmycia ziarnistego filmu, w skali referencyjnej 0,89 piksela. To zmiękcza ziarno i detale obrazu pod nim: kryształy pozostają niezmienione, więc podniesienie go sprawia, że ziarno jest gładsze i mniej wyraźne, a nie grubsze. Użyj w tym celu opisanego wcześniej parametru _granularity_.\n"
+": Prawidłowa wartość zależy od rozmiaru wydruku, ponieważ jest mierzona w pikselach, a nie na filmie. Zwiększ ją w przypadku dużych wydruków, gdzie jeden kryształ pokrywa kilka pikseli; obniż ją w przypadku małych wydruków.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -11749,9 +11463,7 @@ msgid ""
 ": Set the lightest tone of the image with _white level_. Off, the highlights stay where the film puts them.\n"
 msgstr ""
 "korekcja punktu bieli\n"
-": Ustawienie najjaśniejszego tonu obrazu za pomocą parametru _poziom bieli_. "
-"W pozycji wyłączonej jasne partie obrazu pozostają takie, jakie "
-"zarejestrowała klisza.\n"
+": Ustawienie najjaśniejszego tonu obrazu za pomocą parametru _poziom bieli_. W pozycji wyłączonej jasne partie obrazu pozostają takie, jakie zarejestrowała klisza.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/spektrafilm.md
@@ -11762,11 +11474,8 @@ msgid ""
 ": With only one correction switched on, the other end stays where the film puts it.\n"
 msgstr ""
 "poziom bieli\n"
-": Jasność najjaśniejszego tonu. Wartość 1 oznacza pełną biel. Ponieważ "
-"średnie szarości pozostają na swoim miejscu, obniżenie tego parametru "
-"powoduje również lekkie przyciemnienie cieni.\n"
-": Jeśli włączona jest tylko jedna korekta, drugi koniec skali pozostaje w "
-"punkcie wyznaczonym przez charakterystykę filmu.\n"
+": Jasność najjaśniejszego tonu. Wartość 1 oznacza pełną biel. Ponieważ średnie szarości pozostają na swoim miejscu, obniżenie tego parametru powoduje również lekkie przyciemnienie cieni.\n"
+": Jeśli włączona jest tylko jedna korekta, drugi koniec skali pozostaje w punkcie wyznaczonym przez charakterystykę filmu.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/module-reference/processing-modules/scale-pixels.md
@@ -11794,18 +11503,13 @@ msgstr "Komórki sensorów niektórych aparatów (jak np. Nikona D1X) mają kszt
 #: content/module-reference/processing-modules/scale-pixels.md
 #, no-wrap
 msgid "darktable detects images that need correction using their Exif data and automatically activates this module where required.\n"
-msgstr ""
-"darktable wykrywa zdjęcia, wymagające korekcji, korzystając z danych Exif, i "
-"w razie potrzeby automatycznie aktywuje moduł.\n"
+msgstr "darktable wykrywa zdjęcia, wymagające korekcji, korzystając z danych Exif, i w razie potrzeby automatycznie aktywuje moduł.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/scale-pixels.md
 #, no-wrap
 msgid "For other images, the module can also be used to de-squeeze the image when using anamorphic lenses.\n"
-msgstr ""
-"W przypadku innych obrazów moduł może być również wykorzystany do usunięcia "
-"zniekształcenia anamorficznego (tzw. de-squeeze) podczas korzystania z "
-"obiektywów anamorficznych.\n"
+msgstr "W przypadku innych obrazów moduł może być również wykorzystany do usunięcia zniekształcenia anamorficznego (tzw. de-squeeze) podczas korzystania z obiektywów anamorficznych.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/scale-pixels.md
@@ -11847,10 +11551,7 @@ msgstr ""
 #: content/module-reference/processing-modules/haze-removal.md
 #, no-wrap
 msgid "Automatically reduce the effect of dust and haze in the atmosphere. This module may also be employed more generally to give images a color boost specifically in low-contrast regions of the image.\n"
-msgstr ""
-"Automatycznie redukuje efekt kurzu i mgły w atmosferze. Moduł może być "
-"również wykorzystany bardziej ogólnie do nadania zdjęciom intensywniejszego "
-"koloru, szczególnie w obszarach o niskim kontraście.\n"
+msgstr "Automatycznie redukuje efekt kurzu i mgły w atmosferze. Moduł może być również wykorzystany bardziej ogólnie do nadania zdjęciom intensywniejszego koloru, szczególnie w obszarach o niskim kontraście.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/haze-removal.md
@@ -11868,14 +11569,7 @@ msgstr "Ustawienie obu kontrolek na pełną wartość maksymalizuje ilość usun
 #: content/module-reference/processing-modules/haze-removal.md
 #, no-wrap
 msgid "**Note**: While this module does increase contrast, is not intended for this purpose, and will fail on many images that do not contain actual haze. To increase contrast on non-hazy images, you can use [_local contrast_](./local-contrast.md), [_diffuse or sharpen_](./diffuse.md), or use the 4-ways tab in [_color balance rgb_](./color-balance-rgb.md) (reduce the shadows and lift luminance).\n"
-msgstr ""
-"**Uwaga**: Choć moduł ten zwiększa kontrast, nie jest do tego przeznaczony i "
-"nie sprawdzi się w przypadku wielu obrazów, na których w rzeczywistości nie "
-"występuje zamglenie. Aby zwiększyć kontrast na zdjęciach pozbawionych "
-"zamglenia, można skorzystać z [_kontrastu lokalnego_](./local-contrast.md) "
-"lub [_rozmycie lub wyostrzenie_](./diffuse.md), albo użyć zakładki „4-"
-"kierunkowej” (4-ways) w module [_balansu kolorów rgb_](./color-balance-"
-"rgb.md) (poprzez przyciemnienie cieni i zwiększenie luminancji).\n"
+msgstr "**Uwaga**: Choć moduł ten zwiększa kontrast, nie jest do tego przeznaczony i nie sprawdzi się w przypadku wielu obrazów, na których w rzeczywistości nie występuje zamglenie. Aby zwiększyć kontrast na zdjęciach pozbawionych zamglenia, można skorzystać z [_kontrastu lokalnego_](./local-contrast.md) lub [_rozmycie lub wyostrzenie_](./diffuse.md), albo użyć zakładki „4-kierunkowej” (4-ways) w module [_balansu kolorów rgb_](./color-balance-rgb.md) (poprzez przyciemnienie cieni i zwiększenie luminancji).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/haze-removal.md
@@ -12025,11 +11719,7 @@ msgstr "(przest.) mapowanie tonów"
 #: content/module-reference/processing-modules/tone-mapping.md
 #, no-wrap
 msgid "**Please note that this module is [deprecated](../../darkroom/processing-modules/deprecated.md) from darktable 3.4 and should no longer be used for new edits. Please use the [_tone equalizer_](./tone-equalizer.md) module instead.**\n"
-msgstr ""
-"**Pamiętaj, że ten moduł jest [przestarzały](../../darkroom/processing-"
-"modules/deprecated.md) od wersji darktable 3.4 i nie powinien być już "
-"używany do nowych edycji. Zamiast tego użyj [_korektora tonów_](./tone-"
-"equalizer.md).**\n"
+msgstr "**Pamiętaj, że ten moduł jest [przestarzały](../../darkroom/processing-modules/deprecated.md) od wersji darktable 3.4 i nie powinien być już używany do nowych edycji. Zamiast tego użyj [_korektora tonów_](./tone-equalizer.md).**\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/tone-mapping.md
@@ -12251,12 +11941,7 @@ msgstr "wybór zakresu"
 #: content/module-reference/processing-modules/color-zones.md
 #, no-wrap
 msgid "When adjusting the pixel manipulation curves, it can sometimes be difficult to judge exactly where on the horizontal axis pixels will fall. To the right of the tab controls are a pair of  [pickers](../../darkroom/processing-modules/module-controls.md#pickers) that can be used to assist with this.\n"
-msgstr ""
-"Podczas dostosowywania krzywych modyfikacji pikseli bywa trudne precyzyjne "
-"określenie, w którym miejscu na osi poziomej znajdą się dane piksele. Na "
-"prawo od elementów sterujących zakładkami znajduje się para [próbników](../"
-"../darkroom/processing-modules/module-controls.md#pickers), które mogą być w "
-"tym pomocne.\n"
+msgstr "Podczas dostosowywania krzywych modyfikacji pikseli bywa trudne precyzyjne określenie, w którym miejscu na osi poziomej znajdą się dane piksele. Na prawo od elementów sterujących zakładkami znajduje się para [próbników](../../darkroom/processing-modules/module-controls.md#pickers), które mogą być w tym pomocne.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-zones.md
@@ -12268,16 +11953,7 @@ msgstr "Jeśli klikniesz próbnik po lewej stronie i wybierzesz piksel na obrazi
 #: content/module-reference/processing-modules/color-zones.md
 #, no-wrap
 msgid "If you click on the right-hand picker, you can similarly choose a rectangular area on the image and the display will be shown as described above (a shaded area with a dark vertical line). However, in this case the picker will also automatically add some control points to the curve for you, representing the highlighted range (see below). Simply drag on the center node to raise or lower the curve within the selected range. Alternatively, hold Ctrl while selecting a range to automatically create a positive curve (push up the selected range) or hold Shift while selecting to create a negative curve (pushed down). \n"
-msgstr ""
-"Jeśli klikniesz próbnik po prawej, możesz – podobnie jak wcześniej – "
-"zaznaczyć na obrazie prostokątny obszar; na ekranie pojawi się wówczas "
-"odpowiedni wskaźnik (zacieniony obszar z ciemną pionową linią). W tym "
-"przypadku narzędzie automatycznie doda również do krzywej punkty kontrolne, "
-"odpowiadające zaznaczonemu zakresowi (patrz poniżej). Wystarczy przeciągnąć "
-"środkowy punkt, aby podnieść lub obniżyć krzywą w obrębie wybranego zakresu. "
-"Możesz także przytrzymać klawisz Ctrl podczas zaznaczania, aby automatycznie "
-"utworzyć krzywą dodatnią (podnoszącą wybrany zakres), lub klawisz Shift, aby "
-"utworzyć krzywą ujemną (obniżającą wybrany zakres). \n"
+msgstr "Jeśli klikniesz próbnik po prawej, możesz – podobnie jak wcześniej – zaznaczyć na obrazie prostokątny obszar; na ekranie pojawi się wówczas odpowiedni wskaźnik (zacieniony obszar z ciemną pionową linią). W tym przypadku narzędzie automatycznie doda również do krzywej punkty kontrolne, odpowiadające zaznaczonemu zakresowi (patrz poniżej). Wystarczy przeciągnąć środkowy punkt, aby podnieść lub obniżyć krzywą w obrębie wybranego zakresu. Możesz także przytrzymać klawisz Ctrl podczas zaznaczania, aby automatycznie utworzyć krzywą dodatnią (podnoszącą wybrany zakres), lub klawisz Shift, aby utworzyć krzywą ujemną (obniżającą wybrany zakres). \n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-zones.md
@@ -12423,11 +12099,7 @@ msgstr ""
 #: content/module-reference/processing-modules/color-look-up-table.md
 #, no-wrap
 msgid ": Click a patch to select it, or use the combo box or [picker](../../darkroom/processing-modules/module-controls.md#pickers). The currently-selected patch is marked with a white square, and its number is displayed in the combo box below.\n"
-msgstr ""
-": Kliknij pole, aby je zaznaczyć, albo skorzystaj z pola wyboru lub "
-"[próbnika](../../darkroom/processing-modules/module-controls.md#pickers). "
-"Aktualnie wybrane pole jest oznaczone białym kwadratem, a jego numer "
-"wyświetla się w polu wyboru poniżej.\n"
+msgstr ": Kliknij pole, aby je zaznaczyć, albo skorzystaj z pola wyboru lub [próbnika](../../darkroom/processing-modules/module-controls.md#pickers). Aktualnie wybrane pole jest oznaczone białym kwadratem, a jego numer wyświetla się w polu wyboru poniżej.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-look-up-table.md
@@ -12455,11 +12127,7 @@ msgstr ": Rozpocznij z odpowiednią paletą kolorów źródłowych (którąś z 
 #: content/module-reference/processing-modules/color-look-up-table.md
 #, no-wrap
 msgid ": To change the source color of a patch you can select a new color from your image by using the [picker](../../darkroom/processing-modules/module-controls.md#pickers) and Shift+click on the patch you want to replace.\n"
-msgstr ""
-": Aby zmienić kolor źródłowy fragmentu, możesz wybrać nowy kolor z obrazu za "
-"pomocą [próbnika](../../darkroom/processing-modules/module-"
-"controls.md#pickers), a następnie kliknąć wybrany fragment, przytrzymując "
-"jednocześnie klawisz Shift.\n"
+msgstr ": Aby zmienić kolor źródłowy fragmentu, możesz wybrać nowy kolor z obrazu za pomocą [próbnika](../../darkroom/processing-modules/module-controls.md#pickers), a następnie kliknąć wybrany fragment, przytrzymując jednocześnie klawisz Shift.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/color-look-up-table.md
@@ -12671,12 +12339,7 @@ msgstr "Symuluje JPEG z aparatu poprzez zastosowanie do zdjęcia charakterystycz
 #: content/module-reference/processing-modules/base-curve.md
 #, no-wrap
 msgid "darktable comes with a number of base curve presets that attempt to mimic the curves of various camera manufacturers. These presets are automatically applied according to the \"maker ID\" found in the image's Exif data. Camera-specific base curve presets are also available for some camera models. \n"
-msgstr ""
-"darktable posiada pewną liczbę presetów krzywych bazowych, mających za "
-"zadanie oddawać przebieg krzywych różnych producentów aparatów. Presety te "
-"są automatycznie stosowane według ID producenta (\"maker ID\") z danych Exif "
-"zdjęcia. Dostępne są również presety krzywych bazowych dla konkretnych "
-"modeli aparatów. \n"
+msgstr "darktable posiada pewną liczbę presetów krzywych bazowych, mających za zadanie oddawać przebieg krzywych różnych producentów aparatów. Presety te są automatycznie stosowane według ID producenta (\"maker ID\") z danych Exif zdjęcia. Dostępne są również presety krzywych bazowych dla konkretnych modeli aparatów. \n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/base-curve.md
@@ -12760,13 +12423,7 @@ msgstr "Aktywuj [próbnik](../../darkroom/processing-modules/module-controls.md#
 #: content/module-reference/processing-modules/rgb-curve.md
 #, no-wrap
 msgid "A second [picker](../../darkroom/processing-modules/module-controls.md#pickers) to the right can be used to automatically create new nodes based on the sampled area. Ctrl+click+drag to alter the created nodes to have a positive curve for the selected area; Shift+click+drag to create a negative curve.\n"
-msgstr ""
-"Drugi [selektor](../../darkroom/processing-modules/module-"
-"controls.md#pickers), znajdujący się po prawej stronie, umożliwia "
-"automatyczne tworzenie nowych węzłów w oparciu o próbkowany obszar. Użyj "
-"kombinacji Ctrl+kliknięcie+przeciągnięcie, aby utworzyć węzły generujące "
-"krzywą dodatnią dla wybranego obszaru; użyj kombinacji "
-"Shift+kliknięcie+przeciągnięcie, aby utworzyć krzywą ujemną.\n"
+msgstr "Drugi [selektor](../../darkroom/processing-modules/module-controls.md#pickers), znajdujący się po prawej stronie, umożliwia automatyczne tworzenie nowych węzłów w oparciu o próbkowany obszar. Użyj kombinacji Ctrl+kliknięcie+przeciągnięcie, aby utworzyć węzły generujące krzywą dodatnią dla wybranego obszaru; użyj kombinacji Shift+kliknięcie+przeciągnięcie, aby utworzyć krzywą ujemną.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/rgb-curve.md
@@ -30754,11 +30411,7 @@ msgstr ""
 #: content/darkroom/overview.md
 #, no-wrap
 msgid "In the latter two methods, the image used will use the first selected image in the current lighttable view, or the first image in the current [collection](../module-reference/utility-modules/shared/collections.md) if no image is selected.\n"
-msgstr ""
-"W przypadku dwóch ostatnich metod wykorzystane zostanie pierwsze ze zdjęć "
-"zaznaczonych w bieżącym widoku stołu podświetlanego lub – jeśli żaden obraz "
-"nie jest zaznaczony – pierwszy obraz z bieżącej [kolekcji](../module-"
-"reference/utility-modules/shared/collections.md).\n"
+msgstr "W przypadku dwóch ostatnich metod wykorzystane zostanie pierwsze ze zdjęć zaznaczonych w bieżącym widoku stołu podświetlanego lub – jeśli żaden obraz nie jest zaznaczony – pierwszy obraz z bieżącej [kolekcji](../module-reference/utility-modules/shared/collections.md).\n"
 
 #. type: Plain text
 #: content/darkroom/overview.md
@@ -30874,16 +30527,7 @@ msgid ""
 ": This icon will appear in the header whenever a [mask](../masking-and-blending/masks/overview.md) is active on a module. Hover over the icon to see how many elements the mask has, and of which kinds. Click it to display the current mask as a yellow overlay over a gray version of the image. Solid yellow indicates an opacity of 100%; a fully visible gray background image (without yellow overlay) indicates an opacity of 0%. This toggle button can be disabled with _show mask indicator in module headers_ in the [mask options](../masking-and-blending/masks/mask-panel.md#mask-options).\n"
 msgstr ""
 "przełącznik maski\n"
-": Ta ikona pojawia się w nagłówku, gdy w module aktywna jest [maska](../"
-"masking-and-blending/masks/overview.md). Po najechaniu na nią kursorem można "
-"sprawdzić, z ilu elementów składa się maska oraz jakiego są one rodzaju. "
-"Kliknięcie ikony powoduje wyświetlenie bieżącej maski w postaci żółtej "
-"nakładki na szarej wersji obrazu. Pełny żółty kolor oznacza krycie na "
-"poziomie 100%, natomiast całkowicie widoczny szary obraz (bez żółtej "
-"nakładki) oznacza krycie wynoszące 0%. Ten przełącznik można wyłączyć za "
-"pomocą opcji _pokazuj wskaźnik maski w nagłówkach modułów_, dostępnej w "
-"[ustawieniach masek](../masking-and-blending/masks/mask-panel.md#mask-"
-"options).\n"
+": Ta ikona pojawia się w nagłówku, gdy w module aktywna jest [maska](../masking-and-blending/masks/overview.md). Po najechaniu na nią kursorem można sprawdzić, z ilu elementów składa się maska oraz jakiego są one rodzaju. Kliknięcie ikony powoduje wyświetlenie bieżącej maski w postaci żółtej nakładki na szarej wersji obrazu. Pełny żółty kolor oznacza krycie na poziomie 100%, natomiast całkowicie widoczny szary obraz (bez żółtej nakładki) oznacza krycie wynoszące 0%. Ten przełącznik można wyłączyć za pomocą opcji _pokazuj wskaźnik maski w nagłówkach modułów_, dostępnej w [ustawieniach masek](../masking-and-blending/masks/mask-panel.md#mask-options).\n"
 
 #. type: Plain text
 #: content/darkroom/processing-modules/module-header.md
@@ -33131,11 +32775,7 @@ msgstr ""
 #: content/darkroom/masking-and-blending/masks/drawn.md
 #, no-wrap
 msgid "By default, scrolling your mouse up increases the value of the relevant shape parameters. This behavior can be changed with the _scroll down to increase mask parameters_ option in the [mask options](./mask-panel.md#editing-options).\n"
-msgstr ""
-"Domyślnie przewijanie kółkiem myszy w górę zwiększa wartości odpowiednich "
-"parametrów kształtu. Zachowanie to można zmienić za pomocą opcji _przewiń w "
-"dół, aby zwiększyć parametry maski_, dostępnej w sekcji [opcje maski](./mask-"
-"panel.md#editing-options).\n"
+msgstr "Domyślnie przewijanie kółkiem myszy w górę zwiększa wartości odpowiednich parametrów kształtu. Zachowanie to można zmienić za pomocą opcji _przewiń w dół, aby zwiększyć parametry maski_, dostępnej w sekcji [opcje maski](./mask-panel.md#editing-options).\n"
 
 #. type: Plain text
 #: content/darkroom/masking-and-blending/masks/drawn.md
@@ -33155,15 +32795,7 @@ msgstr "edycja kształtów"
 #, fuzzy, no-wrap
 #| msgid "Click on the 'show and edit mask elements' icon ![show-and-edit-masks-icon](./drawn/shape-edit.png#icon) to enter shape edit mode. This will show all drawn masks in use by the current module and allow you to edit those shapes. It will also expand the associated group in the [mask manager](../../../module-reference/utility-modules/darkroom/mask-manager.md). Ctrl+click on the same icon to enter restricted edit mode, where certain actions (e.g. dragging a complete shape or changing its size) are blocked. This is particularly useful to avoid costly mistakes when editing path and brush shapes.\n"
 msgid "Click the ![edit on canvas](./drawn/icon-edit-on-canvas.png#icon) _edit on canvas_ button in the [panel header](./mask-panel.md#panel-header) to show the shapes of the mask on the image and edit them. Ctrl+click on the same button to enter restricted edit mode, where certain actions (e.g. dragging a complete shape or changing its size) are blocked. This is particularly useful to avoid costly mistakes when editing path and brush shapes.\n"
-msgstr ""
-"Kliknij przycisk ![edytuj na kanwie](./drawn/icon-edit-on-canvas.png#icon) "
-"_edytuj na kanwie_ w [nagłówku panelu](./mask-panel.md#panel-header), aby "
-"wyświetlić kształty maski na obrazie i móc je edytować. Przytrzymując "
-"klawisz Ctrl, kliknij ten sam przycisk, aby przejść do trybu ograniczonej "
-"edycji, w którym niektóre operacje (np. przesuwanie całego kształtu lub "
-"zmiana jego rozmiaru) są zablokowane. Jest to szczególnie przydatne, aby "
-"uniknąć kosztownych pomyłek podczas edycji kształtów tworzonych za pomocą "
-"ścieżek lub pędzla.\n"
+msgstr "Kliknij przycisk ![edytuj na kanwie](./drawn/icon-edit-on-canvas.png#icon) _edytuj na kanwie_ w [nagłówku panelu](./mask-panel.md#panel-header), aby wyświetlić kształty maski na obrazie i móc je edytować. Przytrzymując klawisz Ctrl, kliknij ten sam przycisk, aby przejść do trybu ograniczonej edycji, w którym niektóre operacje (np. przesuwanie całego kształtu lub zmiana jego rozmiaru) są zablokowane. Jest to szczególnie przydatne, aby uniknąć kosztownych pomyłek podczas edycji kształtów tworzonych za pomocą ścieżek lub pędzla.\n"
 
 #. type: Plain text
 #: content/darkroom/masking-and-blending/masks/drawn.md
@@ -33359,30 +32991,13 @@ msgstr ""
 #: content/darkroom/masking-and-blending/masks/drawn.md
 #, no-wrap
 msgid ": If you have a graphics tablet with pen pressure sensitivity, darktable can apply the recorded pen pressure to certain attributes of the brush stroke. While a brush stroke is being drawn, the _pressure_ setting in the [controls](./mask-panel.md#controls) section defines how the pressure is used: it can control the brush size, hardness or opacity. \"Absolute\" control means that the pressure reading directly defines the attribute with a value between 0% and 100%. \"Relative\" means that the pressure reading adjusts the attribute between zero and the pre-defined default value.\n"
-msgstr ""
-"Jeśli korzystasz z tabletu graficznego z funkcją wykrywania siły nacisku "
-"piórka, darktable może wykorzystać ten parametr do modyfikowania określonych "
-"właściwości pociągnięcia pędzla. Podczas rysowania ustawienie _nacisk_ (ang. "
-"_pressure_) w sekcji [kontrolek](./mask-panel.md#controls) określa, w jaki "
-"sposób siła nacisku wpływa na pociągnięcie: może ona sterować rozmiarem, "
-"twardością lub kryciem pędzla. Tryb _bezwzględny_ oznacza, że odczytana "
-"wartość nacisku bezpośrednio definiuje dany parametr w zakresie od 0% do "
-"100%. Tryb _względny_ oznacza natomiast, że odczytany nacisk modyfikuje dany "
-"parametr w zakresie od zera do jego domyślnej, wcześniej ustalonej "
-"wartości.\n"
+msgstr "Jeśli korzystasz z tabletu graficznego z funkcją wykrywania siły nacisku piórka, darktable może wykorzystać ten parametr do modyfikowania określonych właściwości pociągnięcia pędzla. Podczas rysowania ustawienie _nacisk_ (ang. _pressure_) w sekcji [kontrolek](./mask-panel.md#controls) określa, w jaki sposób siła nacisku wpływa na pociągnięcie: może ona sterować rozmiarem, twardością lub kryciem pędzla. Tryb _bezwzględny_ oznacza, że odczytana wartość nacisku bezpośrednio definiuje dany parametr w zakresie od 0% do 100%. Tryb _względny_ oznacza natomiast, że odczytany nacisk modyfikuje dany parametr w zakresie od zera do jego domyślnej, wcześniej ustalonej wartości.\n"
 
 #. type: Plain text
 #: content/darkroom/masking-and-blending/masks/drawn.md
 #, no-wrap
 msgid ": On lifting the tablet pen or releasing the left mouse button the brush stroke is converted into a number of connected nodes, which define the final shape. The _smoothing_ setting (also shown in the controls section while drawing) controls how much smoothing is applied. A higher level of smoothing leads to fewer nodes being created – this eases subsequent editing at the expense of lower accuracy.\n"
-msgstr ""
-"Po podniesieniu piórka tabletu lub zwolnieniu lewego przycisku myszy "
-"pociągnięcie pędzla zostaje przekształcone w szereg połączonych węzłów, "
-"które definiują ostateczny kształt. Ustawienie _wygładzania_ (widoczne "
-"również w panelu sterowania podczas rysowania) określa stopień wygładzenia. "
-"Wyższy poziom wygładzania skutkuje utworzeniem mniejszej liczby węzłów – "
-"ułatwia to późniejszą edycję, jednak odbywa się kosztem mniejszej "
-"dokładności odwzorowania.\n"
+msgstr "Po podniesieniu piórka tabletu lub zwolnieniu lewego przycisku myszy pociągnięcie pędzla zostaje przekształcone w szereg połączonych węzłów, które definiują ostateczny kształt. Ustawienie _wygładzania_ (widoczne również w panelu sterowania podczas rysowania) określa stopień wygładzenia. Wyższy poziom wygładzania skutkuje utworzeniem mniejszej liczby węzłów – ułatwia to późniejszą edycję, jednak odbywa się kosztem mniejszej dokładności odwzorowania.\n"
 
 #. type: Plain text
 #: content/darkroom/masking-and-blending/masks/drawn.md
@@ -40469,7 +40084,7 @@ msgstr ""
 #| ": With this option enabled the side panels will scroll a utility module to the top of the panel when it is expanded or collapsed (default off).\n"
 msgid ""
 "scroll utility modules to the top when expanded\n"
-": With this option enabled the side panerepresent will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
+": With this option enabled the side panel will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
 msgstr ""
 "przewiń do modułów podczas rozwijania/zwijania\n"
 ": Gdy ta opcja jest włączona, panele boczne będą przewijać moduł narzędziowy na górę panelu, gdy jest on rozwinięty lub zwinięty (domyślnie wyłączone).\n"
@@ -40680,9 +40295,7 @@ msgstr ""
 #: content/preferences-settings/shortcuts.md
 #, no-wrap
 msgid "Click on the ![visual mapping button](./shortcuts/visual-mapping-button.png#icon) icon in the [top panel](../overview/user-interface/top-panel.md)\n"
-msgstr ""
-"Kliknij ikonę ![przycisk mapowania wizualnego](./shortcuts/visual-mapping-"
-"button.png#icon) w [górnym panelu](../overview/user-interface/top-panel.md)\n"
+msgstr "Kliknij ikonę ![przycisk mapowania wizualnego](./shortcuts/visual-mapping-button.png#icon) w [górnym panelu](../overview/user-interface/top-panel.md)\n"
 
 #. type: Bullet: '2. '
 #: content/preferences-settings/shortcuts.md
@@ -44660,9 +44273,7 @@ msgstr ""
 #: content/special-topics/multiple-computers.md
 #, no-wrap
 msgid "XMP sidecar files: `image.raw.xmp`; if enabled in the [preferences](../preferences-settings/storage.md)\n"
-msgstr ""
-"W plikach pobocznych XMP: `image.raw.xmp`; jeśli włączono w [ustawieniach]"
-"(../preferences-settings/storage.md)\n"
+msgstr "W plikach pobocznych XMP: `image.raw.xmp`; jeśli włączono w [ustawieniach](../preferences-settings/storage.md)\n"
 
 #. type: Bullet: '  - '
 #: content/special-topics/multiple-computers.md

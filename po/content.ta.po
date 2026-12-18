@@ -6,7 +6,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-14 11:54+0000\n"
+"POT-Creation-Date: 2026-12-17 04:11+0000\n"
 "PO-Revision-Date: 2026-07-16 15:03+0000\n"
 "Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/darktable-"
@@ -695,7 +695,7 @@ msgstr ""
 #. type: Plain text
 #: content/contributing/development-deployment.md
 #, fuzzy, no-wrap
-msgid "Requirements: Hugo, `weasyprint`, and `po4a` for the translation step. \n"
+msgid "Requirements: `Hugo`, `dart-sass`, `npm`, `weasyprint`, and `po4a` for the translation step. \n"
 msgstr ""
 "தேவைகள்: அ்யூகோ (நீட்டிக்கப்பட்ட), `weasyprint` மற்றும் `po4a` \n"
 "மொழிபெயர்ப்பு படி. \n"
@@ -709,8 +709,14 @@ msgstr "GitHub பக்கங்களின் வரிசைப்படு�
 #. type: Plain text
 #: content/contributing/development-deployment.md
 #, fuzzy, no-wrap
-msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh`, which generates HTML, EPUB and PDF outputs. These are committed to the repository's [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) branch and served via GitHub Pages at https://darktable-org.github.io/dtdocs/. Generation of translated pages is disabled in the GitHub pages deployment.\n"
+msgid "For development purposes, the docs are deployed to GitHub Pages on every push: A GitHub Action runs `tools/build-all.sh` in the same container image as the official deployment, which generates HTML, EPUB and PDF outputs for all enabled languages. The links within the built site are then checked; broken links in the English manual stop the deployment. The outputs are then published with GitHub's own Pages deployment and served at https://darktable-org.github.io/dtdocs/.\n"
 msgstr "வளர்ச்சி நோக்கங்களுக்காக, ஒவ்வொரு அழுத்தத்திலும் டாக்ச் GitHub பக்கங்களுக்குப் பயன்படுத்தப்படுகிறது: ஒரு GitHub செயல் `tools/build-all.sh` ஐ இயக்குகிறது, இது HTML, EPUB மற்றும் PDF வெளியீடுகளை உருவாக்குகிறது. இவை களஞ்சியத்தின் [gh-pages](https://github.com/darktable-org/dtdocs/tree/gh-pages) கிளைக்கு அர்ப்பணிக்கப்பட்டவை மற்றும் GitHub பக்கங்கள் வழியாக https://darktable-org.github.io/dtdocs/ இல் வழங்கப்படுகின்றன. GitHub பக்கங்களின் வரிசைப்படுத்தலில் மொழிபெயர்க்கப்பட்ட பக்கங்களின் உருவாக்கம் முடக்கப்பட்டுள்ளது.\n"
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "Pull requests run the same build and link check.\n"
+msgstr ""
 
 #. type: Title ##
 #: content/contributing/development-deployment.md
@@ -729,6 +735,24 @@ msgstr ""
 #, fuzzy, no-wrap
 msgid "The repositories are pulled regularly and the documentation is built with Hugo, including translations as well as EPUB and PDF outputs. The build log can be found [here](https://docs.darktable.org/buildlog.txt).\n"
 msgstr "pixls.us சர்வர் உள்கட்டமைப்பு https://docs.darktable.org/usermanual/development/ இல் ஆவணத்தின் அதிகாரப்பூர்வ இல்லம். அங்கு, களஞ்சியம் தொடர்ந்து இழுக்கப்படுகிறது மற்றும் ஆவணங்கள் அ்யூகோவுடன் கட்டமைக்கப்படுகின்றன, இதில் மொழிபெயர்ப்புகள் மற்றும் EPUB மற்றும் PDF வெளியீடுகள் அடங்கும். உருவாக்கப் பதிவை [இங்கே](https://docs.darktable.org/buildlog.txt) காணலாம்.\n"
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "The official deployment uses the container `registry.opensuse.org/home/darix/apps/containers/hugo:latest`, which is the reference environment. The CI on Github uses the same container. \n"
+msgstr ""
+
+#. type: Plain text
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "To run the complete build (translations, HTML, EPUB and PDF) using said container with podman locally:\n"
+msgstr ""
+
+#. type: Fenced code block
+#: content/contributing/development-deployment.md
+#, no-wrap
+msgid "podman run --rm --user root -v \"$PWD\":/dtdocs:Z -w /dtdocs registry.opensuse.org/home/darix/apps/containers/hugo:latest ./tools/build-all.sh\n"
+msgstr ""
 
 #. type: Title ##
 #: content/contributing/development-deployment.md
@@ -1776,7 +1800,7 @@ msgstr ""
 #, fuzzy, no-wrap
 msgid ""
 "cd ./themes/hugo-darktable-docs-theme/assets/\n"
-"npm ci\n"
+"npm ci --ignore-scripts\n"
 msgstr "`themes/hugo-darktable-docs-theme/i18n` என்பதற்குச் செல்லவும்.\n"
 
 #. type: Title ###
@@ -39187,7 +39211,7 @@ msgstr ""
 #, fuzzy, no-wrap
 msgid ""
 "scroll utility modules to the top when expanded\n"
-": With this option enabled the side panerepresent will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
+": With this option enabled the side panel will scroll a utility module to the top of the panel when it is expanded. (default off)\n"
 msgstr ""
 "விரிவாக்கப்படும் போது பயன்பாட்டு தொகுதிகளை மேலே உருட்டவும் \n"
 ": இந்த விருப்பம் இயக்கப்பட்டால், பக்க பேனரிப்ரெசென்ட் ஒரு பயன்பாட்டு தொகுதியை விரிவுபடுத்தும் போது பேனலின் மேல் ச்க்ரோல் செய்யும். (இயல்புநிலை ஆஃப்)\n"
