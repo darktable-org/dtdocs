@@ -67,7 +67,12 @@ From left to right:
 : Apply color labels to images. Right-click to assign a descriptive name to any color label. The description is displayed only in the tooltip that appears when hovering over the color label (and not in collection filters or any other UI element).
 
 [mode selector](./lighttable-modes/_index.md)
-: Choose a lighttable mode.
+: Choose a lighttable mode:
+: ![filemanager icon](./lighttable-view-layout/filemanager-layout.png#icon) [filemanager](./lighttable-modes/filemanager.md)
+: ![zoomable lighttable icon](./lighttable-view-layout/zoomable-lighttable-layout.png#icon) [zoomable lighttable](./lighttable-modes/zoomable-lighttable.md)
+: ![culling fixed icon](./lighttable-view-layout/culling-fixed-layout.png#icon) [culling (fixed mode)](./lighttable-modes/culling.md#modes)
+: ![culling dynamic icon](./lighttable-view-layout/culling-dynamic-layout.png#icon) [culling (dynamic mode)](./lighttable-modes/culling.md#modes)
+: ![full preview icon](./lighttable-view-layout/full-preview-layout.png#icon) [full preview](./lighttable-modes/full-preview.md)
 
 [zoom](./lighttable-modes/filemanager.md)
 : Adjust the number of thumbnails displayed in each row of the file manager view.
@@ -75,5 +80,5 @@ From left to right:
 ![focus icon](./lighttable-view-layout/lighttable-bottom-panel_focus.png#icon) enable [focus-peaking](../module-reference/utility-modules/shared/focus-peaking.md) mode
 : Highlight the parts of the image that are in focus.
 
-![display icon](./lighttable-view-layout/lighttable-bottom-panel_display.png#icon) [set display profile](../special-topics/color-management/display-profile.md)
-: Set the display profile of your monitor(s).
+![view-log-history icon](./lighttable-view-layout/view-log-history.png#icon) view log history
+: Show the [log history](../overview/user-interface/bottom-panel.md#common-controls).
