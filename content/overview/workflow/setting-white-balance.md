@@ -4,13 +4,17 @@ id: setting-white-balance
 weight: 32
 ---
 
-Correct white balance is an important step when developing an image. Somewhat confusingly, in darktable this
-functionality is split across two modules: [_white balance_](../../module-reference/processing-modules/white-balance.md) and [_color calibration_](../../module-reference/processing-modules/color-calibration.md).
-The following sections explain the difference, and how the two work.
+Correct white balance is an important step when developing an image. Somewhat confusingly, in darktable the
+settings are distributed between two modules: [_white balance_](../../module-reference/processing-modules/white-balance.md) and [_color calibration_](../../module-reference/processing-modules/color-calibration.md).
 
 # white balance for the impatient
 
-As a beginner, for most images and cameras, set white balance in the _white balance_ module, and leave _color calibration_ at its defaults. darktable will take care of the rest.
+Even though the color processing related to correcting white balance is spread across multiple modules, you should
+normally set white balance in the _white balance_ module, and leave _color calibration_ at its defaults.
+darktable will take care of the rest.
+The following sections explain the difference between the two modules, and how they work together; you will only need
+to be aware of their interaction for more advanced processing. Feel free to skip the rest of this page if you are new to
+darktable; come back and refer to it later as needed, or if you are interested in technical details.
 
 # white balance
 

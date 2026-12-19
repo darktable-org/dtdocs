@@ -22,20 +22,20 @@ In the real world, "pure black" does not really exist (there is always _some_ li
 
 In a scene-referred workflow many common tools (tone curves and levels, for example) are no longer useful ways to manipulate the image, since they rely on now-invalid definitions of black, white and gray. Experienced users may need to learn new techniques and discard old ones, but will be rewarded with much more robust and predictable outputs.
 
-The scene-referred workflow in darktable enables the [filmic rgb](../../module-reference/processing-modules/filmic-rgb.md) and [exposure](../../module-reference/processing-modules/exposure.md) modules by default when you open new images in the darkroom view.
+The scene-referred workflow in darktable enables the [sigmoid](../../module-reference/processing-modules/sigmoid.md) and [exposure](../../module-reference/processing-modules/exposure.md) modules by default when you open new images in the darkroom view.
 
 ### white balance and color calibration
 
-Most processing software uses a traditional temperature/tint model for adjusting the white balance of an image. In darktable, the [color calibration module](../../module-reference/processing-modules/color-calibration.md) provides a much more robust and flexible approach, allowing you to explicitly define the color of the light source. This is particularly useful for scenes illuminated by artificial lighting.
+Most processing software uses a traditional temperature/tint model for adjusting the white balance of an image. You
+can do that in darktable, too, but additional functionality is also available. Technically, white balance is applied via
+the interaction of two modules: [_white balance_](../../module-reference/processing-modules/white-balance.md), which
+scales RGB channels to produce neutral grays and whites, and
+[_color calibration_](../../module-reference/processing-modules/color-calibration.md), which adjusts colors according
+to the characteristics of human vision, improving color accuracy.
 
-Please note that the [white balance](../../module-reference/processing-modules/white-balance.md) module is still enabled in this approach, but its settings normally should not be altered.
-
----
-Set [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md) to "scene-referred (filmic)" now.
-
----
-
-_Enter preferences by clicking on the gear icon in the [top panel](../user-interface/top-panel.md)_. 
+As a beginner, for most images and cameras, set white balance in the _white balance_ module, and leave _color calibration_
+at its defaults. darktable will take care of the rest. For details, including how _white balance_ and _color calibration_
+interact, please see [setting white balance](./setting-white-balance.md).
 
 ## edit in a controlled environment
 
@@ -98,27 +98,15 @@ As you will be adjusting the tones and colors of the image, start by enabling [c
 
    ---
 
-2. **Set white and black points**: The next two steps use the [_filmic rgb_](../../module-reference/processing-modules/filmic-rgb.md) module to define how the tones in your image will be mapped to the dynamic range of your display. Start by setting the _white_ and _black_ relative exposure sliders in the [_scene tab_](../../module-reference/processing-modules/filmic-rgb.md#scene). These are purely technical settings, defining white and black relative to the mid-gray point you set in the previous step. If your image contains tones you want to treat as pure white or pure black you can use the [pickers](../../darkroom/processing-modules/module-controls.md#pickers) beside the sliders to set these values (using the maximum and minimum brightness of the image). Otherwise set the values manually using the color assessment frames as a reference.
-
-3. **Adjust the contrast**: Now move to the [_look tab_](../../module-reference/processing-modules/filmic-rgb.md#look) in _filmic rgb_ (for now we will skip the [_reconstruct tab_](../../module-reference/processing-modules/filmic-rgb#reconstruct)). Enable the [_look only_ view](../../module-reference/processing-modules/filmic-rgb.md#graphic-display) at the top of the module to see a representation of the filmic tone curve, which consists of a straight section in the middle (used to set the contrast of the mid-tones) and curved sections at the top and bottom (where the shadows and highlights are compressed to fit the dynamic range of the display). 
-
-   The _contrast_ slider changes the slope of the straight section (the mid-tone image contrast), the _linear region_ slider changes its length and the _shadows/highlights balance_ slider changes its position. There is a lot of give-and-take involved here -- if you want to increase the contrast of the mid-tones, you must sacrifice contrast in the shadows/highlights and vice versa. The default settings of this module are tuned to work for the majority of images but you should experiment with these sliders to understand how they affect the image.
-   
-   ---
-
-   _**Note:** The highlight compression in the filmic rgb module can cause detail to be lost in the highlights. You can mitigate this to some extent by reducing the _white relative exposure_, adjusting the _shadows/highlights balance_ or changing the _contrast in highlights_ setting in the [options tab](../../module-reference/processing-modules/filmic-rgb.md#options). The [tone equalizer](../../module-reference/processing-modules/tone-equalizer.md) module can also be used to reduce the relative brightness of the sky._
+2. **Set contrast and shadow/highlight balance**: next, you will use the [_sigmoid_](../../module-reference/processing-modules/sigmoid.md) module to define how the tones in your image will be mapped to the dynamic range of your display. You can adjust the contrast with the _contrast_ slider, and control the distribution of shadows and highlights using _skew_. It is also possible to control how colors behave in the highlights (desaturation, color shifts), which you will appreciate as you learn darktable.
 
    ---
 
-4. **Color preservation**: The tone mapping in the filmic rgb module attempts to redistribute the tones in your image without affecting color reproduction. While the default color preservation algorithm works for most images, you can experiment with the _highlights saturation mix_ setting in the [_look tab_](../../module-reference/processing-modules/filmic-rgb.md#look) if you do not like how the colors appear. 
-
-5. **Saturation**: Your image will probably not look very colorful at this point. You can adjust the global saturation of the image using the [color balance rgb](../../module-reference/processing-modules/color-balance-rgb.md) module. The "basic colorfulness" [preset](../../darkroom/processing-modules/presets.md) should provide you with generally-reasonable defaults, but you are encouraged to experiment further with these settings as required. 
+   _**Note:** darktable supports other tone mappers. sigmoid is the recommended default for new users, but [filmic rgb](../../module-reference/processing-modules/filmic-rgb.md), [AgX](../../module-reference/processing-modules/agx.md) and [spektrafilm](../../module-reference/processing-modules/spektrafilm.md) are also available. You can set a different tone mapper for each image, and set your preferred default in [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults). sigmoid, AgX and filmic rgb are similar in that you control a tone curve directly (even though the curve is not shown for sigmoid), but their color processing is different. spektrafilm, on the other hand, provides physics-based film simulation using actual specifications and measurements of analog films and papers._
 
    ---
 
-   _**Note:** This guide assumes that the white balance of the image has been correctly captured by your camera. If this is not the case, you may need to make some corrections in the [color calibration](#color-calibration) module first._
-
-   ---
+3. **Saturation**: Your image may not look very colorful at this point. You can adjust the global saturation of the image using the [color balance rgb](../../module-reference/processing-modules/color-balance-rgb.md) module. The "basic colorfulness" [preset](../../darkroom/processing-modules/presets.md) should provide you with generally-reasonable defaults, but you are encouraged to experiment further with these settings as required.
 
 You can now switch off _color assessment mode_ by pressing Ctrl+B again.
 
@@ -132,7 +120,7 @@ As a general rule, you should begin with the basic steps outlined in the previou
 
 ### color calibration
 
-Traditional white balance correction attempts to ensure that whites and grays are really neutral (R = G = B) and doesn’t really try to manage the impact on other colors. The [_CAT tab of the color calibration module_](../../module-reference/processing-modules/color-calibration.md#white-balance-in-the-chromatic-adaptation-transformation-cat-tab) extends this treatment to handle the remainder of the color range and works in a color space designed specifically for chromatic (color) adaptation. As with traditional white balance controls you can select a patch of neutral gray in your image to calculate the white balance, or use a selection of other automatic and manual methods. The default settings use the white balance from the image's Exif data and are usually sufficient.
+Traditional white balance correction attempts to ensure that whites and grays are really neutral (R = G = B) and doesn’t really try to manage the impact on other colors. The [_CAT tab of the color calibration module_](../../module-reference/processing-modules/color-calibration.md#white-balance-in-the-chromatic-adaptation-transformation-cat-tab) extends this treatment to handle the remainder of the color range and works in a color space designed specifically for chromatic (color) adaptation. The default is to follow the _white balance_ module, and correct colors based on its settings. The adaptation controls in _color calibration_ are usually only used when multiple light sources are present in the scene, or if your camera needs special handling. The module can also be used to optimize colors using a color checker card, perform black and white conversion, and it can also act as a channel mixer you may be familiar with from other applications. For details on all those, please consult its documentation.
 
 If you need to make adjustments in the _color calibration_ module, you may want to also revisit any saturation corrections you made earlier in the _color balance rgb_ module.
 
@@ -167,7 +155,7 @@ While a well-exposed image will make post-processing much easier, darktable does
 
 The [_highlight reconstruction_](../../module-reference/processing-modules/highlight-reconstruction.md) module attempts to reconstruct blown highlights (colors and structure) using adjacent pixels. A number of different approaches are provided, some of which may be better on certain images, however, the default algorithm produces good results in most cases.
 
-Even well-reconstructed highlights can show color and edge artifacts, some of which may be exacerbated by subsequent modules in the pipe. In this case the [_reconstruct tab on the filmic rgb module_](../../module-reference/processing-modules/filmic-rgb.md#reconstruct) provides additional methods to further smooth/correct highlights at the end of the processing pipeline.
+Even well-reconstructed highlights can show color and edge artifacts, some of which may be exacerbated by subsequent modules in the pipe. In this case the [_reconstruct tab on the filmic rgb module_](../../module-reference/processing-modules/filmic-rgb.md#reconstruct) provides additional methods to further smooth/correct highlights at the end of the processing pipeline. Should you decide to use it, please turn off any other tone mapper module.
 
 ### adjust angle and perspective
 

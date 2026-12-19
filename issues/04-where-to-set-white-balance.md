@@ -61,9 +61,10 @@ the guidance.
 - [ ] `preferences-settings/processing.md:39`: "the white balance module needs to
   be active and set to 'Camera Reference' mode" is wrong now, and the CCT
   picker in color calibration is no longer the only way.
-- `overview/workflow/process.md:31`: "white balance module is still enabled
+- [x] `overview/workflow/process.md:31`: "white balance module is still enabled
   in this approach, but its settings normally should not be altered" is wrong
-  now. Also check :135. Tracked in issue 13, together with :119.
+  now. Also check :135. Tracked in issue 13, together with :119. Done on
+  2026-12-19: all three are fixed; see issue 13
 - [ ] `guides-tutorials/batch-editing.md:46`: "assumes hard-setting the white
   balance to a D65 (camera reference) illuminant": update ("as shot" with the
   checkbox ticked gives color calibration the same data).
@@ -84,8 +85,13 @@ Color calibration `:47` was fixed after `315a096b` (issue 01).
 
 Still unchanged since `4bc146ff`: the white balance page `:30`, color
 calibration `:31`, `:45`, `preferences-settings/processing.md:39`,
-`overview/workflow/process.md:31` (tracked in issue 13),
 `guides-tutorials/batch-editing.md:46`.
+
+Done on 2026-12-19: `overview/workflow/process.md`
+recommends setting the white balance in white balance and links to the
+workflow page; the old note and the "corrections > color calibration" text
+are fixed (issue 13). The workflow page's "white balance for the impatient"
+answers "which way is right?" (thread #135, #138-#139, #165, #178).
 
 New material from the thread (#135-#185):
 - #139: "why should I prefer one way over the other?" Answer in #141 and

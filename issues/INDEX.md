@@ -50,6 +50,18 @@ Then in `64bf6645`, `19fbd602`, `2d3add32` and `e5bfe6c2`:
 - white balance: the "prepare data for color calibration" entry split into
   paragraphs, its display-referred wording revised (02)
 
+The branch is rebased repeatedly, so the branch commit hashes cited above
+and in the issue files no longer exist on it: read them as labels for the
+work of that day, and their line numbers as approximate. New notes give a
+date instead. Hashes on dtdocs master and darktable master stay valid.
+
+Then on 2026-12-19:
+- `process.md`: "white balance and color calibration" recommends setting
+  the white balance in white balance and links to the workflow page; the
+  old note on correcting the camera's white balance in color calibration
+  is gone; "corrections > color calibration" is rewritten (04, 13)
+- the workflow page: "white balance for the impatient" reworded (13)
+
 A Hugo 0.170.1 build of `315a096b` (the version `flake.lock` pins) has no
 broken links in the English pages, `#section` links included.
 
@@ -65,9 +77,10 @@ includes white balance) were merged into darktable; both are now under
 - [ ] [13 New page "setting white balance" in the workflow section](13-white-balance-workflow-page.md)
   `overview/workflow/setting-white-balance.md`: first version written (`60ddaef1`);
   both module pages link to it (`315a096b`). New section "notes on
-  interactions" (the lock, the unticked checkbox). Missing: setting the white
-  balance in color calibration instead, the "other cases" section, and links
-  from `process.md` and `input-color-profile.md`.
+  interactions" (the lock, the unticked checkbox). `process.md` links to it
+  (2026-12-19). Missing: setting the white balance in color
+  calibration instead, the "other cases" section, and a link from
+  `input-color-profile.md`.
 
 ## Shipped in master: must be documented
 
@@ -86,8 +99,9 @@ includes white balance) were merged into darktable; both are now under
   (`2d3add32`). Missing on the white balance page: what stays available.
 - [ ] [04 Where to set the white balance now (workflow guidance)](04-where-to-set-white-balance.md)
   the white balance note is rewritten and the module pages link to the
-  workflow page; color calibration, preferences > processing, `process.md` and
-  batch editing still describe the old workflow.
+  workflow page; `process.md` is updated (2026-12-19). White
+  balance `:30`, color calibration `:31` and `:45`, preferences > processing
+  and batch editing still describe the old workflow.
 - [x] [05 Mixed lighting with masked color calibration instances](05-mixed-lighting-masked-instances.md)
   written (`color-calibration.md:57`, the workflow page). An optional
   pre-existing inaccuracy is left.

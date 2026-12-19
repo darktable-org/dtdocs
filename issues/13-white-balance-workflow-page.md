@@ -113,14 +113,19 @@ Line numbers at `f15188ea`.
 - [x] **new** `../content/overview/workflow/setting-white-balance.md`, as above:
   first version in `60ddaef1`; what it still lacks is under "Status"
 - `overview/workflow/process.md`:
-  - [ ] **:27-31**, "white balance and color calibration": two or three
+  - [x] **:27-31**, "white balance and color calibration": two or three
     sentences (set the white balance in white balance; color calibration
-    follows it) and a link to the page
-  - [ ] **:119**, the note "assumes that the white balance... correctly captured
+    follows it) and a link to the page. Done on 2026-12-19 (now
+    `:27-38`): what each module does, the recommendation, a link to the page
+  - [x] **:119**, the note "assumes that the white balance... correctly captured
     by your camera... corrections in the color calibration module": point to
-    the white balance module and the page
-  - [ ] **:133-137**, "corrections > color calibration": rewrite or link to the
-    page; `:135` describes the old default
+    the white balance module and the page. Removed on 2026-12-19
+    with the filmic rgb steps; `:36-38` gives the recommendation and the link
+  - [x] **:133-137**, "corrections > color calibration": rewrite or link to the
+    page; `:135` describes the old default. Rewritten on
+    2026-12-19 (now `:121-125`): the default follows white balance; the
+    adaptation controls are for several light sources or cameras that need
+    special handling
 - `module-reference/processing-modules/white-balance.md`:
   - [x] **:34**, the note at the top (rewritten in `f15188ea`): add a link to the
     page. Done in `315a096b` by a separate note at the top (`:28`)
@@ -199,8 +204,8 @@ Missing compared with the outline:
   the new section "set the illuminant once" (`2d3add32`). Not
   mentioned: light far from daylight (issue 09); the
   D65-screen workaround (issue 07). "white balance for the impatient" says
-  "for most images and cameras"; the exceptions need a sentence each, or a
-  link.
+  "normally" (reworded on 2026-12-19); the exceptions need a
+  sentence each, or a link.
 - [x] **The unticked checkbox**: what happens (same result as "as shot in
   camera", both modules warn; issue 06).
   Moved from `color-calibration.md:69` in `2d3add32` to the new "notes on
@@ -215,8 +220,15 @@ Missing compared with the outline:
 - [ ] **Section 5, other cases**: display-referred and "none" (no color
   calibration by default), non-raw images (color calibration not
   auto-applied, checkbox unticked), monochrome raws.
-- **Links to the page**: ticked in "Manual changes" above. Still missing
-  from `process.md` and `input-color-profile.md`.
+- **Links to the page**: ticked in "Manual changes" above. `process.md`
+  links to it since 2026-12-19. Still missing from
+  `input-color-profile.md`.
+
+Changed on 2026-12-19: the intro says the settings are in
+two modules; "white balance for the impatient" says the processing spans
+several modules (white balance, input color profile, color calibration),
+recommends white balance with color calibration at its defaults, and says
+beginners can skip the rest of the page. Built and link-checked.
 
 Points from the thread (#135-#185) the page could answer:
 - #165, #168, #174: the checkbox doesn't pass anything to color calibration;
