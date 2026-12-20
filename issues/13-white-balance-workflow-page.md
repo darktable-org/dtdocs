@@ -139,8 +139,9 @@ Line numbers at `f15188ea`.
     module... initial adjustments"): one sentence and a link to the page.
     Optional since `315a096b`: the note at the top (`:30`) links to the page.
     No change (decided 2026-12-20, issue 04)
-  - [ ] **:45**: the chain moves to the page; "camera reference" is no longer the
-    modern workflow's setting (issue 04)
+  - [x] **:45**: the chain moves to the page; "camera reference" is no longer the
+    modern workflow's setting (issue 04). Done on 2026-12-20 (now `:53`):
+    links to the page's "the role of input color profile"
   - [ ] Optional, **:49**: rewritten in `4ab7e6cf`; it keeps one sentence on
     why neutrals matter (demosaic, highlight reconstruction). A link to the
     page would fit there
@@ -148,10 +149,11 @@ Line numbers at `f15188ea`.
   sentence**: with "prepare data for color calibration" ticked in white
   balance, this module replaces white balance's multipliers with the camera
   reference ones before applying the matrix; link to the page
-- [ ] `preferences-settings/processing.md:39` and
+- [x] `preferences-settings/processing.md:39` and
   `guides-tutorials/batch-editing.md:46`: a link to the page, with the
   corrections listed (and ticked) in issue 04. `processing.md` done on
-  2026-12-20; `batch-editing.md` left
+  2026-12-20; `batch-editing.md` corrected the same day, and links to the
+  page only through color calibration's CAT section
 
 ## Effect on other issues
 
@@ -256,14 +258,15 @@ Points from the thread (#135-#185) the page could answer:
 - #165, #168, #174: the checkbox doesn't pass anything to color calibration;
   color calibration always reads white balance's settings, the checkbox
   tells input color profile to revert white balance's multipliers. The
-  "input color profile" section says the second half; the first half would
+  "the role of input color profile" section (named "input color profile"
+  until 2026-12-20) says the second half; the first half would
   stop the misreading.
 - #168-#169: setting the white balance in color calibration doesn't need
   "camera reference" in white balance; "as shot" is better.
 - #147-#149: what white point the data has between input color profile and
   color calibration (the working space's D50; input color profile adapts
-  from the camera reference). The page's "input color profile" section
-  could say it in one sentence.
+  from the camera reference). The page's "the role of input color
+  profile" section could say it in one sentence.
 
 Nit: the page italicizes option names (_from the white balance module_);
 the new color calibration text puts them in quotes (issue 01).
@@ -275,7 +278,7 @@ the new color calibration text puts them in quotes (issue 01).
 - **depth**: pages in `overview/workflow/` are short and non-technical
   (`tone-mapping.md` has 215 words; this page has 775 without sections 2
   and 5). If it grows to several screens, move the theory ("white balance",
-  "color calibration", "input color profile") to
+  "color calibration", "the role of input color profile") to
   `special-topics/color-pipeline/` (after `color-spaces.md`, weight 50), and
   keep the practical sections here. On 2026-12-20 the page has about 1400
   words (`wc -w`, link targets included); the theory is now grouped under

@@ -75,7 +75,7 @@ balanced input (meaning neutral grays and whites).
 The solution implemented by darktable is to scale RGB channels in _white balance_, ensuring proper neutrals and approximately
 correct colors, and then refine that in _color calibration_. An important step connecting the two modules is _input color profile_.
 
-### input color profile
+### the role of input color profile
 
 This module maps color representation from the input color space to darktable's working space. The use of the working
 space helps isolate processing from differences between inputs. Additionally, and this is important for the white balancing

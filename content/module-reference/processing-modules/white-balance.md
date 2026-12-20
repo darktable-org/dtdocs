@@ -92,7 +92,7 @@ which, by default, is not the case in the _display-referred (legacy)_ and _none_
 Therefore, it remains unchecked by default in those cases.
 
 : For the technical background, please see
-[setting white balance > input color profile](../../overview/workflow/setting-white-balance.md#input-color-profile).
+[setting white balance > the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).
 
 : **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
 

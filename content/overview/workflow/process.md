@@ -27,7 +27,7 @@ The scene-referred workflow in darktable enables the [sigmoid](../../module-refe
 ### white balance and color calibration
 
 Most processing software uses a traditional temperature/tint model for adjusting the white balance of an image. You
-can do that in darktable, too, but additional functionality is also available. Technically, white balance is applied via
+can do that in darktable, too, but other ways to set white balance are also available. Technically, white balance is applied via
 the interaction of two modules: [_white balance_](../../module-reference/processing-modules/white-balance.md), which
 scales RGB channels to produce neutral grays and whites, and
 [_color calibration_](../../module-reference/processing-modules/color-calibration.md), which adjusts colors according

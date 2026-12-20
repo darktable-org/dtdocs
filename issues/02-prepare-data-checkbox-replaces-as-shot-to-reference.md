@@ -105,7 +105,7 @@ Checked against darktable `dad43d1ae5`:
 
 Rendered with Hugo 0.170.1: the entry is a proper definition list entry
 (`id="prepare-data-for-color-calibration"`), and its three links resolve,
-the `#auto-apply-pixel-workflow-defaults` and `#input-color-profile`
+the `#auto-apply-pixel-workflow-defaults` and `#the-role-of-input-color-profile`
 anchors included.
 
 Changed after `315a096b`:

@@ -67,9 +67,14 @@ the guidance.
     perceptually-accurate white balance"). No change (decided 2026-12-20):
     color calibration still does the chromatic adaptation, and it can also
     set the white balance itself, e.g. for several illuminants
-  - [ ] **:45** ("technical white balancing ('camera reference' mode) is a flat
+  - [x] **:45** ("technical white balancing ('camera reference' mode) is a flat
     setting..."): "camera reference" is no longer the setting of the modern
-    workflow
+    workflow. Done on 2026-12-20 (now `:53`): white balance's step makes
+    neutrals achromatic and helps demosaic; color calibration works "on data
+    scaled with the camera reference (D65) coefficients and converted to the
+    working space by input color profile", with a link to the workflow
+    page's "the role of input color profile"; the coefficients derived from
+    the camera matrix must be accurate, with a link to "caveats"
   - [x] **:47**: "auto-apply chromatic adaptation defaults" with "modern"/"legacy"
     no longer exists; the preference is "auto-apply pixel workflow defaults"
     (`darktableconfig.xml.in:4262-4275`), and `:75` of the same page already
@@ -88,9 +93,13 @@ the guidance.
   in this approach, but its settings normally should not be altered" is wrong
   now. Also check :135. Tracked in issue 13, together with :119. Done on
   2026-12-19: all three are fixed; see issue 13
-- [ ] `guides-tutorials/batch-editing.md:46`: "assumes hard-setting the white
+- [x] `guides-tutorials/batch-editing.md:46`: "assumes hard-setting the white
   balance to a D65 (camera reference) illuminant": update ("as shot" with the
-  checkbox ticked gives color calibration the same data).
+  checkbox ticked gives color calibration the same data). Done on
+  2026-12-20: the note names the scene-referred workflows (linked to
+  "auto-apply pixel workflow defaults") and says they assume data scaled
+  with the camera reference (D65) coefficients and converted by input
+  color profile; it still links to color calibration's CAT section
 - [ ] Optional: `module-reference/processing-modules/highlight-reconstruction.md:42`
   (was `:36`; the page changed upstream in `d9e0d60a`), `demosaic.md:94`: a
   pointer that a correct white balance in the white balance module helps
@@ -121,10 +130,13 @@ balance's "creative" sentence (`:36`) is reworded, the workflow page has a
 new section "creative" white balance (the thread point above), color
 calibration's CAT section ends with a matching paragraph (`:67`,
 "chromatic adaptation is not intended for 'creative' use"), and
-`preferences-settings/processing.md` is rewritten. Left: color
-calibration's "This technical white balancing" (`:53` on 2026-12-20),
-`guides-tutorials/batch-editing.md:46`, and the optional pointers from
-highlight reconstruction and demosaic.
+`preferences-settings/processing.md` is rewritten, and so are color
+calibration's "This technical white balancing" paragraph (`:53`) and the
+batch editing note (`:46`). `process.md:30` now reads "other ways to set
+white balance are also available". `highlight-reconstruction.md:124` no
+longer names the "modern chromatic adaptation" workflow: it links to the
+scene-referred workflows; no page uses that name any more. Left: the
+optional pointers from highlight reconstruction and demosaic.
 
 New material from the thread (#135-#185):
 - #139: "why should I prefer one way over the other?" Answer in #141 and
