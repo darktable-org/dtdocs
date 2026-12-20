@@ -12,11 +12,32 @@ settings are distributed between two modules: [_white balance_](../../module-ref
 Even though the color processing related to correcting white balance is spread across multiple modules, you should
 normally set white balance in the _white balance_ module, and leave _color calibration_ at its defaults.
 darktable will take care of the rest.
-The following sections explain the difference between the two modules, and how they work together; you will only need
-to be aware of their interaction for more advanced processing. Feel free to skip the rest of this page if you are new to
-darktable; come back and refer to it later as needed, or if you are interested in technical details.
 
-# white balance
+The difference between the two modules is that _white balance_ scales RGB channels (in the case of color raw files,
+using the camera's color space), which does not match human vision, while _color calibration_ performs an
+operation called _chromatic adaptation_, which is modeled after human vision. _white balance_ can ensure
+neutral grays and whites, but not faithful color reproduction, which is why proper _chromatic adaptation_, performed
+by _color calibration_, is needed. _white balance_ can drive the whole process; by default, _color calibration_
+is set to follow _white balance_, adjusting colors as needed. For technical reasons explained below,
+_chromatic adaptation_ cannot be performed directly on raw data.
+
+# "creative" white balance
+
+Neither the _white balance_ module nor chromatic adaptation in _color calibration_ is intended for "creative" use.
+Their primary goal is to technically correct the white balance of the image ensuring that neutral
+colored objects in the scene are rendered as neutral in the image, and that colors are also represented accurately.
+Using either to tint the image would cause clipping, or would mean that it is impossible to reach pure white,
+wasting dynamic range of the display or print.
+For creative color operations, for example warming / cooling or otherwise tinting the image, it is usually better to use
+other modules, such as [_color balance rgb_](../../module-reference/processing-modules/color-balance-rgb.md). 
+
+# technical details
+
+The following sections explain the processing details and how the two modules work together; you will only need
+to be aware of their interaction for more advanced processing. Feel free to skip the rest of this page if you are new to
+darktable; come back and refer to it later as needed, or if you are interested in the exact mechanism. 
+
+## white balance
 
 _white balance_ is a module that works by scaling the RGB channels. Even that simple processing happens in one of
 two ways:
@@ -35,7 +56,7 @@ instead, the rendered colors are less accurate.
 To solve this, darktable does an extra step in _input color profile_, and provides another module, _color calibration_.
 It is applied automatically in the scene-referred workflow, darktable's default.
 
-# color calibration
+## color calibration
 
 The _color calibration_ module can perform _chromatic adaptation_, a kind of white balancing that takes human vision into
 account. Chromatic adaptation works on colors. While this seems like a trivial statement, it explains why it cannot be
@@ -49,12 +70,12 @@ One option would be to apply chromatic adaptation only after demosaicing. Howeve
 work on raw data, before [_demosaic_](../../module-reference/processing-modules/demosaic.md); both of them, and _demosaic_ itself, too, benefit from having correctly
 balanced input (meaning neutral grays and whites).
 
-# working in tandem
+## working in tandem
 
 The solution implemented by darktable is to scale RGB channels in _white balance_, ensuring proper neutrals and approximately
 correct colors, and then refine that in _color calibration_. An important step connecting the two modules is _input color profile_.
 
-## input color profile
+### input color profile
 
 This module maps color representation from the input color space to darktable's working space. The use of the working
 space helps isolate processing from differences between inputs. Additionally, and this is important for the white balancing
@@ -63,7 +84,7 @@ the camera reference coefficients, which the camera profile and _color calibrati
 if the [_prepare data for color calibration_](../../module-reference/processing-modules/white-balance.md#prepare-data-for-color-calibration) checkbox is ticked in _white balance_ (the default for new
 scene-referred edits of color raw files).
 
-## finalizing white balance
+### finalizing white balance
 
 So, after all that description: where should you set white balance, if you use the scene-referred workflow?
 
@@ -75,13 +96,13 @@ finalized in _color calibration_, you drive it through _white balance_, which he
 Unlike _white balance_, _color calibration_ can be used in several masked
 instances, one per light source. Set _white balance_ for the main light, and use _from the white balance module_ in the _color calibration_ instance masked to the area it lights. Add more instances to cover additional light sources, each with [the corresponding mask and illuminant setting](../../module-reference/processing-modules/color-calibration.md#white-balance-in-the-chromatic-adaptation-transformation-cat-tab).
 
-# notes on interactions
+## notes on interactions
 
 Since _white balance_ and _color calibration_ are coupled, the following section collects some notes that apply to both.
 You may wish to skip this section on a first read, and refer back to it when linked by the individual modules'
 documentation.
 
-## set the illuminant once
+### set the illuminant once
 
 To avoid confusion, most controls in _white balance_ are disabled if _color calibration_ does chromatic adaptation,
 unless at least one instance of _color calibration_ has the illuminant set to _from the white balance module_. The
@@ -100,7 +121,7 @@ calibration_ for chromatic adaptation (you may still use it as a
 In the first case, _prepare data for color calibration_ must also be checked in _white balance_
 (see [below](#when-prepare-data-for-color-calibration-is-unchecked)).
 
-## when _prepare data for color calibration_ is unchecked
+### when _prepare data for color calibration_ is unchecked
 
 The _from the white balance module_ illuminant of _color calibration_ needs
 [_prepare data for color calibration_](../../module-reference/processing-modules/white-balance.md#prepare-data-for-color-calibration)

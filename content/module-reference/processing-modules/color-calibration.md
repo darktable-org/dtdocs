@@ -34,7 +34,7 @@ output
 
 A fully-featured color-space correction, white balance adjustment and channel mixer module.
 
-This simple yet powerful module can be used in the following ways:
+This powerful module can be used in the following ways:
 
 -   To adjust the white balance ([chromatic adaptation](#white-balance-in-the-chromatic-adaptation-transformation-cat-tab)), working in tandem with the [_white balance_](./white-balance.md) module. Here, the _white balance_ module makes some initial adjustments (required for the [_demosaic_](./demosaic.md) module to work effectively), and the _color calibration_ module then calculates a more perceptually-accurate white balance after the input color profile has been applied.
 
@@ -63,6 +63,8 @@ The processing logic is the same, no matter whether the illuminant is calculated
 For consistency, the _color calibration_ module's default settings always assume that the standard matrix is used in the _input color profile_ module -- any non-standard settings in this module are ignored. However, _color calibration_'s defaults can read any auto-applied preset in the _white balance_ module.
 
 It is also worth noting that, unlike the _white balance_ module, _color calibration_ can be used with [masks](../../darkroom/masking-and-blending/masks/_index.md). This means that you can selectively correct different parts of the image to account for differing light sources. Even then, set _white balance_ according to the dominant illuminant. Then use one _color calibration_ instance with the illuminant set to _from the white balance module_, masked to the area lit by the dominant light, and use suitably chosen illuminants for the other instances that have complementary masks. With two instances, the simplest way is to add the mask of the first instance to the second as a [raster mask](../../darkroom/masking-and-blending/masks/raster.md) and invert it. This keeps the controls of _white balance_ enabled, and early modules such as _demosaic_ get the white balance of the dominant illuminant.
+
+Chromatic adaptation is not intended for "creative" use. Its primary goal is to technically correct the white balance of the image. For creative color operations (e.g. warming / cooling the image), it is usually better to use other modules such as [_color balance rgb_](./color-balance-rgb.md).
 
 ## CAT tab workflow
 

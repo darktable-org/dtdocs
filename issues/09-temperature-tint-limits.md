@@ -22,6 +22,13 @@ light. The thread shows they hit the model's limits and don't know why.
 - for such light, use color calibration's custom illuminant (hue/chroma) or
   its picker; white balance then locks (issue 03). Hue/chroma in white
   balance is planned for after 5.8 (thread #102); don't mention it
+- background: the article by color calibration's author,
+  [white balances](https://ansel.photos/en/resources/white-balances/)
+  (saved copy: `/tmp/ansel-white-balances/`), section "GUI: obfuscating
+  white with temperature": a correlated color temperature is meaningless
+  far from the Planckian locus (the CIE discourages it there), temperature
+  and RGB don't round-trip exactly, and color calibration defaults to
+  "custom" (hue/chroma) when the light is far from daylight or a black body
 
 ## Manual changes
 

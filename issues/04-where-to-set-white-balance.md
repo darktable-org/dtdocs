@@ -24,7 +24,19 @@ recommended:
 
 Other points from the thread worth a sentence:
 - color calibration is not for "creative" white balance: use color balance
-  rgb (thread #13, #15)
+  rgb (thread #13, #15). Neither is white balance: the article by color
+  calibration's author,
+  [white balances](https://ansel.photos/en/resources/white-balances/)
+  (saved copy: `/tmp/ansel-white-balances/`), section "back to artistic
+  choices": "twisting white balance is probably not the right way to do
+  so, because it affects all colors over the whole dynamic range"; keep a
+  neutral white balance and tint with color balance's power (in darktable:
+  color balance rgb, 4 ways tab, global power). Its warm and neutral
+  examples are color calibration CAT settings (daylight 4341 K and 3832 K),
+  so the advice covers both modules. Reasons given in "no rights, no
+  wrongs, really?": a non-neutral image white clashes with the medium's
+  white (paper, screen, a white web page), and a warm white clips in smooth
+  highlight gradients unless the white point is darkened
 - changing white balance re-runs the whole pipeline (demosaic, denoise...),
   so it responds more slowly than color calibration (thread #48, #50, #102)
 - the camera's white balance setting when shooting (auto, a preset, a custom
@@ -42,15 +54,19 @@ pages below get corrections and a link to that page, not their own copy of
 the guidance.
 
 - `module-reference/processing-modules/white-balance.md`:
-  - [ ] **:30** ("not intended as a creative module... it is usually better to
+  - [x] **:30** ("not intended as a creative module... it is usually better to
     use color calibration or color balance rgb"): keep the creative part,
     but white balance is now the recommended place for the technical white
-    balance
+    balance. Done on 2026-12-20: the "creative" part no longer suggests
+    color calibration, only color balance rgb, with warming/cooling as the
+    example; the workflow page has a new section "creative" white balance
   - [x] **:34, the note**: rewritten in `f15188ea` (see the status below)
 - `module-reference/processing-modules/color-calibration.md`:
-  - [ ] **:31**, first use case ("white balance module makes some initial
+  - [x] **:31**, first use case ("white balance module makes some initial
     adjustments... color calibration then calculates a more
-    perceptually-accurate white balance")
+    perceptually-accurate white balance"). No change (decided 2026-12-20):
+    color calibration still does the chromatic adaptation, and it can also
+    set the white balance itself, e.g. for several illuminants
   - [ ] **:45** ("technical white balancing ('camera reference' mode) is a flat
     setting..."): "camera reference" is no longer the setting of the modern
     workflow
@@ -58,9 +74,16 @@ the guidance.
     no longer exists; the preference is "auto-apply pixel workflow defaults"
     (`darktableconfig.xml.in:4262-4275`), and `:75` of the same page already
     links to it. Done after `315a096b` (issue 01)
-- [ ] `preferences-settings/processing.md:39`: "the white balance module needs to
+- [x] `preferences-settings/processing.md:39`: "the white balance module needs to
   be active and set to 'Camera Reference' mode" is wrong now, and the CCT
-  picker in color calibration is no longer the only way.
+  picker in color calibration is no longer the only way. Done on
+  2026-12-20: the "auto-apply pixel workflow defaults" entry is rewritten
+  (no longer filmic-centered, options in the GUI's order) and links to the
+  workflow page. It says white balance must be "set up to produce data
+  suitable for processing in color calibration" without naming the
+  checkbox, on purpose: the camera reference preset or the D65-screen
+  workaround do that too, and that section is not about white balance
+  details
 - [x] `overview/workflow/process.md:31`: "white balance module is still enabled
   in this approach, but its settings normally should not be altered" is wrong
   now. Also check :135. Tracked in issue 13, together with :119. Done on
@@ -92,6 +115,16 @@ recommends setting the white balance in white balance and links to the
 workflow page; the old note and the "corrections > color calibration" text
 are fixed (issue 13). The workflow page's "white balance for the impatient"
 answers "which way is right?" (thread #135, #138-#139, #165, #178).
+
+On 2026-12-20: color calibration `:31` (now `:39`) stays as it is; white
+balance's "creative" sentence (`:36`) is reworded, the workflow page has a
+new section "creative" white balance (the thread point above), color
+calibration's CAT section ends with a matching paragraph (`:67`,
+"chromatic adaptation is not intended for 'creative' use"), and
+`preferences-settings/processing.md` is rewritten. Left: color
+calibration's "This technical white balancing" (`:53` on 2026-12-20),
+`guides-tutorials/batch-editing.md:46`, and the optional pointers from
+highlight reconstruction and demosaic.
 
 New material from the thread (#135-#185):
 - #139: "why should I prefer one way over the other?" Answer in #141 and

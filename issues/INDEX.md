@@ -10,7 +10,9 @@ changes" and in the review lists of "Status"; tick it in place when done.
 Sources:
 - the issue notes in the darktable checkout
   (`dt-colorcalibration-also-for-manual-wb/issues/`)
-- the darktable source at master `dad43d1ae5` (2026-12-12)
+- the darktable source at master `dad43d1ae5` (2026-12-12); master
+  `d6d030cac9` (2026-12-19) has no user-visible string changes in
+  `temperature.c` or `channelmixerrgb.c` since then
 - the user discussion on discuss.pixls.us,
   [color calibration for any white balance (PR merged)](https://discuss.pixls.us/t/color-calibration-for-any-white-balance-pr-merged/61958),
   posts 1-185, last read on 2026-12-13 (text copy:
@@ -19,13 +21,75 @@ Sources:
   posts 1-134; posts 135-185 were added on 2026-12-13. The thread began with
   PR #20304 alone: the copy/paste changes came later (from post 68 on).
 
-Line numbers refer to dtdocs `f15188ea` (branch
-`color-calibration-also-for-manual-wb`, rebased onto origin/master `19710e9e`)
-and darktable `dad43d1ae5`, unless an issue file says otherwise. Notes about
+Line numbers in notes up to 2026-12-13 refer to dtdocs `f15188ea` and
+darktable `dad43d1ae5`, unless an issue file says otherwise. Notes about
 `315a096b` give its line numbers; it added 8 lines near the top of
-`color-calibration.md`, so that page's later lines moved down by 8.
+`color-calibration.md`, so that page's later lines moved down by 8. The
+dtdocs branch is rebased repeatedly, so these hashes and the other branch
+hashes in the issue files no longer exist on it: read them as labels for
+that day's work, and their line numbers as approximate (search for the
+quoted text). Notes from 2026-12-19 on give a date and the line numbers on
+that date. Hashes on dtdocs master and darktable master stay valid.
 
-## State on 2026-12-13
+## What's next (handoff, 2026-12-20)
+
+Recommended order: first the text that is now wrong, then the missing
+explanations.
+
+1. **04, the rest**: pages that still describe the old workflow (line
+   numbers on 2026-12-20):
+   - `color-calibration.md:53` ("This technical white balancing"); issue 13
+     tracks it, with a link to the workflow page
+   - `guides-tutorials/batch-editing.md:46` ("assumes hard-setting")
+   - optional: `process.md:30`, "additional functionality is also
+     available" ("also" repeats "additional")
+
+   Settled on 2026-12-20: `color-calibration.md:39` (the first use case)
+   stays as it is; `white-balance.md:36` (not a "creative" module) and
+   `preferences-settings/processing.md` are rewritten.
+2. **08, copy/paste**: `copy-paste.md` still lists white balance as
+   excluded from plain paste, wrong since PR #23298; also white balance's
+   "usage warning".
+3. **06, CAT warnings**: the condition and remedies in color calibration's
+   "CAT warnings" describe the old rule; warnings 1 and 3 are missing. Issue
+   02's link from that section waits for this.
+4. **07, D65-screen workaround**: the "caveats" steps now produce a preset
+   that silently does nothing. The main fix (unlock, untick, color
+   calibration illuminant) needs no test; the optional auto-applied color
+   calibration preset does: test it in darktable before documenting it.
+5. **13, workflow page**: section 2 (setting the white balance in color
+   calibration instead: the lock, light far from daylight, the D65-screen
+   workaround) and section 5 (other cases: display-referred and "none",
+   non-raw images, monochrome raws); a link from `input-color-profile.md`.
+   03, 07 and 09 can then link to section 2. Since 2026-12-20 the page has
+   practical sections ("for the impatient", "creative" white balance)
+   before "technical details", while mixed light sits inside it
+   ("finalizing white balance"): decide where section 2 goes.
+6. **03**: the white balance page doesn't say what stays available while
+   its controls are locked.
+7. **09**: limits of temperature/tint (recommended, not required). The
+   issue file lists the Ansel article on white balance as background.
+8. **10**: the mired step, one sentence per module if at all.
+9. **12**: needs a decision (document the limitation, or wait for a code
+   change). Low priority.
+10. Optional points left in 01, 02, 04 (pointers from highlight
+    reconstruction and demosaic), 05 and 13 (a link to the workflow page
+    after "Having correct neutrals helps", `color-calibration.md:57`).
+
+Also:
+- the forum thread was last read on 2026-12-13 (post #185): re-read the
+  newer posts and add new questions to the issue files
+- after each change, build and check the links:
+  `/tmp/dtdocs-linkcheck/run.sh <pages>` (Hugo 0.170.1, as `flake.lock`
+  pins; without arguments it checks the white balance, color calibration
+  and workflow pages). `process.md` and preferences > processing also link
+  into the workflow page: check them too after changing its headings
+  (`en/overview/workflow/process`, `en/preferences-settings/processing`).
+  Definition entries with several paragraphs need
+  `: ` on each paragraph; the link check doesn't catch a broken list, so
+  look at the built HTML
+
+## Progress
 
 Written in dtdocs commits `e41c3d70`, `4ab7e6cf`, `60ddaef1` and `f15188ea`:
 - color calibration: the new default and illuminant (01), the mixed-light
@@ -50,11 +114,6 @@ Then in `64bf6645`, `19fbd602`, `2d3add32` and `e5bfe6c2`:
 - white balance: the "prepare data for color calibration" entry split into
   paragraphs, its display-referred wording revised (02)
 
-The branch is rebased repeatedly, so the branch commit hashes cited above
-and in the issue files no longer exist on it: read them as labels for the
-work of that day, and their line numbers as approximate. New notes give a
-date instead. Hashes on dtdocs master and darktable master stay valid.
-
 Then on 2026-12-19:
 - `process.md`: "white balance and color calibration" recommends setting
   the white balance in white balance and links to the workflow page; the
@@ -62,11 +121,25 @@ Then on 2026-12-19:
   is gone; "corrections > color calibration" is rewritten (04, 13)
 - the workflow page: "white balance for the impatient" reworded (13)
 
-A Hugo 0.170.1 build of `315a096b` (the version `flake.lock` pins) has no
-broken links in the English pages, `#section` links included.
+Then on 2026-12-20:
+- `preferences-settings/processing.md`: "auto-apply pixel workflow
+  defaults" rewritten: no longer filmic-centered, options in the GUI's
+  order, white balance's role left to the workflow page (04, 13)
+- the workflow page: new section "creative" white balance (neither module
+  is for tinting the image; use color balance rgb); white balance's
+  "creative" sentence no longer suggests color calibration, and color
+  calibration's CAT section ends with a matching paragraph (04). "For the
+  impatient" gained a paragraph on the difference between the modules;
+  the sections after "creative" white balance are grouped under the new
+  "technical details", which the "skip the rest" advice now introduces (13)
+
+On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
+included, in the white balance, color calibration, setting white balance,
+process and preferences > processing pages.
 
 Each issue file has a "Status (2026-12-13)" section: what is left, and a
-review of the text written so far.
+review of the text written so far. 04 and 13 also have notes from
+2026-12-19 and 2026-12-20.
 
 Since the list was written, issues 10 (mired step) and 11 (plain paste
 includes white balance) were merged into darktable; both are now under
@@ -78,7 +151,10 @@ includes white balance) were merged into darktable; both are now under
   `overview/workflow/setting-white-balance.md`: first version written (`60ddaef1`);
   both module pages link to it (`315a096b`). New section "notes on
   interactions" (the lock, the unticked checkbox). `process.md` links to it
-  (2026-12-19). Missing: setting the white balance in color
+  (2026-12-19), and so does preferences > processing (2026-12-20). New on
+  2026-12-20: a paragraph in "for the impatient" on the difference between
+  the modules, the section "creative" white balance, and the theory grouped
+  under "technical details". Missing: setting the white balance in color
   calibration instead, the "other cases" section, and a link from
   `input-color-profile.md`.
 
@@ -99,9 +175,12 @@ includes white balance) were merged into darktable; both are now under
   (`2d3add32`). Missing on the white balance page: what stays available.
 - [ ] [04 Where to set the white balance now (workflow guidance)](04-where-to-set-white-balance.md)
   the white balance note is rewritten and the module pages link to the
-  workflow page; `process.md` is updated (2026-12-19). White
-  balance `:30`, color calibration `:31` and `:45`, preferences > processing
-  and batch editing still describe the old workflow.
+  workflow page; `process.md` is updated (2026-12-19). On 2026-12-20:
+  preferences > processing rewritten, white balance's "creative" sentence
+  reworded (color balance rgb only) and mirrored at the end of color
+  calibration's CAT section, color calibration's first use case kept as
+  it is. Color calibration's "This technical white balancing"
+  (`:53` on 2026-12-20) and batch editing still describe the old workflow.
 - [x] [05 Mixed lighting with masked color calibration instances](05-mixed-lighting-masked-instances.md)
   written (`color-calibration.md:57`, the workflow page). An optional
   pre-existing inaccuracy is left.

@@ -135,9 +135,10 @@ Line numbers at `f15188ea`.
     lists. Done in `315a096b`; the entry links to the page's "input color
     profile" section
 - `module-reference/processing-modules/color-calibration.md`:
-  - [ ] **:31**, first use case ("working in tandem with the white balance
+  - [x] **:31**, first use case ("working in tandem with the white balance
     module... initial adjustments"): one sentence and a link to the page.
-    Optional since `315a096b`: the note at the top (`:30`) links to the page
+    Optional since `315a096b`: the note at the top (`:30`) links to the page.
+    No change (decided 2026-12-20, issue 04)
   - [ ] **:45**: the chain moves to the page; "camera reference" is no longer the
     modern workflow's setting (issue 04)
   - [ ] Optional, **:49**: rewritten in `4ab7e6cf`; it keeps one sentence on
@@ -149,7 +150,8 @@ Line numbers at `f15188ea`.
   reference ones before applying the matrix; link to the page
 - [ ] `preferences-settings/processing.md:39` and
   `guides-tutorials/batch-editing.md:46`: a link to the page, with the
-  corrections listed (and ticked) in issue 04
+  corrections listed (and ticked) in issue 04. `processing.md` done on
+  2026-12-20; `batch-editing.md` left
 
 ## Effect on other issues
 
@@ -205,7 +207,9 @@ Missing compared with the outline:
   mentioned: light far from daylight (issue 09); the
   D65-screen workaround (issue 07). "white balance for the impatient" says
   "normally" (reworded on 2026-12-19); the exceptions need a
-  sentence each, or a link.
+  sentence each, or a link. Since 2026-12-20 the page puts practical
+  advice before "technical details"; mixed light is inside it, in
+  "finalizing white balance", so decide where this section goes.
 - [x] **The unticked checkbox**: what happens (same result as "as shot in
   camera", both modules warn; issue 06).
   Moved from `color-calibration.md:69` in `2d3add32` to the new "notes on
@@ -229,6 +233,24 @@ two modules; "white balance for the impatient" says the processing spans
 several modules (white balance, input color profile, color calibration),
 recommends white balance with color calibration at its defaults, and says
 beginners can skip the rest of the page. Built and link-checked.
+
+Changed on 2026-12-20:
+- "white balance for the impatient" has a second paragraph: white balance
+  scales channels (in camera RGB for color raws) and ensures neutral grays
+  and whites but not faithful colors; color calibration's chromatic
+  adaptation does that, and by default follows white balance; chromatic
+  adaptation can't run on raw data (reason in "color calibration")
+- new section "creative" white balance (`:24-32`): neither white balance
+  nor chromatic adaptation in color calibration is for tinting the image
+  (clipping, or pure white out of reach); use color balance rgb. Answers
+  thread #13, #15 (issue 04)
+- new section "technical details" (`:34`): it opens with the "skip the
+  rest" advice, moved from "for the impatient", and holds "white balance",
+  "color calibration", "working in tandem" and "notes on interactions",
+  each one heading level lower. The heading texts, and so the anchors the
+  module pages and `process.md` link to, are unchanged
+- built and link-checked: white balance, color calibration, this page,
+  `process.md`, preferences > processing
 
 Points from the thread (#135-#185) the page could answer:
 - #165, #168, #174: the checkbox doesn't pass anything to color calibration;
@@ -255,4 +277,6 @@ the new color calibration text puts them in quotes (issue 01).
   and 5). If it grows to several screens, move the theory ("white balance",
   "color calibration", "input color profile") to
   `special-topics/color-pipeline/` (after `color-spaces.md`, weight 50), and
-  keep the practical sections here
+  keep the practical sections here. On 2026-12-20 the page has about 1400
+  words (`wc -w`, link targets included); the theory is now grouped under
+  "technical details", so a move would take that section
