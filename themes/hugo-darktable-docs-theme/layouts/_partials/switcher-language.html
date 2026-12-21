@@ -3,9 +3,9 @@
 {{- $page := .Page -}}
 {{- if $page.IsTranslated -}}
   {{- $language := $page.Language -}}
-  {{- $items := slice (dict "URL" $page.Permalink "Text" $language.Label "Lang" $language.Lang "Current" true) -}}
+  {{- $items := slice (dict "URL" $page.Permalink "Text" $language.Label "Lang" (partial "language-tag.html" $language) "Current" true) -}}
   {{- range sort $page.Translations ".Language.Label" -}}
-    {{- $items = $items | append (dict "URL" .Permalink "Text" .Language.Label "Lang" .Language.Lang) -}}
+    {{- $items = $items | append (dict "URL" .Permalink "Text" .Language.Label "Lang" (partial "language-tag.html" .Language)) -}}
   {{- end -}}
 
   {{- partial "switcher.html" (dict
