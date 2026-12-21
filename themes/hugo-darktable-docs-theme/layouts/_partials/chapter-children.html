@@ -1,0 +1,11 @@
+{{- /* The pages of a section that the chapters list, in their order: its
+       sections, and its pages that have text. The one rule for both the
+       chapters (nav.html) and previous/next (chapter-pages.html), so the two
+       always agree. Context: a section. Returns a slice of pages. */ -}}
+{{- $pages := slice -}}
+{{- range .Pages -}}
+  {{- if or .IsSection (and .IsPage .Content) -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

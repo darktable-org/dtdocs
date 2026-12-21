@@ -1,0 +1,20 @@
+{{- /* A button that opens a list of links (js/switchers.js), used by the version and the
+       language switcher. Context: (dict
+         "ID"        id of the list, unique on the page
+         "Label"     text of the button
+         "AriaLabel" accessible name of the button, if the label alone is not clear (optional)
+         "Icon"      icon before the label (optional)
+         "Items"     the links: slice of (dict "URL" "Text" "Lang" "Current"), Lang and Current optional
+         "Up"        open the list upwards (at the bottom of the chapters drawer)
+         "End"       align the list with the right edge of the button) */ -}}
+<div class="dt-switcher{{ if .Up }} dt-switcher--up{{ end }}" data-switcher>
+  <button class="dt-switcher__toggle" type="button" aria-expanded="false" aria-controls="{{ .ID }}"{{ with .AriaLabel }} aria-label="{{ . }}"{{ end }}>
+    {{- with .Icon }}{{ partial "icon.html" . }}{{ end }}
+    <span>{{ .Label }}</span>
+  </button>
+  <div class="dt-switcher__menu{{ if .End }} dt-switcher__menu--end{{ end }}" id="{{ .ID }}" hidden>
+    {{- range .Items }}
+    <a class="dt-switcher__item" href="{{ .URL }}"{{ with .Lang }} hreflang="{{ . }}" lang="{{ . }}"{{ end }}{{ if .Current }} aria-current="true"{{ end }}>{{ .Text }}</a>
+    {{- end }}
+  </div>
+</div>

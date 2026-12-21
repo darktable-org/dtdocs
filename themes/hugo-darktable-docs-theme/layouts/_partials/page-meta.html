@@ -1,0 +1,14 @@
+{{- /* Links below the page content: edit / translate / download. */ -}}
+<div class="dt-page-meta">
+  {{- if eq .Lang hugo.Sites.Default.Language.Lang -}}
+    {{- $editURL := site.Params.editURL -}}
+    {{- if and $editURL .File }}
+  <a href="{{ $editURL }}{{ .File.Path }}">{{ partial "icon.html" "github" }}{{ i18n "edit-this-page" }}</a>
+    {{- end -}}
+  {{- else -}}
+    {{- with site.Params.weblateURL }}
+  <a href="{{ printf . $.Lang }}">{{ partial "icon.html" "translate" }}{{ i18n "translate-this-page" }}</a>
+    {{- end -}}
+  {{- end }}
+  <a href="{{ "darktable_user_manual.pdf" | relLangURL }}">{{ partial "icon.html" "file-earmark-pdf" }}{{ i18n "download-pdf" }}</a>
+</div>

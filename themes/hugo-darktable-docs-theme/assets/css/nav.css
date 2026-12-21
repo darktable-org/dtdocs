@@ -1,0 +1,278 @@
+/* Chapters: the tree of sections and pages, the drawer it lives in on small screens and the
+   switchers at the bottom of that drawer. Not the search form moved into the drawer (search.css). */
+
+/* Small screens: the chapters slide in from the left as a drawer (js/menu.js
+   sets .is-menu-open on <body>). The tree scrolls, the switchers stay at the bottom. */
+.dt-nav {
+    position: fixed;
+    top: var(--header-height);
+    bottom: 0;
+    left: 0;
+    z-index: var(--z-drawer);
+    display: flex;
+    flex-direction: column;
+    width: var(--drawer-width);
+    max-width: 85vw;
+    border-right: var(--border-thin) solid var(--color-panel-border);
+    background-color: var(--color-panel-bg);
+    box-shadow: var(--shadow-drawer);
+    transform: translateX(-105%);
+    visibility: hidden;
+}
+
+.dt-backdrop {
+    position: fixed;
+    inset: var(--header-height) 0 0 0;
+    z-index: var(--z-backdrop);
+    background-color: var(--color-backdrop);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.is-menu-open {
+    overflow: hidden;
+
+    .dt-nav {
+        transform: none;
+        visibility: visible;
+    }
+
+    .dt-backdrop {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.dt-nav__tree {
+    /* the geometry of the tree, which the lines, labels and beads below line up with */
+    --nav-row-padding: 0.6rem;   /* left and right inside a row; the label or title starts here */
+    --nav-level-gap: 0.5rem;     /* between the line of a level and its rows */
+    --nav-toggle-size: 2rem;     /* the chevron button at the end of a section's row */
+
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 0.75rem;
+}
+
+/* the tree */
+
+.dt-nav__tree ul {
+    margin: 0;
+    padding-left: 0;
+    list-style-type: none;
+}
+
+/* Nested levels hang on a vertical line. Below a top-level section the line
+   has the section's color and sits exactly below the center of its color
+   label: row padding + half a label - half the line. */
+.dt-nav__tree ul ul {
+    margin-left: calc(var(--nav-row-padding) + (var(--dot-size) - var(--border-thick)) / 2);
+    padding-left: var(--nav-level-gap);
+    border-left: var(--border-thick) solid var(--color-nav-section, var(--color-nav-line));
+}
+
+/* deeper levels: a thin grey line below the start of the parent's title */
+.dt-nav__tree ul ul ul {
+    margin-left: var(--nav-row-padding);
+    border-left: var(--border-thin) solid var(--color-nav-line);
+}
+
+.dt-nav__tree li {
+    position: relative;
+}
+
+.dt-nav__tree a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding: 0.2rem var(--nav-row-padding);
+    border-radius: var(--radius-small);
+    color: var(--color-nav-text);
+    line-height: var(--line-height-nav);
+
+    &:hover {
+        background-color: var(--color-nav-hover-bg);
+        color: var(--color-nav-text-active);
+        text-decoration: none;
+    }
+}
+
+/* the third level sits deeper and carries shorter entries: a smaller touch
+   target keeps those rows from looking too tall */
+.dt-nav__tree ul ul ul a {
+    min-height: 2rem;
+}
+
+/* room for the chevron */
+.dt-nav__section > a {
+    padding-right: calc(var(--nav-toggle-size) + 0.25rem);
+}
+
+/* color label of a top-level section, as used for images on the lighttable */
+.dt-nav__dot {
+    display: inline-block;
+    flex: none;
+    width: var(--dot-size);
+    height: var(--dot-size);
+    margin-right: 0.6rem;
+    border-radius: 50%;
+    background-color: var(--color-nav-section, var(--color-nav-dot));
+}
+
+/* the branch that contains the current page */
+.dt-nav__tree li.is-in-trail > a {
+    color: var(--color-nav-text-active);
+    font-weight: 600;
+}
+
+/* only the top-level section of the current page is shown as a box */
+.dt-nav__tree > ul > li.is-in-trail > a {
+    background-color: var(--color-panel-active);
+}
+
+.dt-nav__tree a[aria-current="page"] {
+    color: var(--color-nav-text-active);
+    font-weight: 700;
+}
+
+/* The current page is marked by a bead centered on the line it hangs on,
+   like the color label of the section. */
+.dt-nav__tree ul ul a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--nav-level-gap) - (var(--border-thick) + var(--marker-size)) / 2);
+    width: var(--marker-size);
+    height: var(--marker-size);
+    border-radius: 50%;
+    background-color: var(--color-nav-section, var(--color-nav-marker));
+    transform: translateY(-50%);
+}
+
+.dt-nav__tree ul ul ul a[aria-current="page"]::before {
+    left: calc(-1 * var(--nav-level-gap) - (var(--border-thin) + var(--marker-size-small)) / 2);
+    width: var(--marker-size-small);
+    height: var(--marker-size-small);
+}
+
+/* Open and close a section: a quiet chevron at the right end of the row
+   (js/nav.js). A section is open when its <li> has the class "is-open". */
+.dt-nav__section:not(.is-open) > ul {
+    display: none;
+}
+
+.dt-nav__toggle {
+    position: absolute;
+    top: 0.25rem;
+    right: 0;
+    z-index: var(--z-above);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--nav-toggle-size);
+    height: var(--nav-toggle-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-small);
+    background-color: transparent;
+    color: var(--color-nav-toggle);
+    font-size: 0.75rem;   /* the chevron: smaller than the text it follows */
+
+    &:hover {
+        background-color: var(--color-nav-toggle-hover-bg);
+        color: var(--color-nav-toggle-hover);
+    }
+
+    /* points to the right when closed, down when open */
+    &[aria-expanded="true"] .dt-icon {
+        transform: rotate(90deg);
+    }
+}
+
+/* version and language switchers at the bottom of the drawer */
+.dt-nav__switchers {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    padding: 0.25rem 1.25rem;
+    border-top: var(--border-thin) solid var(--color-panel-border);
+    background-color: var(--color-nav-switchers-bg);
+
+    .dt-switcher__toggle {
+        color: var(--color-nav-switchers-text);
+    }
+
+    .dt-switcher__toggle:hover,
+    .dt-switcher__toggle:focus,
+    .dt-switcher__toggle[aria-expanded="true"] {
+        color: var(--color-nav-switchers-text-hover);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    /* hidden only once the drawer has slid out */
+    .dt-nav {
+        transition: transform var(--duration) ease, visibility 0s linear var(--duration);
+    }
+
+    .dt-backdrop {
+        transition: opacity var(--duration) ease, visibility 0s linear var(--duration);
+    }
+
+    .is-menu-open .dt-nav {
+        transition: transform var(--duration) ease;
+    }
+
+    .is-menu-open .dt-backdrop {
+        transition: opacity var(--duration) ease;
+    }
+
+    .dt-nav__toggle .dt-icon {
+        transition: transform 0.15s ease;
+    }
+}
+
+/* Wide screens: the chapters are a column beside the content that stays in
+   place while the page scrolls. The first rules undo the drawer above. */
+@media (min-width: 768px) {
+    .dt-nav {
+        position: sticky;
+        bottom: auto;
+        z-index: var(--z-nav);
+        display: block;
+        flex: 0 0 var(--nav-width);
+        align-self: flex-start;
+        width: var(--nav-width);
+        max-width: none;
+        height: calc(100vh - var(--header-height));
+        overflow-y: auto;
+        padding: 1.5rem 0.75rem 1.5rem 1.25rem;
+        box-shadow: none;
+        transform: none;
+        visibility: visible;
+    }
+
+    .dt-backdrop,
+    .dt-nav__switchers {
+        display: none;
+    }
+
+    .dt-nav__tree {
+        overflow-y: visible;
+        padding: 0;
+    }
+
+    .dt-nav__tree a,
+    .dt-nav__tree ul ul ul a {
+        min-height: 0;
+    }
+
+    /* as high as a row, so the hover square lines up with it */
+    .dt-nav__toggle {
+        top: 0;
+        height: calc(var(--line-height-nav) * 1rem + 0.4rem);
+    }
+}

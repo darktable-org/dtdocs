@@ -1,0 +1,9 @@
+{{- /* Table of contents in the right-hand column of wide screens. */ -}}
+{{- if partial "has-toc.html" . }}
+{{- $tocLabel := i18n "table-of-contents" }}
+<div data-toc>
+  {{- /* the title leads back to the top of the page */}}
+  <a class="dt-toc__title" href="#" data-toc-top title="{{ i18n "back-to-top" }}" aria-label="{{ $tocLabel }}, {{ i18n "back-to-top" }}">{{ $tocLabel }}</a>
+  {{ .TableOfContents | replaceRE `<nav id="TableOfContents">` (printf `<nav id="TableOfContents" aria-label="%s">` (htmlEscape $tocLabel)) | safeHTML }}
+</div>
+{{- end }}

@@ -1,0 +1,40 @@
+{{- /* Chapters: the tree of all sections and pages, with the branch of the current page open. */ -}}
+{{- template "nav-children" (dict "Section" site.Home "CurrentPage" . "Top" true) -}}
+
+{{- define "nav-children" -}}{{- /* (dict "Section" .Section "CurrentPage" .CurrentPage "Top" bool) */ -}}
+<ul>
+  {{- range partial "chapter-children.html" .Section -}}
+  {{- /* a top-level section hands its color down to its label, line and marker */ -}}
+  {{- $color := "" -}}
+  {{- if $.Top -}}
+    {{- with index (partialCached "section-colors.html" . .Lang) .Section }}{{ $color = .color }}{{ end -}}
+  {{- end -}}
+  {{- if .IsSection }}
+  {{- /* The branch that leads to the current page is rendered open; all other
+         sections start closed. The button toggles the class "is-open" (js/nav.js). */ -}}
+  {{- $inTrail := or (eq . $.CurrentPage) (.IsAncestor $.CurrentPage) }}
+  <li class="dt-nav__section{{ if $inTrail }} is-in-trail is-open{{ end }}"{{ with $color }} style="{{ printf "--color-nav-section: %s;" . | safeCSS }}"{{ end }}>
+    {{ template "nav-link" (dict "Page" . "CurrentPage" $.CurrentPage "Top" $.Top) }}
+    <button type="button" class="dt-nav__toggle" data-nav-toggle aria-expanded="{{ if $inTrail }}true{{ else }}false{{ end }}" aria-label="{{ i18n "toggle-section" }}">
+      {{ partial "icon.html" "chevron-right" }}
+    </button>
+    {{ template "nav-children" (dict "Section" . "CurrentPage" $.CurrentPage "Top" false) }}
+  </li>
+  {{- else }}
+  <li>
+    {{ template "nav-link" (dict "Page" . "CurrentPage" $.CurrentPage "Top" $.Top) }}
+  </li>
+  {{- end }}
+  {{- end }}
+</ul>
+{{- end -}}
+
+{{- define "nav-link" -}}{{- /* (dict "Page" .Page "CurrentPage" .CurrentPage "Top" bool) */ -}}
+<a href="{{ .Page.RelPermalink }}"{{ if eq .CurrentPage .Page }} aria-current="page"{{ end }}>
+  {{- if .Top -}}
+  {{- /* color label of the top-level section, colored by --color-nav-section */ -}}
+  <span class="dt-nav__dot" aria-hidden="true"></span>
+  {{- end -}}
+  {{ .Page.Title | markdownify }}
+</a>
+{{- end -}}

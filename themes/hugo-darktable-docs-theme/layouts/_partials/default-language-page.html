@@ -1,0 +1,8 @@
+{{- /* The version of a page in the default language (English), where the image
+       files live and every page exists (render-image.html, render-link.html).
+       Context: a page. Returns that page, or the page itself if it has none. */ -}}
+{{- $page := . -}}
+{{- with where .AllTranslations "Language.Lang" hugo.Sites.Default.Language.Lang -}}
+  {{- $page = index . 0 -}}
+{{- end -}}
+{{- return $page -}}

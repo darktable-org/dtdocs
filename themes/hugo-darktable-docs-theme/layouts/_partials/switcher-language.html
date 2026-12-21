@@ -1,0 +1,20 @@
+{{- /* Language switcher: this page in the other languages it is translated into.
+       Only shown on translated pages. Context: (dict "Page" . "InDrawer" bool) */ -}}
+{{- $page := .Page -}}
+{{- if $page.IsTranslated -}}
+  {{- $language := $page.Language -}}
+  {{- $items := slice (dict "URL" $page.Permalink "Text" $language.Label "Lang" $language.Lang "Current" true) -}}
+  {{- range sort $page.Translations ".Language.Label" -}}
+    {{- $items = $items | append (dict "URL" .Permalink "Text" .Language.Label "Lang" .Language.Lang) -}}
+  {{- end -}}
+
+  {{- partial "switcher.html" (dict
+    "ID" (cond .InDrawer "dt-language-menu-drawer" "dt-language-menu")
+    "Label" $language.Label
+    "AriaLabel" (printf "%s: %s" (i18n "languages") $language.Label)
+    "Icon" "globe"
+    "Items" $items
+    "Up" .InDrawer
+    "End" true
+  ) -}}
+{{- end -}}

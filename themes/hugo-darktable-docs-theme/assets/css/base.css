@@ -1,0 +1,173 @@
+/* Base: what every element looks like before a component styles it (reset, text,
+   links, headings, lists), plus the helpers .visually-hidden and .dt-icon. No components. */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    /* keeps jump targets and focused elements clear of the sticky header */
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-panel-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: var(--line-height);
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* target of the skip link; focused by script only, so no outline */
+main:focus {
+    outline: none;
+}
+
+/* links are underlined on hover; the content underlines its links always (content.css) */
+a {
+    color: var(--color-text);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    position: relative;
+    margin: 2rem 0 1rem;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+/* section headings in the content start at h2 (see render-heading.html) */
+h2 {
+    font-size: 1.65rem;
+}
+
+h3 {
+    font-size: 1.3rem;
+}
+
+h4 {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+p {
+    margin: 1rem 0;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding-left: 2rem;
+}
+
+ol {
+    margin-bottom: 1rem;
+}
+
+li > ol {
+    margin-bottom: 0;
+}
+
+dl {
+    margin: 0 0 1rem;
+}
+
+dt {
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+dd {
+    margin: 0 0 0.5rem 1.25rem;
+}
+
+blockquote {
+    margin: 0 0 1rem;
+}
+
+hr {
+    margin: 1rem 0;
+    border: 0;
+    border-top: var(--border-thin) solid var(--color-hr);
+}
+
+b,
+strong {
+    font-weight: bolder;
+}
+
+small {
+    font-size: 0.889em;
+}
+
+/* raised and lowered text (footnote marks, J<sub>z</sub>) doesn't widen the gap between lines */
+sub,
+sup {
+    line-height: 0;
+}
+
+/* images in the text are blocks; .icon and .inline (content.css) put them back into the line */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+img,
+svg {
+    vertical-align: middle;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+button,
+input {
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+}
+
+button {
+    border-radius: 0;
+    cursor: pointer;
+}
+
+summary {
+    cursor: pointer;
+}
+
+/* inline SVG icons (layouts/_partials/icon.html): as large as the text and in
+   its color. (.icon is taken: images in the content use it.) */
+.dt-icon {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    vertical-align: -0.125em;
+}
+
+/* read by screen readers, not shown; the -focusable variant shows up when focused */
+.visually-hidden,
+.visually-hidden-focusable:not(:focus, :focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}

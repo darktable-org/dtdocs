@@ -1,0 +1,11 @@
+{{- /* All pages below a section in the order of the chapters (nav.html): every
+       section first, then what it contains. Context: a section, usually site.Home.
+       Returns a slice of pages; call it with partialCached, once per language. */ -}}
+{{- $pages := slice -}}
+{{- range partial "chapter-children.html" . -}}
+  {{- $pages = $pages | append . -}}
+  {{- if .IsSection -}}
+    {{- $pages = $pages | append (partial "chapter-pages.html" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $pages -}}

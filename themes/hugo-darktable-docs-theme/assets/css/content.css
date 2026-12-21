@@ -1,0 +1,257 @@
+/* Content column: breadcrumbs, page title, text, images, "technical information" boxes,
+   translations list, previous/next and the links below the page. Not code and tables (own files). */
+
+/* Text links are underlined, so they don't depend on color alone. :where()
+   keeps the specificity of this rule low, so every link with a class of its
+   own (breadcrumbs, previous/next, anchors …) can simply set its own look. */
+:where(.dt-content) a {
+    text-decoration: underline;
+}
+
+/* breadcrumbs, with the color label of the current section */
+.dt-crumbs {
+    margin-bottom: 0.75rem;
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+
+    &::before {
+        content: "";
+        display: inline-block;
+        width: var(--dot-size);
+        height: var(--dot-size);
+        margin-right: 0.5rem;
+        border-radius: 50%;
+        background-color: var(--color-section);
+    }
+
+    a {
+        color: var(--color-text-muted);
+        text-decoration: none;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+}
+
+.dt-crumbs__sep {
+    margin: 0 0.4rem;
+}
+
+/* the page you are on */
+.dt-crumbs__current {
+    color: var(--color-text);
+    font-weight: 600;
+}
+
+/* :where() scopes the text rules below to the content column without raising
+   their specificity, so component rules (.technical-info …) still win */
+:where(.dt-content) :is(section, article) {
+    margin: 0 0 2.5rem;
+}
+
+.dt-content__title {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+    font-size: 2.5rem;
+    line-height: 1.15;
+}
+
+.dt-content :is(h2 + h3, h3 + h4) {
+    margin-top: 0;
+}
+
+:where(.dt-content) article ul li,
+:where(.dt-content) article ul li p,
+:where(.dt-content) dd p {
+    margin-top: 0.7rem;
+    margin-bottom: 0.7rem;
+}
+
+/* link to a heading, shown in the margin while hovering the heading */
+.dt-anchor {
+    position: absolute;
+    top: 0;
+    left: -1.4rem;
+    width: 1.4rem;
+    opacity: 0;
+    color: var(--color-section-text);
+    font-weight: 400;
+    text-decoration: none;
+}
+
+:is(h2, h3, h4):hover .dt-anchor,
+.dt-anchor:focus {
+    opacity: 1;
+}
+
+/* Links that open in a new tab say so to screen readers. The hint is
+   generated content, so it is neither part of the page text (search index)
+   nor of copied text. Screen only: print.css uses a::after for the URL. */
+@media screen {
+    a[data-new-tab]::after {
+        content: " (" attr(data-new-tab) ")";
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+/* image widths (render-image.html turns "foo.png#w50" into class="w50") */
+.w25 { width: 24%; }
+.w33 { width: 33%; }
+.w50 { width: 48%; }
+.w66 { width: 66%; }
+.w75 { width: 72%; }
+.w100 { width: 100%; }
+
+/* module icon in the text */
+.icon {
+    display: inline;
+    width: var(--content-icon-size);
+}
+
+.inline {
+    display: inline;
+}
+
+/* The title line of the collapsible boxes in the content: the "technical
+   information" boxes below and the table of contents below the page title
+   (toc.css). A plus sign at the end turns into a minus while it is open. */
+:is(.technical-info, .dt-toc-inline) > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--target-size);
+    color: var(--color-details-title);
+    font-size: 0.875rem;
+    font-weight: 600;
+    list-style: none;
+
+    &::-webkit-details-marker {
+        display: none;
+    }
+
+    &::after {
+        content: "+";
+        font-size: 1.1rem;
+        font-weight: 400;
+    }
+}
+
+:is(.technical-info, .dt-toc-inline)[open] > summary::after {
+    content: "\2212"; /* minus sign */
+}
+
+/* "Technical information" on module pages (Hugo's details shortcode) */
+.technical-info {
+    margin: 1.25rem 0;
+    border-radius: var(--radius);
+    background-color: var(--color-details-bg);
+    font-size: 0.9375rem;
+
+    summary {
+        padding: 0 1rem;
+    }
+
+    dl {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 0.25rem 1rem;
+        margin: 0;
+        padding: 0 1rem 0.875rem;
+    }
+
+    dt {
+        margin: 0;
+        color: var(--color-text-muted);
+        font-weight: 400;
+    }
+
+    dd,
+    dd p {
+        margin: 0;
+    }
+}
+
+/* list of translations of a page */
+.dt-translations__title {
+    margin-top: 2em;
+    padding-top: 1em;
+    border-top: var(--border-thin) solid var(--color-rule);
+    font-size: 1.3rem;
+}
+
+.dt-translations {
+    margin: 0;
+    padding-left: 1.5rem;
+
+    li {
+        font-style: italic;
+        line-height: 1.1rem;
+    }
+}
+
+/* previous / next page: a quiet row under the content, set off by a hairline */
+.dt-prev-next {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0 1rem;
+    padding-top: 1rem;
+    border-top: var(--border-thin) solid var(--color-rule);
+}
+
+.dt-prev-next__link {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+
+    /* no box to react to, so the title underlines on hover */
+    &:hover .dt-prev-next__title {
+        text-decoration: underline;
+    }
+}
+
+.dt-prev-next__link--next {
+    grid-column: 2;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.dt-prev-next__label {
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+}
+
+/* quiet links below the content: edit on GitHub, translate, download the manual */
+.dt-page-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: var(--border-thin) solid var(--color-rule);
+    font-size: 0.8125rem;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        color: var(--color-text-muted);
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: var(--color-text);
+        text-decoration: underline;
+    }
+
+    .dt-icon {
+        font-size: 0.9375rem;
+        opacity: 0.75;
+    }
+}

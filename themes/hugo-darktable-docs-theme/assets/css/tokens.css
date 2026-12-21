@@ -1,0 +1,161 @@
+/* Design tokens: every color, font, border, radius, shadow, size and layer of the theme.
+   Only custom properties live here; the rules that use them are in the other files.
+   The inner geometry of a single component is named in that component's own rule
+   instead (--nav-… in nav.css, --toc-… in toc.css). */
+
+/* Breakpoints. Media queries cannot use custom properties, so the other files
+   write these values directly. Use these and no others:
+     768px   (md) chapters column beside the content, search field in the header
+     992px   (lg) "Ctrl K" hint in the search field
+     1200px  (xl) "on this page" column */
+
+:root {
+    /* darktable's UI is built on strictly neutral greys */
+    --white: #fff;
+    --gray-100: #fcfcfc;
+    --gray-200: #eeeeee;
+    --gray-300: #dcdcdc;
+    --gray-350: #d2d2d2;
+    --gray-400: #c8c8c8;
+    --gray-450: #b1b1b1;
+    --gray-500: #9a9a9a;
+    --gray-600: #6e6e6e;
+    --gray-700: #4a4a4a;
+    --gray-800: #2b2b2b;
+    --gray-900: #1e1e1e;
+
+    /* the one tinted dark: the header's blue-grey slate */
+    --slate: #343a40;
+
+    /* the six colors of the darktable logo, in spectral order; also listed in
+       layouts/_partials/section-colors.html, which colors the top-level sections */
+    --logo-1: #d70016;
+    --logo-2: #ff7004;
+    --logo-3: #f7f10e;
+    --logo-4: #17b414;
+    --logo-5: #1476e6;
+    --logo-6: #d000d0;
+
+    /* accent of the current top-level section; baseof.html sets the real values on <body> */
+    --color-section: var(--gray-500);
+    --color-section-text: var(--gray-700);
+
+    /* text */
+    --color-text: var(--gray-800);         /* body text, links */
+    --color-text-strong: var(--gray-900);  /* code, hovered and current entries */
+    --color-text-muted: var(--gray-700);   /* breadcrumbs, prev/next and meta labels (4.5:1 on the content and details backgrounds) */
+
+    /* surfaces */
+    --color-panel-bg: var(--gray-400);      /* page, chapters and "on this page" columns */
+    --color-panel-border: var(--gray-500);
+    --color-panel-active: var(--gray-450);  /* box of the current top-level section in the chapters */
+    --color-content-bg: var(--gray-300);
+    --color-rule: var(--gray-400);          /* hairlines in the content column */
+    --color-hr: var(--gray-450);
+    --color-details-bg: var(--gray-400);    /* "technical information" boxes on module pages */
+    --color-details-title: var(--gray-700);
+
+    /* code */
+    --color-code: var(--gray-900);
+    --color-code-muted: var(--gray-700);    /* names, strings and comments in highlighted code (4.5:1 on the code background) */
+    --color-code-bg: var(--gray-350);       /* inline code chip and code block */
+    --color-code-border: var(--gray-450);
+
+    /* header */
+    --color-header-bg: var(--slate);
+    --color-header-text: var(--gray-200);
+    --color-header-text-hover: var(--white);
+    --color-header-divider: var(--gray-600);  /* line between title and version */
+    --color-header-btn-active: var(--gray-700);  /* chapters button while the drawer is open */
+    --color-skip-bg: var(--white);
+    --color-skip-text: var(--gray-900);
+
+    /* chapters */
+    --color-nav-text: var(--gray-800);
+    --color-nav-text-active: var(--gray-900);
+    --color-nav-hover-bg: rgba(0, 0, 0, 0.06);
+    --color-nav-line: var(--gray-400);        /* line the nested levels hang on */
+    --color-nav-marker: var(--gray-600);      /* bead of the current page, outside a colored section */
+    --color-nav-dot: var(--gray-500);         /* color label of a section without a color of its own */
+    --color-nav-toggle: var(--gray-600);
+    --color-nav-toggle-hover: var(--gray-900);
+    --color-nav-toggle-hover-bg: rgba(0, 0, 0, 0.08);
+    --color-nav-switchers-bg: var(--gray-300);  /* switchers at the bottom of the drawer */
+    --color-nav-switchers-text: var(--gray-700);
+    --color-nav-switchers-text-hover: var(--gray-900);
+    --color-backdrop: rgba(0, 0, 0, 0.45);    /* dims the page behind the drawer */
+
+    /* on this page */
+    --color-toc-text: var(--gray-700);
+    --color-toc-text-active: var(--gray-900);
+    --color-toc-line: var(--gray-500);
+    --color-toc-inline-bg: var(--gray-400);   /* collapsible box on narrow screens */
+
+    /* tables */
+    --color-table-rule: var(--gray-500);   /* between the rows (thin), around the header band and below the table (thick) */
+
+    /* search */
+    --color-search-bg: var(--gray-100);
+    --color-search-text: var(--gray-900);
+    --color-search-placeholder: var(--gray-600);  /* also the "Ctrl K" hint */
+    --color-search-hint-border: var(--gray-600);
+    --color-search-ring: var(--logo-5);           /* focus ring of the field */
+    --color-results-bg: var(--white);
+    --color-results-border: var(--gray-400);
+    --color-results-divider: rgba(0, 0, 0, 0.175);
+    --color-result-hover-bg: var(--gray-100);
+    --color-result-selected-bg: #e3ebf7;          /* chosen with the arrow keys */
+    --color-mark-bg: #fff3cd;                     /* matched search term */
+    --color-mark-underline: var(--logo-1);
+
+    /* version and language switchers */
+    --color-switcher-text: var(--gray-450);       /* toggle in the header */
+    --color-switcher-text-hover: var(--white);
+    --color-switcher-menu-bg: var(--white);
+    --color-switcher-menu-text: var(--gray-900);
+    --color-switcher-menu-border: rgba(0, 0, 0, 0.15);
+    --color-switcher-item-hover-bg: var(--gray-200);
+
+    /* 404 page */
+    --color-error-page-bg: var(--gray-900);
+    --color-error-page-text: var(--gray-200);
+    --color-error-page-title: var(--logo-1);
+
+    /* fonts */
+    --font-sans: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Fira Mono', SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+    --line-height: 1.65;
+    --line-height-nav: 1.4;   /* chapter rows; also sizes their toggle button */
+
+    /* borders, corners, shadows */
+    --border-thin: 1px;
+    --border-thick: 2px;
+    --radius-small: 0.25rem;
+    --radius: 0.375rem;
+    --shadow-popup: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    --shadow-drawer: 0.25rem 0 1rem rgba(0, 0, 0, 0.2);
+
+    /* sizes */
+    --header-height: 3.75rem;   /* header (3.5rem) + spectrum bar (0.25rem) */
+    --layout-width: 1440px;     /* the three columns together */
+    --reading-width: 46rem;     /* text column */
+    --nav-width: 17.5rem;       /* chapters column */
+    --drawer-width: 20rem;      /* chapters drawer on small screens */
+    --toc-width: 15rem;         /* "on this page" column */
+    --target-size: 2.75rem;     /* buttons, switchers, search field */
+    --dot-size: 0.6rem;         /* color label of a section (chapters, breadcrumbs) */
+    --marker-size: 8px;         /* bead of the current page on a section line */
+    --marker-size-small: 7px;   /* the same on the thinner lines */
+    --content-icon-size: 1.875rem;  /* module icons in the text (images with #icon) */
+    --duration: 0.2s;           /* drawer and section slide; js/nav.js reads it (keep it in s) */
+
+    /* layers */
+    --z-above: 1;               /* chapter toggle above its row */
+    --z-nav: 1000;              /* chapters column */
+    --z-switcher-menu: 1000;
+    --z-backdrop: 1024;
+    --z-drawer: 1025;
+    --z-header: 1030;
+    --z-search-results: 1040;
+    --z-skip: 1050;
+}

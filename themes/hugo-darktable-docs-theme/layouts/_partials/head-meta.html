@@ -1,0 +1,19 @@
+{{- /* The <head> meta tags: charset, title, description, viewport and the RSS link. */ -}}
+<meta charset="utf-8">
+<title>{{ site.Title }}{{ with .Title }} - {{ . }}{{ end }}</title>
+{{- /* description: front matter, else the beginning of the page text (without the
+       collapsed "technical information" box), else the home page's text */ -}}
+{{- $description := .Description -}}
+{{- if not $description -}}
+  {{- $description = .Content | replaceRE `(?s)<details.*?</details>` "" | plainify | htmlUnescape -}}
+  {{- $description = replaceRE `\s+` " " $description | strings.TrimSpace -}}
+{{- end -}}
+{{- if not $description -}}
+  {{- $description = site.Home.Summary | plainify | htmlUnescape -}}
+{{- end -}}
+{{- $description = replaceRE `\s+` " " $description | strings.TrimSpace | truncate 160 }}
+<meta name="description" content="{{ $description }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ with .OutputFormats.Get "rss" -}}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink | safeURL }}" title="{{ site.Title }}">
+{{ end -}}

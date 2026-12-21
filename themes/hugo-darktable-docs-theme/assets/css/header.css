@@ -1,0 +1,152 @@
+/* Page header: skip link, logo and title, places for the switchers and the search
+   field, chapters button, spectrum bar. Not the switchers and the search themselves. */
+
+.dt-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background-color: var(--color-header-bg);
+    color: var(--color-header-text);
+}
+
+/* "skip to content": hidden until focused, then on top of the header */
+.dt-skip-link:focus {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: var(--z-skip);
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-small);
+    background-color: var(--color-skip-bg);
+    color: var(--color-skip-text);
+}
+
+.dt-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    min-height: 3.5rem;
+    max-width: var(--layout-width);
+    margin: 0 auto;
+    padding: 0.375rem 0.5rem;
+}
+
+.dt-header__spacer {
+    flex: 1 1 0;
+}
+
+/* small screens: the switchers sit at the bottom of the chapters drawer */
+.dt-header__switcher {
+    display: none;
+    align-items: center;
+}
+
+/* the version belongs to the title: "darktable user manual | Version: 5.6" */
+.dt-header__switcher--version::before {
+    content: "";
+    width: var(--border-thin);
+    height: 1.25rem;
+    margin-right: 0.75rem;
+    background-color: var(--color-header-divider);
+}
+
+/* Slot for the search form. On small screens js/search.js moves the form to
+   the top of the chapters drawer, and the slot stays empty. */
+.dt-header__search {
+    display: none;
+    position: relative;
+    flex: 0 10000 16rem;   /* shrinks long before the title does */
+    min-width: 7rem;
+}
+
+.dt-header__brand {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+    min-height: var(--target-size);
+    color: var(--color-header-text);
+    font-size: 1.1875rem;
+    font-weight: 500;
+
+    &:hover {
+        color: var(--color-header-text-hover);
+        text-decoration: none;
+    }
+}
+
+.dt-header__brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.dt-header__brand img {
+    display: block;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+}
+
+/* chapters button (small screens only) */
+.dt-header__menu-button {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--target-size);
+    height: var(--target-size);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius);
+    background-color: transparent;
+    color: var(--color-header-text);
+    font-size: 1.5rem;
+
+    &[aria-expanded="true"] {
+        background-color: var(--color-header-btn-active);
+    }
+}
+
+/* the six colors of the darktable logo */
+.dt-spectrum {
+    display: flex;
+    height: 0.25rem;
+
+    span {
+        flex: 1;
+    }
+
+    span:nth-child(1) { background-color: var(--logo-1); }
+    span:nth-child(2) { background-color: var(--logo-2); }
+    span:nth-child(3) { background-color: var(--logo-3); }
+    span:nth-child(4) { background-color: var(--logo-4); }
+    span:nth-child(5) { background-color: var(--logo-5); }
+    span:nth-child(6) { background-color: var(--logo-6); }
+}
+
+@media (min-width: 768px) {
+    /* one row from here on: the search field gives way first */
+    .dt-header__inner {
+        flex-wrap: nowrap;
+        padding: 0.375rem 1.5rem;
+    }
+
+    .dt-header__switcher {
+        display: flex;
+    }
+
+    .dt-header__search {
+        display: block;
+    }
+
+    .dt-header__brand {
+        flex: 0 1 auto;
+    }
+
+    .dt-header__menu-button {
+        display: none;
+    }
+}
