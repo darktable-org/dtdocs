@@ -20,7 +20,7 @@ multipliers, switch the source to "user modified" first, then copy
 All other modes ("user modified", "from image area", camera presets such as
 "daylight") paste their multipliers. Multipliers are camera-specific, so
 they are only meaningful between images from the same camera model; the
-white balance page's "usage warning" (`:109`) already says this for
+white balance page's "usage warning" (`:136`) already says this for
 temperature/tint. A camera preset pasted to another camera does not become
 that camera's preset (thread #115-#118, #155).
 
@@ -62,20 +62,29 @@ each target keeps its own white balance (thread #112-#114, #127, #153-#154).
 ## Manual changes
 
 `module-reference/utility-modules/shared/copy-paste.md`:
-- [ ] **:14-24**: take white balance out of the excluded list (`:21`); add that
+- [x] **:14-24**: take white balance out of the excluded list (`:21`); add that
   copy and paste include it between raw files of the same camera model and
   between non-raw images, and skip it otherwise. Say why the rule exists
   (multipliers are camera-specific) and why it matters with "from the white
   balance module" (color calibration is pasted, and follows the target's
   white balance). Correct `:24`: `Ctrl+Shift+v` after a plain `Ctrl+c` is
   enough to include an excluded module.
-- [ ] the intent rule for "as shot" / "camera reference", and "user modified"
-  for identical multipliers.
-- [ ] Optional, **:51-55, `Ctrl+x`**: one sentence: it also syncs white balance
-  to images from other cameras, where the multipliers don't fit.
+  Done on 2026-12-21: white balance is out of the list, and a new entry
+  after `Ctrl+x`, "copying, pasting and syncing white balance", covers the
+  rule, color calibration's "from the white balance module" option, and the
+  color space caveat for non-raw images. `:23` (was `:24`) now says
+  "_selective copy_ or _selective paste_", and a paragraph under selective
+  paste explains how plain and selective copy/paste combine (2026-12-21).
+- [x] the intent rule for "as shot" / "camera reference", and "user modified"
+  for identical multipliers. Done on 2026-12-21: in the new entry's first
+  paragraph, and the series paragraph.
+- [x] Optional, **:51-55, `Ctrl+x`**: one sentence: it also syncs white balance
+  to images from other cameras, where the multipliers don't fit. Done on
+  2026-12-21, in the new entry: syncing transfers white balance between
+  camera models when it was the last change.
 
 `module-reference/processing-modules/white-balance.md`:
-- [ ] **:107-111, "usage warning"**: add the intent rule, and that the other
+- [ ] **:134-136, "usage warning"**: add the intent rule, and that the other
   modes carry multipliers, valid only within one camera model. Cover styles
   and presets as well as copy/paste; plain paste now follows the same rule.
 
@@ -83,9 +92,9 @@ No change needed: `lighttable/overview.md:27-31` (lists the shortcuts, links
 to copy-paste.md) and `module-reference/utility-modules/lighttable/history-stack.md`
 (brief descriptions, links to copy-paste.md).
 
-## Status (2026-12-13)
+## Status (2026-12-21)
 
-Not started.
+`copy-paste.md` is done. Left: white balance's "usage warning".
 
 ## Questions users asked (thread)
 

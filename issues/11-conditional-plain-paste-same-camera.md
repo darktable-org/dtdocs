@@ -20,3 +20,6 @@ page's excluded list and `:24`, the series advice, and the white balance
 page's "usage warning". The note on non-raw files that the branch listed as
 open work is covered there: non-raw images paste white balance among
 themselves.
+
+On 2026-12-21 the copy-paste page was done (excluded list, `:23`, the
+series advice). Left: the white balance page's "usage warning".

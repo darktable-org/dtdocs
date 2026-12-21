@@ -42,9 +42,8 @@ color calibration's "This technical white balancing", batch editing, the
 left (item 9). Settled the same day: color calibration's first use case
 (`:39`) stays as it is.
 
-1. **08, copy/paste**: `copy-paste.md` still lists white balance as
-   excluded from plain paste, wrong since PR #23298; also white balance's
-   "usage warning".
+1. **08, copy/paste**: `copy-paste.md` was done on 2026-12-21; left:
+   white balance's "usage warning" (`white-balance.md:134-136`).
 2. **06, CAT warnings**: the condition and remedies in color calibration's
    "CAT warnings" describe the old rule; warnings 1 and 3 are missing. Issue
    02's link from that section waits for this.
@@ -143,6 +142,15 @@ Then on 2026-12-20:
   reworded; white balance's link to the workflow page uses the renamed
   section
 
+On 2026-12-21:
+- copy and paste (08): white balance is out of the list of modules that
+  plain copy leaves out; a new entry, "copying, pasting and syncing white
+  balance", covers when plain copy/paste includes it, selective copy/paste
+  and sync, the "as shot" / "camera reference" rule, and series. `:23`
+  now says "selective copy or selective paste", and a new paragraph under
+  selective paste explains how plain and selective copy/paste combine.
+  Build and link check of the page: no problems.
+
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
 included, in the white balance, color calibration, setting white balance,
 process, preferences > processing, batch editing and highlight
@@ -204,10 +212,12 @@ includes white balance) were merged into darktable; both are now under
 - [ ] [08 Copy/paste, styles and presets of white balance](08-copy-paste-styles-presets.md)
   rewritten on 2026-12-13 for PR #23298: plain paste now includes white
   balance between raws of one camera model and between non-raw images.
+  `copy-paste.md` done on 2026-12-21; white balance's "usage warning" left.
 - [ ] [10 Temperature sliders step in mired](10-conditional-temperature-mired-step.md)
   merged (PR #23237). One sentence per module, if at all.
 - [ ] [11 Plain paste includes white balance between images of the same camera](11-conditional-plain-paste-same-camera.md)
-  merged (PR #23298). The manual changes are in issue 08.
+  merged (PR #23298). The manual changes are in issue 08: the copy-paste
+  page done on 2026-12-21, white balance's "usage warning" left.
 
 ## Recommended: better explanation, asked for in the thread
 
