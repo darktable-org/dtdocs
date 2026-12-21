@@ -38,6 +38,9 @@ plain title.
 
 The theme's texts are in `i18n/`. `en.yaml` holds every one of them; Hugo uses it
 for any text a language has not translated yet, so the templates have no fallbacks of their own.
+A language's file is named like its key in the site config (`de.yaml`, `pt_br.yaml`). Hugo
+finds it only if that key is a valid language tag; a key such as `pt_br` needs a `locale`
+in the site config (`locale: pt-BR`), or the language gets the English texts.
 
 ## Third-party files
 
