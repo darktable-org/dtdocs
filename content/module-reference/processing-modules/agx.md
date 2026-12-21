@@ -250,7 +250,7 @@ When an image is exported to an HDR format -- an output profile with a PQ or HLG
 
 With HDR output, _AgX_ follows the HDR design of Blender's AgX: shadows, mid-tones and the pivot keep the brightness they have in SDR, and only the highlights are extended up to the peak of the output. The _target white_ is relative to that peak. The _HDR purity_ slider controls how saturated those extended highlights are.
 
-The [curve plot](#show-curve) and the curve warnings use the headroom of the darkroom's own output, so they show the HDR curve when your display profile is PQ or HLG. The picker for _pivot target output_ always works on the SDR curve.
+The [curve plot](#show-curve) and the curve warnings show the curve that the darkroom uses for the image on your screen. They show the HDR curve only when an HDR profile (PQ or HLG, see [HDR output](./output-color-profile.md#hdr-output)) is selected in the [_output color profile_](./output-color-profile.md) module and the image is shown on an HDR screen, or while [soft proof](../utility-modules/darkroom/soft-proof.md) or [gamut check](../utility-modules/darkroom/gamut.md) with an HDR profile is active. Otherwise they show the SDR curve. The picker for _pivot target output_ always works on the SDR curve.
 
 Edits made before darktable supported HDR output do not follow the output peak, and keep their white at 203 nits. To let such an edit extend its highlights to the peak of HDR output as well, tick its [_follow output peak_](#advanced-curve-parameters) checkbox.
 

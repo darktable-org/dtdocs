@@ -49,7 +49,18 @@ position of the scopes module
 : Choose whether to show the [scopes](../module-reference/utility-modules/shared/scopes.md) module in the left or right panel (default right). (needs a restart)
 
 method to use for getting the display profile
-: This option allows the user to force darktable to use a specific method to obtain the current display profile for [color management](../special-topics/color-management/_index.md). In the default setting “all”, darktable will choose to query the X display server's xatom or the colord system service. You can set this option to “xatom” or “colord” to enforce a specific method if the two methods give different results. You can run the [darktable-cmstest](../special-topics/program-invocation/darktable-cmstest.md) binary to examine your color management subsystem.
+: Choose how darktable obtains the display profile on Linux. This option only matters where darktable converts images to the display profile itself: on Linux with X11, and on Linux with a Wayland compositor that does not support color management (see [display profile](../special-topics/color-management/display-profile.md)).
+: With the default setting “all”, darktable queries both the xatom of the X display server and the colord system service. Set this option to “xatom” or “colord” to enforce one method if the two give different results. With Wayland, only colord provides a profile. You can run the [darktable-cmstest](../special-topics/program-invocation/darktable-cmstest.md) binary (X11 only) to examine your color management subsystem.
+: This option has no effect on Windows, where darktable takes the profile that Windows assigns to the monitor, and on macOS, where the system converts the colors itself.
+
+convert to the display profile in darktable
+: On Linux with a Wayland compositor that supports color management, and on macOS, darktable passes its images to the color management of the system, which allows it to show them in wide gamut and HDR. Enable this option to convert images to the display profile in darktable instead. Use it only as a workaround for compositor or driver bugs (default off).
+: On Linux with X11, and on Windows, darktable always converts images itself, and this option has no effect.
+
+display profile file
+: Set the absolute path of an ICC profile that darktable uses as the display profile for the main window and the second darkroom window, instead of the profile it gets from the system. Use this option if the system does not provide the right profile for your monitor. If the field is empty, or the file is not a readable RGB profile, darktable uses the profile from the system and shows a message.
+: This option only has an effect where darktable converts images to the display profile itself: on Linux with X11, on Linux with a Wayland compositor that does not support color management, and on Windows (see [display profile](../special-topics/color-management/display-profile.md)).
+: Do not use this option on Windows with automatic color management or HDR turned on, or on macOS together with _convert to the display profile in darktable_. There, the system converts darktable's output again, so the colors are converted twice and shown incorrectly.
 
 order or exclude MIDI devices
 : Semicolon-separated list of device-name fragments. If matched, load the MIDI device at the id given by the location in the list. If preceded by "-", prevent the matched device from loading. You can also add encoding and number of knobs. For example "BeatStep:63:16". Please see [MIDI device support](../special-topics/midi-device-support.md#troubleshooting-and-configuration) for more information.

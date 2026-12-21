@@ -69,8 +69,8 @@ From left to right:
 ![](./darkroom-view-layout/second-window-icon.png#icon#nolink) second darkroom window
 : Allows the user to display a second image in a separate window. By default, the second window shows the same contents as the main view. When an image is "pinned" in the  second window, it will remain unchanged when making module changes, navigating the history stack or opening a different image in the main view. This is especially useful on large screens and multi-monitor setups.
 
-![](./darkroom-view-layout/focus-peak-icon.png#icon#nolink) [focus peaking](../module-reference/utility-modules/shared/focus-peaking.md)
-: Toggle focus peaking mode.
+[image information line](../module-reference/utility-modules/darkroom/image-info-line.md)
+: Show information about the image being edited. The line is shown here when its position is set to “bottom” (default) in [preferences > darkroom](../preferences-settings/darkroom.md#general).
 
 ![](./darkroom-view-layout/color-assessment-icon.png#icon#nolink) [color assessment](../module-reference/utility-modules/darkroom/color-assessment.md)
 : Toggle the ISO12646 color assessment view.
@@ -95,6 +95,12 @@ From left to right:
 
 ![](./darkroom-view-layout/mask-panel-icon.png#icon#nolink) [mask panel](./masking-and-blending/masks/mask-panel.md)
 : Show or hide the mask panel of the focused processing module. The icon is dimmed when the focused module has no mask. Right-click to open the [mask options](./masking-and-blending/masks/mask-panel.md#mask-options) without showing the panel.
+
+![](./darkroom-view-layout/focus-peak-icon.png#icon#nolink) [focus peaking](../module-reference/utility-modules/shared/focus-peaking.md)
+: Toggle focus peaking mode.
+
+![](./darkroom-view-layout/view-log-history.png#icon#nolink) view log history
+: Show the [log history](../overview/user-interface/bottom-panel.md#common-controls).
 
 ## filmstrip
 

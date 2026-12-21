@@ -46,4 +46,4 @@ darktable maps a pipeline value of 1.0 (display white for SDR output) to the HDR
 -   PQ can encode up to 10000 nits. The brightest highlights reach the _PQ peak_ set in the [_export_](../utility-modules/shared/export.md#global-options) module (default 1000 nits).
 -   HLG is converted for a nominal 1000 nit display, so highlights reach at most 1000 nits, about 4.9 times reference white.
 
-The ratio between the peak of the output and reference white is the _headroom_ of the output. The [_AgX_](./agx.md#hdr-output) and [_sigmoid_](./sigmoid.md) tone mappers follow it, so that a single edit can be exported to SDR, HLG and PQ without changes.
+The ratio between the peak of the output and reference white is the _headroom_ of the output. The [_AgX_](./agx.md#hdr-output) and [_sigmoid_](./sigmoid.md) tone mappers follow it, so that a single edit can be exported to SDR, HLG and PQ without changes. For an overview of HDR in darktable, see [HDR output](../../special-topics/color-management/hdr-output.md).

@@ -22,14 +22,14 @@ navigate
 
 There are two different culling modes, which define how many images are shown at the same time: “fixed” and “dynamic”. Switch between these while in culling mode by pressing the "<" key.
 
-fixed mode
+![culling fixed icon](./culling/culling-fixed-layout.png#icon) fixed mode
 : The number of images displayed is always the same, independent of the selection length. This number can be set with a slider on the bottom panel.
 
 : In this mode, you will navigate through all selected images. If no selection is set (or if only one image is selected), you will navigate through all images.
 
 : The default keyboard shortcut to enter culling in fixed mode is "X".
 
-dynamic mode
+![culling dynamic icon](./culling/culling-dynamic-layout.png#icon) dynamic mode
 : All of the selected images are shown. If no selection is set (or if only one image is selected) the last value from fixed mode is used.
 
 : The default keyboard shortcut to enter culling in dynamic mode is Ctrl+X.
