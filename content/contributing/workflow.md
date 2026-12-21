@@ -76,21 +76,12 @@ Alternatively you can sync your fork and local copy via terminal:
 3. Press `Create Pull Request`
 
 ## Running `hugo` locally to preview changes
-[hugo](https://github.com/gohugoio/hugo) can also be executed locally to create a local live preview of the docs. This is useful to check for formatting, links etc. Install hugo through the means fitting your OS and make sure [dart-sass](https://sass-lang.com/install/) is installed/available in your path. 
+[hugo](https://github.com/gohugoio/hugo) can also be executed locally to create a local live preview of the docs. This is useful to check for formatting, links etc. Install hugo through the means fitting your OS.
 
 ### 1. Use a compatible Hugo version
 
-The official deployment uses the latest version of hugo. 
+The official deployment uses the latest version of hugo. The theme needs version 0.158 or newer.
 
-### 2. Generate the stylesheets
-
-Before you can preview the site with Hugo you need to generate the stylesheets:
-
-````
-cd ./themes/hugo-darktable-docs-theme/assets/
-npm ci --ignore-scripts
-````
-
-### 3. Start the preview
+### 2. Start the preview
 
 Execute `hugo server -D --disableFastRender` from the base directory of your local repository. When no errors are encountered, the terminal reports `Web Server is available at http://localhost:1313/usermanual/development/` and the site is available at that URL. Hugo will monitor the directory for changes and redeploy upon changing files automatically. When you have a specific page open and make changes to the corresponding .md file the browser should also reload the page after hugo has automatically redeployed.

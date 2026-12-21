@@ -24,18 +24,6 @@ From a terminal:
 git clone https://github.com/darktable-org/dtdocs.git
 ```
 
-#### Generating stylesheets
-
-If cloning the repo fresh, remember to build the bootstrap assets locally:
-
-
-```
-cd ./themes/hugo-darktable-docs-theme/assets/
-npm ci --ignore-scripts
-```
-
-`npm ci` installs exactly the versions pinned in `package-lock.json`; `--ignore-scripts` prevents the packages from running install scripts, which none of them needs. Run it again whenever `package-lock.json` changes.
-
 ### Updating
 
 From the project root:
@@ -44,13 +32,11 @@ From the project root:
 git pull
 ```
 
-And finally make sure the stylesheets are up to date by rebuilding them (see [Generating stylesheets](#generating-stylesheets)).
-
 ## Building
 
-This site is built with the static site generator [Hugo](https://github.com/gohugoio/hugo). It also needs the dependency dart-sass.
+This site is built with the static site generator [Hugo](https://github.com/gohugoio/hugo) (version 0.158 or newer). The theme bundles its CSS with `css.Build`); the PDF and EPUB builds need the dependency dart-sass.
 
-You can use a prebuilt binary of the latest  version for your system. A detailed guide for installation of the prebuilt binaries is given in the [Hugo installation documentation](https://gohugo.io/installation/).
+You can use a prebuilt binary of the latest version for your system. A detailed guide for installation of the prebuilt binaries is given in the [Hugo installation documentation](https://gohugo.io/installation/).
 
 ### Deployment image
 

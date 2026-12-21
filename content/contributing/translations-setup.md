@@ -37,9 +37,9 @@ Upon deployment at [docs.darktable.org](https://docs.darktable.org) translated .
 2. In the files `config.yaml`, `config-pdf.yaml` and `config-epub.yaml`, locate the `languages:` line.
 3. Add the language you wish to translate. For example, the English entry looks like this:
    ```
-     en-us:
+     en:
        title: darktable user manual
-       weight: 1
+       label: English
    ```
 4. Add new language files in the Hugo theme directories (`themes/hugo-darktable-docs-epub-theme/i18n`, `themes/hugo-darktable-docs-pdf-theme/i18n`, and `themes/hugo-darktable-docs-theme/i18n`).
 
@@ -61,10 +61,10 @@ To disable a language, it should be listed in `disable-languages`. The `config.y
 There are three themes for the darktable documentation: one for the HTML website, one for EPUB, and one for the PDF. Each has a small set of UI strings (e.g. "Table of Contents", "Copyright", "Search") that must be translated manually — these strings are **not** managed by Weblate.
 
 1. Go to `themes/hugo-darktable-docs-theme/i18n`.
-2. Copy the file `en-us.yaml` and name the new file after your language using a locale code with a dash (e.g. `de-de.yaml`, `fr-fr.yaml`).
+2. Copy the file `en.yaml` and name the new file after the language's key in `config.yaml` (e.g. `de.yaml`, `pt_br.yaml`). A text missing from it is shown in English. If the key is not a valid language tag, such as `pt_br`, Hugo finds the file only when the language also has a `locale` in `config.yaml`, `config-pdf.yaml` and `config-epub.yaml` (e.g. `locale: pt-BR`).
 3. Translate the strings in the new yaml file.
 4. Check the translated yaml file into git, push it to GitHub, and open a pull request to have your changes accepted.
-5. Repeat for `themes/hugo-darktable-docs-epub-theme/i18n` and `themes/hugo-darktable-docs-pdf-theme/i18n`. These themes use shorter locale codes, using only the language code (e.g. `de.yaml`) or an underscore for regional variants (e.g. `pt_br.yaml`).
+5. Repeat for `themes/hugo-darktable-docs-epub-theme/i18n` and `themes/hugo-darktable-docs-pdf-theme/i18n`, with the same file names.
 
 
 # generate-translations.sh
