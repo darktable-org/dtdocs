@@ -3,10 +3,15 @@
        (Browsers give such a tab no access to this page on their own, as if
        rel="noopener" were set.) */ -}}
 {{- $link := strings.Replace .Destination "_index.md" "" -}}
-{{- $isRemote := strings.HasPrefix $link "http" -}}
-{{- if not $isRemote -}}
-  {{- $url := urls.Parse $link -}}
-  {{- if $url.Path -}}
+{{- $isRemote := false -}}
+{{- $parsed := try (urls.Parse $link) -}}
+{{- if $parsed.Err -}}
+  {{- /* such as "https ://…" with a stray space from a translation: reported, and left as it is */ -}}
+  {{- warnf "%s: the link %q is no valid address" .Page.RelPermalink .Destination -}}
+{{- else -}}
+  {{- $url := $parsed.Value -}}
+  {{- $isRemote = in (slice "http" "https") $url.Scheme -}}
+  {{- if and (not $isRemote) $url.Path -}}
     {{- $fragment := "" -}}
     {{- with $url.Fragment }}{{ $fragment = printf "#%s" . }}{{ end -}}
     {{- $target := .Page.GetPage $url.Path -}}
@@ -18,7 +23,13 @@
              current page, which lies in the same content directory. */ -}}
       {{- $target = (partial "default-language-page.html" .Page).GetPage $url.Path -}}
     {{- end -}}
-    {{- with $target }}{{ $link = printf "%s%s" .RelPermalink $fragment }}{{ end -}}
+    {{- with $target }}{{ $link = printf "%s%s" .RelPermalink $fragment }}
+    {{- else -}}
+      {{- /* a link to a page that exists in no language (files such as the PDF are fine) */ -}}
+      {{- if in (slice "" ".md") (path.Ext $url.Path) -}}
+        {{- warnf "%s: the link %q leads to no page" .Page.RelPermalink .Destination -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 <a href="{{ $link | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isRemote }} target="_blank" data-new-tab="{{ i18n "opens-in-new-tab" }}"{{ end }}>{{ .Text | safeHTML }}</a>
