@@ -49,6 +49,8 @@ export function initToc() {
     toc.querySelector('[data-toc-top]')?.addEventListener('click', (e) => {
         e.preventDefault();
         window.scrollTo(0, 0);
+        // the keyboard goes on from the top as well, as after the skip link
+        document.getElementById('dt-main')?.focus({ preventScroll: true });
         // drop a "#section" from the address without adding a history entry
         history.replaceState(null, '', window.location.pathname + window.location.search);
     });

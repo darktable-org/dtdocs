@@ -1,11 +1,13 @@
 {{- /*
   Wrap every content table in a .dt-table container so it can scroll
-  horizontally on narrow screens instead of squeezing its cells. The table
-  itself is emitted unchanged; column alignment from the markdown (:---:, etc.)
-  is carried over as an inline text-align style. Cell content (.Text) is already
-  rendered HTML, so links, inline code and emphasis keep working.
+  horizontally on narrow screens instead of squeezing its cells. Like Hugo's
+  code blocks, the container takes the focus, so it can be scrolled with the
+  keyboard. The table itself is emitted unchanged; column alignment from the
+  markdown (:---:, etc.) is carried over as an inline text-align style. Cell
+  content (.Text) is already rendered HTML, so links, inline code and
+  emphasis keep working.
 */ -}}
-<div class="dt-table">
+<div class="dt-table" tabindex="0">
 <table
   {{- range $k, $v := .Attributes }}
     {{- if $v }} {{ $k }}="{{ $v }}"{{ end }}

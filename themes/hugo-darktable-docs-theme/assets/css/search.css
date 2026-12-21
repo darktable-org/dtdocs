@@ -30,8 +30,7 @@
     }
 
     &:focus {
-        outline: 0;
-        box-shadow: 0 0 0 var(--border-thick) var(--color-search-ring);
+        outline: var(--border-thick) solid var(--color-search-ring);
     }
 }
 
@@ -120,4 +119,17 @@
 .dt-search__result-title {
     display: block;
     margin-bottom: 0.25rem;
+}
+
+/* Windows' contrast themes (forced colors) drop all backgrounds: the field
+   gets a border instead, the result chosen with the arrow keys an outline */
+@media (forced-colors: active) {
+    .dt-search__input {
+        border: var(--border-thin) solid;
+    }
+
+    .dt-search__result[aria-selected="true"] {
+        outline: var(--border-thick) solid;
+        outline-offset: calc(-1 * var(--border-thick));
+    }
 }

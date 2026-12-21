@@ -151,6 +151,10 @@ function select(position) {
 }
 
 function onKeydown(e) {
+    // While an input method (Japanese, Chinese …) is composing a word, Enter,
+    // the arrows and Esc belong to it. Safari ends the composition before the
+    // keydown of its Enter, which then only shows as keyCode 229.
+    if (e.isComposing || e.keyCode === 229) return;
     if (e.key === 'Escape') {
         // Esc empties the field; only an empty field lets it through, so that
         // it can close the chapters drawer the field may sit in

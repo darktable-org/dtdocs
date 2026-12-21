@@ -8,6 +8,8 @@
     {{- if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end -}}
   {{- end -}}
 {{- end }}
+{{- /* pages outside the chapters (tags, categories) have neither */ -}}
+{{- if or $prev $next }}
 <nav class="dt-prev-next" aria-label="{{ i18n "page-navigation" }}">
   {{- with $prev }}
   <a href="{{ .RelPermalink }}" class="dt-prev-next__link">
@@ -22,3 +24,4 @@
   </a>
   {{- end }}
 </nav>
+{{- end }}
