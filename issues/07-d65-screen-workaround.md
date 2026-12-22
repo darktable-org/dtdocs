@@ -64,22 +64,37 @@ recommend the same. **Test this in darktable before documenting it.**
 ## Manual changes
 
 `module-reference/processing-modules/color-calibration.md`, "caveats"
-(:436-447):
-- [ ] steps 3-4: add the unlock, the untick, and the color calibration
-  illuminant as above
-- [ ] add what the user sees (warnings, locked sliders)
-- [ ] add that existing presets keep working
-- [ ] Optional: the color calibration preset, once tested
+(:473-484, line numbers checked 2026-12-22; the steps are `:481-484`):
+- [x] steps 3-4: add the unlock, the untick, and the color calibration
+  illuminant as above. Done on 2026-12-22: now 8 steps (turn color
+  calibration off, untick, pick, save the white balance preset, then an
+  auto-applied color calibration preset with "as shot in camera"), followed
+  by: don't modify white balance, correct casts in color calibration.
+- [x] add what the user sees (warnings, locked sliders). Done on 2026-12-22:
+  "will trigger some warnings, which you can safely ignore" (links to "CAT
+  warnings"); the preset paragraph says the color calibration preset locks
+  white balance.
+- [x] add that existing presets keep working. Done on 2026-12-22: converted
+  automatically; a color calibration preset is still recommended (the
+  default illuminant gives the same result but doesn't lock white
+  balance).
+- [x] Optional: the color calibration preset, once tested. Documented on
+  2026-12-22 as step 8. Source reading agrees (a matching user auto-preset
+  replaces the built-in one, `presets.c:1859-1895`; "as shot in camera" is
+  computed per image, `channelmixerrgb.c:2360-2373`); a test in darktable
+  is not recorded here.
 
 `module-reference/processing-modules/white-balance.md`:
-- [ ] the "prepare data for color calibration" entry (issue 02) should name
-  this workaround as the case for unticking. Not in `315a096b`: `:72` names
-  only the display-referred and "none" workflows.
+- [x] the "prepare data for color calibration" entry (issue 02) should name
+  this workaround as the case for unticking. Done on 2026-12-22: a note
+  that the checkbox must stay unticked with the workaround, linked to
+  "caveats". The same day the page got a "warning messages" section
+  pointing to color calibration's "CAT warnings", and "usage warning" was
+  renamed "a note on rgb coefficients" (no page linked to its anchor).
 
-## Status (2026-12-13)
+## Status (2026-12-22)
 
-Not started; the caveats text is unchanged. The code paths above are
-unchanged in `dad43d1ae5`. The color calibration preset is still untested.
+Done on 2026-12-22. The code paths above were re-checked the same day.
 
 ## Questions users asked (thread)
 

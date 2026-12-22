@@ -100,6 +100,9 @@ to copy-paste.md) and `module-reference/utility-modules/lighttable/history-stack
 
 ## Status (2026-12-22)
 
+Note: on 2026-12-22 white balance's "usage warning" was renamed "a note on
+rgb coefficients" (issue 07); this file still uses the old name.
+
 Done: `copy-paste.md` (2026-12-21) and white balance's "usage warning"
 (2026-12-22).
 

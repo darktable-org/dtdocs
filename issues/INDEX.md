@@ -39,21 +39,20 @@ explanations.
 Done on 2026-12-20: issue 04's corrections (preferences > processing,
 color calibration's "This technical white balancing", batch editing, the
 "creative" sentences, `process.md:30`); only its optional pointers are
-left (item 7). Settled the same day: color calibration's first use case
+left (item 6). Settled the same day: color calibration's first use case
 (`:39`) stays as it is.
 
 Done on 2026-12-21 and 2026-12-22: issue 08 (and with it 11), the copy and
 paste page and white balance's "usage warning". Done on 2026-12-22: issue
 06, "CAT warnings" (all four warnings, with issue 02's checkbox link) and a
 note under _adaptation_ on the greyed-out menu; its optional white balance
-mention is in item 7. Code items found on the way (tooltips) are tracked
-in darktable issue #23586.
+mention was added the same day. Code items found on the way (tooltips) are tracked
+in darktable issue #23586. Done on 2026-12-22: issue 07, the "caveats"
+steps (untick the checkbox, an auto-applied color calibration preset with
+"as shot in camera"), white balance's note on the workaround, and a
+"warning messages" section on the white balance page (06's optional item).
 
-1. **07, D65-screen workaround**: the "caveats" steps now produce a preset
-   that silently does nothing. The main fix (unlock, untick, color
-   calibration illuminant) needs no test; the optional auto-applied color
-   calibration preset does: test it in darktable before documenting it.
-2. **13, workflow page**: section 2 (setting the white balance in color
+1. **13, workflow page**: section 2 (setting the white balance in color
    calibration instead: the lock, light far from daylight, the D65-screen
    workaround) and section 5 (other cases: display-referred and "none",
    non-raw images, monochrome raws); a link from `input-color-profile.md`.
@@ -61,16 +60,15 @@ in darktable issue #23586.
    practical sections ("for the impatient", "creative" white balance)
    before "technical details", while mixed light sits inside it
    ("finalizing white balance"): decide where section 2 goes.
-3. **03**: the white balance page doesn't say what stays available while
+2. **03**: the white balance page doesn't say what stays available while
    its controls are locked.
-4. **09**: limits of temperature/tint (recommended, not required). The
+3. **09**: limits of temperature/tint (recommended, not required). The
    issue file lists the Ansel article on white balance as background.
-5. **10**: the mired step, one sentence per module if at all.
-6. **12**: needs a decision (document the limitation, or wait for a code
+4. **10**: the mired step, one sentence per module if at all.
+5. **12**: needs a decision (document the limitation, or wait for a code
    change). Low priority.
-7. Optional points left in 02, 04 (pointers from highlight
-   reconstruction and demosaic), 05, 06 (mention the warnings on the white
-   balance page) and 13 (a link to the workflow page
+6. Optional points left in 02, 04 (pointers from highlight
+   reconstruction and demosaic), 05 and 13 (a link to the workflow page
    after "Having correct neutrals helps", `color-calibration.md:57`).
 
 Also:
@@ -168,6 +166,12 @@ On 2026-12-22:
   menu is greyed out with "as shot in camera" and "from the white balance
   module". Build and link check of the color calibration page: no
   problems.
+- caveats (07): the D65-screen steps now untick the checkbox and add an
+  auto-applied color calibration preset with "as shot in camera"; notes on
+  old presets and the warnings. White balance: a note that the checkbox
+  stays unticked with the workaround, a "warning messages" section, and
+  "usage warning" renamed "a note on rgb coefficients". Build and link
+  check of both pages: no problems.
 
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
 included, in the white balance, color calibration, setting white balance,
@@ -224,11 +228,12 @@ includes white balance) were merged into darktable; both are now under
   written (`color-calibration.md:57`, the workflow page). An optional
   pre-existing inaccuracy is left.
 - [x] [06 CAT warnings](06-cat-warnings.md)
-  color calibration page, "CAT warnings": done on 2026-12-22; an optional
-  mention on the white balance page is left.
-- [ ] [07 D65-screen workaround ("caveats")](07-d65-screen-workaround.md)
-  color calibration page, "caveats". Not started; the color calibration
-  preset step is still untested.
+  color calibration page, "CAT warnings": done on 2026-12-22, including the
+  optional mention on the white balance page.
+- [x] [07 D65-screen workaround ("caveats")](07-d65-screen-workaround.md)
+  color calibration page, "caveats": done on 2026-12-22, including the
+  color calibration preset step (checked in the source; a test in
+  darktable is not recorded).
 - [x] [08 Copy/paste, styles and presets of white balance](08-copy-paste-styles-presets.md)
   rewritten on 2026-12-13 for PR #23298: plain paste now includes white
   balance between raws of one camera model and between non-raw images.

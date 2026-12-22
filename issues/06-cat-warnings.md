@@ -62,13 +62,14 @@ The warnings that color calibration sets on itself and on white balance
   2026-12-13 version of this file had "still correct".
 
 `module-reference/processing-modules/white-balance.md`:
-- [ ] Optional: mention the warnings, as they appear there too.
+- [x] Optional: mention the warnings, as they appear there too. Done on
+  2026-12-22: a "warning messages" section linking to "CAT warnings".
 
 ## Status (2026-12-22)
 
 Done on 2026-12-22: all four warnings documented, the checkbox linked, the
 greyed-out _adaptation_ menu explained (note under _adaptation_ in "CAT tab
-controls"). Left: the optional mention on the white balance page. Code
+controls"). The optional mention on the white balance page was added the same day. Code
 items found on the way (tooltips) are in darktable issue #23586.
 
 ## Questions users asked (thread)

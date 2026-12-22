@@ -478,7 +478,28 @@ Some cameras, most notably those from Olympus and Sony, have unexpected white ba
 
 It is possible to alleviate this issue, if you have a computer screen calibrated for a D65 illuminant, using the following process:
 
-1. Display a white surface on your screen, for example by opening a blank canvas in any photo editing software you like
-2. Take a blurry (out of focus) image of that surface with your camera, ensuring that you don't have any "parasite" light in the frame, you have no clipping, and are using an aperture between f/5.6 and f/8,
-3. Open the image in darktable and extract the white balance by using the [picker](../../darkroom/processing-modules/module-controls.md#pickers) tool in the _white balance_ module on the center area of the image (non-central regions might be subject to chromatic aberrations). This will generate a set of 3 RGB coefficients.
-4. [Save a preset](../../darkroom/processing-modules/presets.md#creating-and-editing-presets) for the _white balance_ module with these coefficients and auto-apply it to any color RAW image created by the same camera.
+1. Display a white surface on your screen, for example by opening a blank canvas in any photo editing software you like.
+2. Take a blurry (out of focus) image of that surface with your camera, ensuring that you don't have any "parasite" light in the frame, you have no clipping, and are using an aperture between f/5.6 and  f/8.
+3. Open the image in darktable.
+4. Make sure _color calibration_ is disabled. This is to ensure that all _white balance_ controls are enabled.
+5. Untick _prepare data for color calibration_. The coefficients you will produce by following these
+   steps will replace the reference coefficients, so _input color profile_ must not replace them. For background
+   information, see [the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).   
+6. Extract the white balance by using the [picker](../../darkroom/processing-modules/module-controls.md#pickers) tool in the _white balance_ module on the center area of the image (non-central regions might be subject to chromatic aberrations). This will
+   generate a set of 3 RGB coefficients.
+7. [Save a preset](../../darkroom/processing-modules/presets.md#creating-and-editing-presets) for the _white balance_ module with these coefficients and auto-apply it to any color RAW image created by 
+   the same camera.
+8. Turn on _color calibration_, set the illuminant to _as shot in camera_, and save it as a preset, auto-applying it just like the _white balance_ preset from the previous step.
+
+When using these presets, do not modify the _white balance_ module. If the image has a cast, correct it in _color
+calibration_, for example by picking from a known neutral surface.
+
+If you already used this method before darktable 5.8, the _white balance_ preset you created will be converted
+automatically. However, you should still create a preset for _color calibration_. The new default illuminant
+is _from the white balance module_. When _prepare data for color calibration_ is unchecked, it falls back to
+reading coefficients from the image metadata (e.g. Exif), but the illuminant dropdown is not updated automatically.
+Also, the controls of _white balance_ do not lock like they do when _as shot in camera_ is selected manually.
+By creating a preset, you not only make it easier to see what _color calibration_ does, but you also ensure
+_white balance_ is locked, so you don't modify the calibrated coefficients by accident.
+
+Using the workaround will trigger some [warnings](#cat-warnings), which you can safely ignore.

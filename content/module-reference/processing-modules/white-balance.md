@@ -94,7 +94,11 @@ Therefore, it remains unchecked by default in those cases.
 : For the technical background, please see
 [setting white balance > the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).
 
-: **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
+: **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since
+_prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been
+removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
+
+: **Note**: the checkbox must remain unticked if using the camera matrix [workaround](color-calibration.md#caveats) with _color calibration_.
 
 finetune
 : Finetune a camera-specific white balance preset. This is only shown if it is available for the camera in question. The direction of adjustment is dependent on the provided presets. If your camera doesn't have white balance presets available, check [this guide](https://github.com/darktable-org/darktable/wiki/White-balance-presets) to see how you can submit your own.
@@ -131,7 +135,12 @@ plugins/darkroom/temperature/button_bar=TRUE
 
 and change `TRUE` to `FALSE`.
 
-# usage warning
+# warning messages
+
+Certain combinations of _white balance_ and _color calibration_ produce warnings. These are documented in the description
+of [_color calibration_](color-calibration.md#cat-warnings).
+
+# a note on rgb coefficients
 
 The only parameters that are used internally by this module's operation are the _rgb channel coefficients_. The _temperature_ and _tint_ sliders are provided as a more user-friendly way to adjust those parameters. The mathematical relationship between the two sets of values is not straightforward. It is possible to set the channel coefficients such that there is no valid equivalent temperature and tint setting (mainly where very high temperature values are calculated from the sliders). Editing white balance using temperature and tint on an image previously edited using channel coefficients may therefore give odd results, at least where high temperature values are involved.
 
