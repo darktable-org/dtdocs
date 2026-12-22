@@ -193,6 +193,7 @@
 
 /* version and language switchers at the bottom of the drawer */
 .dt-nav__switchers {
+    position: relative;
     display: flex;
     flex: none;
     flex-wrap: wrap;
@@ -200,6 +201,19 @@
     padding: 0.25rem 1.25rem;
     border-top: var(--border-thin) solid var(--color-panel-border);
     background-color: var(--color-nav-switchers-bg);
+
+    /* The lists open above the whole bar, not above their own button: whether
+       the buttons share a row or not, a list then fits on the screen. */
+    .dt-switcher {
+        position: static;
+    }
+
+    .dt-switcher__menu {
+        right: auto;
+        left: 1.25rem;
+        /* ends below the header; 100% is the height of the bar */
+        max-height: min(70vh, calc(100vh - var(--header-height) - 100% - 0.125rem));
+    }
 
     .dt-switcher__toggle {
         color: var(--color-nav-switchers-text);

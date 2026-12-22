@@ -34,6 +34,10 @@ export function initSwitchers() {
     // Esc closes the switcher the focus is in, and nothing else (not the
     // chapters drawer that may hold it)
     for (const switcher of document.querySelectorAll('[data-switcher]')) {
+        switcher.addEventListener('focusout', (e) => {
+            const button = switcher.querySelector(':scope > button[aria-expanded="true"]');
+            if (button && e.relatedTarget && !switcher.contains(e.relatedTarget)) setOpen(button, false);
+        });
         switcher.addEventListener('keydown', (e) => {
             const button = switcher.querySelector(':scope > button[aria-expanded="true"]');
             if (e.key !== 'Escape' || !button) return;
