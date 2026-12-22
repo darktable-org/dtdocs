@@ -34,7 +34,7 @@ git pull
 
 ## Building
 
-This site is built with the static site generator [Hugo](https://github.com/gohugoio/hugo) (version 0.158 or newer). The theme bundles its CSS with `css.Build`); the PDF and EPUB builds need the dependency dart-sass.
+This site is built with the static site generator [Hugo](https://github.com/gohugoio/hugo) (version 0.158 or newer). The theme bundles its CSS with `css.Build`; the PDF and EPUB builds need the dependency dart-sass.
 
 You can use a prebuilt binary of the latest version for your system. A detailed guide for installation of the prebuilt binaries is given in the [Hugo installation documentation](https://gohugo.io/installation/).
 
