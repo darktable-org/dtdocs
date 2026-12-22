@@ -108,6 +108,9 @@ adaptation
 : - _XYZ_: This is the least accurate method and is generally not recommended except for testing and debugging purposes.
 : - _none (bypass)_: Disable any adaptation and use the pipeline working RGB space.
 
+: Note: if the _illuminant_ (below) is set to _from the white balance module_ or _as shot in camera_, this dropdown is grayed
+out and CAT16 is used. You must set another illuminant before you can select an adaptation method.  
+
 illuminant
 : The type of illuminant assumed to have lit the scene. Choose from the following:
 
@@ -147,15 +150,39 @@ In all these cases, you **must** enable the _clip negative RGB from gamut_ optio
 
 ## CAT warnings
 
-The chromatic adaptation in this module relies on a number of assumptions about the earlier processing steps in the pipeline in order to work correctly, and it can be easy to inadvertently break those assumptions in subtle ways. To help you to avoid these kinds of mistakes, the _color calibration_ module will show warnings in the following circumstances.
+The chromatic adaptation in this module relies on a number of assumptions about the earlier processing steps in the pipeline in order to work correctly, and it can be easy to inadvertently break those assumptions in subtle ways. To help you to avoid these kinds of mistakes, the _color calibration_ module will show warnings in the following circumstances. All messages provide explanations via tooltips about the root cause and possible solutions; [_setting white balance_](../../overview/workflow/setting-white-balance.md) describes how the modules work together.
 
--   If the _color calibration_ module is set up to perform chromatic adaptation but the _white balance_ module is not set to _camera reference_, warnings will be shown in both modules. These errors can be resolved either by setting the _white balance_ module to _camera reference_ or by disabling chromatic adaptation in the _color calibration_ module. Note that some sensors may require minor corrections within the _white balance_ module in which case these warnings can be ignored.
+-   "white balance module error" / "white balance applied twice"
 
--   If two or more instances of _color calibration_ have been created, each attempting to perform chromatic adaptation, an error will be shown on the second instance. This could be a valid use case (for instance where masks have been set up to apply different white balances to different non-overlapping areas of the image) in which case the warnings can be ignored. For most other cases, chromatic adaptation should be disabled in one of the instances to avoid double-corrections.
+    If the _color calibration_ module is set up to perform chromatic adaptation but the _white balance_ module is not set
+    to provide data scaled with the camera reference (D65) coefficients, warnings will be shown in both modules. These
+    errors can be resolved by ticking the [_prepare data for color calibration_](./white-balance.md#prepare-data-for-color-calibration)
+    checkbox in _white balance_, by setting the _white balance_ module to _camera reference_ mode, or by disabling
+    chromatic adaptation in the _color calibration_ module. Chromatic adaptation may be disabled by turning the module off
+    or by selecting _none (bypass)_ in the [_adaptation_](#adaptation) dropdown.
+    Note that some sensors may require minor [corrections](#caveats) within the _white balance_ module, in which case these warnings can be ignored.
+
+-   "white balance is not prepared for this illuminant" / "not prepared for color calibration's illuminant"
+
+    If the illuminant is set to _from the white balance module_ in _color calibration_, but the required
+    [_prepare data for color calibration_](./white-balance.md#prepare-data-for-color-calibration) is not checked in
+    _white balance_, _color calibration_ falls back to the illuminant derived from camera metadata (normally used
+    for _as shot in camera_). In this case, both modules will display a warning. To fix this, simply tick the checkbox;
+    alternatively, if using the camera matrix [workaround](#caveats), switch to another illuminant. 
+
+-   "double CAT applied" with multiple _color calibration_ instances
+
+    If two or more instances of _color calibration_ have been created, each attempting to perform chromatic adaptation, an error will be shown on the second instance. This could be a valid use case (for instance where masks have been set up to apply different white balances to different non-overlapping areas of the image) in which case the warnings can be ignored. For most other cases, chromatic adaptation should be disabled in one of the instances to avoid double-corrections.
 
     By default, if an instance of the _color calibration_ module is already performing chromatic adaptation, each new instance you create will automatically have its adaptation set to _none (bypass)_ to avoid this "double-correction" error.
 
-The chromatic adaptation modes in _color calibration_ can be disabled by either setting the _adaptation_ to _none (bypass)_ or setting the _illuminant_ to _same as pipeline (D50)_ in the CAT tab.
+-   "white balance missing" in both modules
+
+    If _white balance_ is disabled on a raw image, it is not possible to perform proper chromatic adaptation in _color calibration_.
+    The fix is to enable _white balance_.
+
+The chromatic adaptation modes in _color calibration_ can be disabled by either setting the [_adaptation_](#adaptation)
+to _none (bypass)_ or setting the [_illuminant_](#illuminant) to _same as pipeline (D50)_ in the CAT tab.
 
 These warnings are intended to prevent common and easy mistakes while using the automatic default presets in the module in a typical RAW editing workflow. When using custom presets and some specific workflows, such as editing film scans or JPEGs, these warnings can and should be ignored.
 
@@ -165,7 +192,7 @@ Advanced users can disable module warnings in [preferences > processing > show w
 
 The remainder of this module is a standard channel mixer, allowing you to adjust the output R, G, B, colorfulness, brightness and gray of the module based on the relative strengths of the R, G and B input channels.
 
-Channel mixing is performed in the color space defined by the _adaptation_ control on the [CAT tab](#cat-tab-controls). For all practical purposes, these CAT spaces are particular RGB spaces tied to human physiology and proportional to the light emissions in the scene, but they still behave in the same way as any other RGB space. The use of any of the CAT spaces can make the channel mixer tuning process easier, due to their connection with human physiology, but it is also possible to mix channels in the RGB working space of the pipeline by setting the _adaptation_ to _none (bypass)_. To perform channel mixing in one of the _adaptation_ color spaces without chromatic adaptation, set the _illuminant_ to _same as pipeline (D50)_.
+Channel mixing is performed in the color space defined by the _adaptation_ control on the [CAT tab](#adaptation). For all practical purposes, these CAT spaces are particular RGB spaces tied to human physiology and proportional to the light emissions in the scene, but they still behave in the same way as any other RGB space. The use of any of the CAT spaces can make the channel mixer tuning process easier, due to their connection with human physiology, but it is also possible to mix channels in the RGB working space of the pipeline by setting the _adaptation_ to _none (bypass)_. To perform channel mixing in one of the _adaptation_ color spaces without chromatic adaptation, set the _illuminant_ to _same as pipeline (D50)_.
 
 ---
 

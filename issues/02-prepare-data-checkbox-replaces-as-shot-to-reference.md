@@ -77,8 +77,8 @@ Line numbers at `315a096b`.
 - [x] link the checkbox name to
   `white-balance.md#prepare-data-for-color-calibration` where "from the white
   balance module" is described (`:69`, `:116`; issue 01) and in "CAT
-  warnings" (issue 06). Done at `:69` and `:116`. "CAT warnings" doesn't
-  name the checkbox yet: link it when issue 06 rewrites that section.
+  warnings" (issue 06). Done at `:69` and `:116`. "CAT warnings" linked on
+  2026-12-22 (issue 06), in its first two warning bullets.
 
 ## Status (2026-12-13, `315a096b`)
 

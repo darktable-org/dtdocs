@@ -3,7 +3,7 @@
 ## What changed
 
 The warnings that color calibration sets on itself and on white balance
-(`channelmixerrgb.c:2193-2337`):
+(`_set_trouble_messages()`, `channelmixerrgb.c:2178-2338`):
 
 1. **New pair: "not prepared for color calibration's illuminant"** (white
    balance) and **"white balance is not prepared for this illuminant"** (color
@@ -27,25 +27,49 @@ The warnings that color calibration sets on itself and on white balance
 ## Manual changes
 
 `module-reference/processing-modules/color-calibration.md`, "CAT warnings"
-(:138-152):
-- [ ] **:142**: rewrite the condition (item 2) and the remedies (tick "prepare
+(:148-162, line numbers checked 2026-12-22):
+- [x] **:152**: rewrite the condition (item 2) and the remedies (tick "prepare
   data for color calibration" first). Keep "can be ignored" only for the
-  D65-screen workaround.
-- [ ] add item 1 and item 3.
-- [ ] where the section names "prepare data for color calibration", link it to
-  `./white-balance.md#prepare-data-for-color-calibration` (issue 02).
-- **:148**: still correct, no change.
+  D65-screen workaround. Done on 2026-12-22: condition "not set to provide
+  data scaled with the camera reference (D65) coefficients"; remedies:
+  tick the checkbox (linked), camera reference, or disable chromatic
+  adaptation; "can be ignored" links to "caveats". For the new item 1
+  bullet: with "from the white balance module", the "not prepared" pair
+  appears instead of this one (`channelmixerrgb.c:2203-2231` is checked
+  first).
+- [x] add item 1 and item 3. Done on 2026-12-22: each warning is now a
+  bullet titled with its messages (color calibration's first); item 1
+  falls back to the as-shot illuminant, fix: tick the checkbox, or with the
+  D65-screen workaround choose another illuminant; item 3 only on raws,
+  fix: enable white balance (turning chromatic adaptation off is not
+  offered, although the tooltips still suggest it: tracked in darktable
+  issue #23586). The intro says every message has a tooltip and links to
+  the workflow page. The first bullet now says how to disable chromatic
+  adaptation (module off, or _none (bypass)_).
+- [x] where the section names "prepare data for color calibration", link it to
+  `./white-balance.md#prepare-data-for-color-calibration` (issue 02). Done
+  in the first two bullets on 2026-12-22; item 3's bullet doesn't name the
+  checkbox.
+- [x] **:158** (now after the warning bullets): "can be disabled by either
+  setting the _adaptation_ to _none (bypass)_ or setting the _illuminant_
+  to _same as pipeline (D50)_". With the illuminants "as shot in camera"
+  and "from the white balance module" (the default since 5.8), the
+  _adaptation_ menu is greyed out (`channelmixerrgb.c:4545`; CAT16 is used,
+  `:3460-3461`), so _none (bypass)_ can only be chosen after selecting
+  another illuminant. Already so for "as shot in camera" in 5.6. On
+  2026-12-22 a note under _adaptation_ ("CAT tab controls") explains this,
+  and the sentence links to `#adaptation` and `#illuminant`. The
+  2026-12-13 version of this file had "still correct".
 
 `module-reference/processing-modules/white-balance.md`:
 - [ ] Optional: mention the warnings, as they appear there too.
 
-## Status (2026-12-13)
+## Status (2026-12-22)
 
-Not started. The conditions and texts are unchanged in `dad43d1ae5`. What
-the unticked checkbox does is now explained on the workflow page
-(`setting-white-balance.md`, "when _prepare data for color calibration_ is
-unchecked", `2d3add32`); the CAT tab text links there. Warning 1 can link
-there instead of repeating it.
+Done on 2026-12-22: all four warnings documented, the checkbox linked, the
+greyed-out _adaptation_ menu explained (note under _adaptation_ in "CAT tab
+controls"). Left: the optional mention on the white balance page. Code
+items found on the way (tooltips) are in darktable issue #23586.
 
 ## Questions users asked (thread)
 

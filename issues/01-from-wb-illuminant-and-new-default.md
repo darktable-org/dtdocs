@@ -125,12 +125,14 @@ Left to do:
 - [x] Optional, **`:61`** (`:69` in `315a096b`): say what is used instead, as
   the tooltip does ("it gives the same result as the 'as shot in camera'
   illuminant", `channelmixerrgb.c:2222-2229`).
-- [ ] Optional, **`:108`**: the entry doesn't say that the adaptation dropdown
+- [x] Optional, **`:108`**: the entry doesn't say that the adaptation dropdown
   is grayed out (`channelmixerrgb.c:4544`), nor that every other illuminant
   locks white balance's controls (issue 03). The lock is now covered: the
   entry ends with "Other illuminants usually disable most controls in
-  _white balance_" and a link to the workflow page (`2d3add32`). The grayed-out
-  adaptation dropdown is still not mentioned.
+  _white balance_" and a link to the workflow page. The grayed-out
+  adaptation dropdown: done on 2026-12-22 (issue 06), as a note under the
+  _adaptation_ entry naming both illuminants; the CAT warnings section
+  links there.
 - [x] Optional: option names appear in quotes in the new paragraphs
   (`:49-65`) and in italics in the illuminant list (`:104-108`) and on the
   workflow page.
