@@ -1,0 +1,82 @@
+/* Version and language switchers: a quiet toggle with a caret and the list of links it
+   opens below it (in the chapters drawer: above it). Not where they sit (header.css, nav.css). */
+
+.dt-switcher {
+    position: relative;
+}
+
+.dt-switcher__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: var(--target-size);
+    padding: 0;
+    border: 0;
+    background-color: transparent;
+    color: var(--color-switcher-text);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus,
+    &[aria-expanded="true"] {
+        color: var(--color-switcher-text-hover);
+    }
+}
+
+/* the caret, pointing to where the list opens */
+.dt-switcher__caret {
+    display: inline-flex;
+    font-size: 0.75em;
+}
+
+.dt-switcher--up .dt-switcher__caret {
+    transform: rotate(180deg);
+}
+
+/* shown and hidden by js/switchers.js (the hidden attribute) */
+.dt-switcher__menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: var(--z-switcher-menu);
+    min-width: 10rem;
+    max-height: 70vh;
+    overflow-y: auto;
+    margin-top: 0.125rem;
+    padding: 0.5rem 0;
+    border: var(--border-thin) solid var(--color-switcher-menu-border);
+    border-radius: var(--radius);
+    background-color: var(--color-switcher-menu-bg);
+}
+
+/* aligned to the right edge of the toggle */
+.dt-switcher__menu--end {
+    right: 0;
+    left: auto;
+}
+
+.dt-switcher--up .dt-switcher__menu {
+    top: auto;
+    bottom: 100%;
+    margin: 0 0 0.125rem;
+}
+
+.dt-switcher__item {
+    display: block;
+    padding: 0.25rem 1.5rem;
+    color: var(--color-switcher-menu-text);
+    white-space: nowrap;
+
+    &:hover,
+    &:focus,
+    &[aria-current] {
+        background-color: var(--color-switcher-item-hover-bg);
+        text-decoration: none;
+    }
+
+    /* the background alone is too faint, and contrast themes drop it */
+    &[aria-current] {
+        font-weight: 600;
+    }
+}

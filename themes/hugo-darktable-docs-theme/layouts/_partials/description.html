@@ -1,0 +1,14 @@
+{{- /* Short description of a page for search engines and link previews
+       (head-meta.html, opengraph.html): the front matter's description, else
+       the beginning of the page text without the collapsed "technical
+       information" box, else the home page's text. Returns a string, empty
+       where neither has any text (an untranslated home page). */ -}}
+{{- $description := .Description -}}
+{{- if not $description -}}
+  {{- $description = .Content | replaceRE `(?s)<details.*?</details>` "" | plainify | htmlUnescape -}}
+{{- end -}}
+{{- if not (strings.TrimSpace $description) -}}
+  {{- $description = site.Home.Summary | plainify | htmlUnescape -}}
+{{- end -}}
+{{- $description = replaceRE `\s+` " " $description | strings.TrimSpace | truncate 160 -}}
+{{- return $description -}}

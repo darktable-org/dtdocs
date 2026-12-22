@@ -1,0 +1,49 @@
+/* Code in the content: inline code chips and code blocks.
+   Not the colors inside highlighted blocks (syntax.css), nor the "Ctrl K" hint (search.css). */
+
+pre,
+code,
+kbd {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
+/* inline code: a light grey chip */
+code {
+    padding: 0.1em 0.35em;
+    border: var(--border-thin) solid var(--color-code-border);
+    border-radius: var(--radius-small);
+    background-color: var(--color-code-bg);
+    color: var(--color-code);
+    /* long options and paths may wrap instead of widening the page;
+       every piece of a wrapped chip keeps its own border and padding */
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+/* inside a link the chip takes the color of the link */
+a > code {
+    color: inherit;
+}
+
+pre {
+    display: block;
+    overflow: auto;
+    margin: 0 0 1rem 1.25rem;
+    padding: 0.75rem 1rem;
+    border: var(--border-thin) solid var(--color-code-border);
+    border-radius: var(--radius);
+    background-color: var(--color-code-bg);
+    color: var(--color-code);
+
+    /* a code block is one box, not a chip per line */
+    code {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background-color: transparent;
+        font-size: inherit;
+        overflow-wrap: normal;
+    }
+}

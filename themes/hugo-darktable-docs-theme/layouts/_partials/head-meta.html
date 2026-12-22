@@ -1,0 +1,11 @@
+{{- /* The <head> meta tags: charset, title, description, viewport and the RSS link. */ -}}
+<meta charset="utf-8">
+{{- /* the home page's own title would only repeat the manual's title */}}
+<title>{{ site.Title }}{{ if not .IsHome }}{{ with .Title }} - {{ . }}{{ end }}{{ end }}</title>
+{{- with partial "description.html" . }}
+<meta name="description" content="{{ . }}">
+{{- end }}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{ with .OutputFormats.Get "rss" -}}
+<link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" href="{{ .RelPermalink | safeURL }}" title="{{ site.Title }}">
+{{ end -}}

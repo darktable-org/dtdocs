@@ -1,0 +1,14 @@
+{{- /* Section page: breadcrumbs, title, table of contents and the list of its pages. */ -}}
+{{ define "main" }}
+{{ partial "breadcrumbs.html" . }}
+<section>
+  <h1 class="dt-content__title">{{ .Title | markdownify }}</h1>
+  {{ partial "toc-inline.html" . }}
+  <ul>
+    {{- range .Pages }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a></li>
+    {{- end }}
+  </ul>
+</section>
+{{ partial "prev-next.html" . }}
+{{ end }}

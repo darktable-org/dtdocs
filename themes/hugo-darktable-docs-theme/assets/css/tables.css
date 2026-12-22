@@ -1,0 +1,49 @@
+/* Tables in the content, wrapped in .dt-table by render-table.html.
+   Not the layout of the page (layout.css). */
+
+/* The wrapper scrolls sideways when the table is wider than the text column;
+   the page itself does not. */
+.dt-table {
+    overflow-x: auto;
+    margin: 1rem 0 1.5rem;
+}
+
+.dt-table > table {
+    width: 100%;
+}
+
+/* Cells are top-aligned. Tighter than the body's line height, so cells with
+   wrapping text or inline code stay compact. An inline text-align from the
+   markdown (:---:) wins over the default left. */
+.dt-table th,
+.dt-table td {
+    vertical-align: top;
+    text-align: left;
+    line-height: 1.45;
+}
+
+/* a 2px line above and below frames the header as a band; the thinner rules
+   between the rows carry less weight, so the rows read as the content */
+.dt-table th {
+    padding: 0.5rem 0.75rem;
+    border-top: var(--border-thick) solid var(--color-table-rule);
+    border-bottom: var(--border-thick) solid var(--color-table-rule);
+    vertical-align: bottom;
+    font-weight: 600;
+}
+
+.dt-table td {
+    padding: 0.625rem 0.75rem;
+    border-bottom: var(--border-thin) solid var(--color-table-rule);
+}
+
+/* the first column lines up with the text */
+.dt-table th:first-child,
+.dt-table td:first-child {
+    padding-left: 0;
+}
+
+/* the table ends with the same 2px line as the header band */
+.dt-table tbody tr:last-child td {
+    border-bottom: var(--border-thick) solid var(--color-table-rule);
+}

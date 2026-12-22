@@ -1,0 +1,27 @@
+{{- /* Links to the previous and the next page, in the order of the chapters. */ -}}
+{{- $pages := partialCached "chapter-pages.html" site.Home site.Language.Lang -}}
+{{- $prev := false -}}
+{{- $next := false -}}
+{{- range $i, $page := $pages -}}
+  {{- if eq $page $ -}}
+    {{- if gt $i 0 }}{{ $prev = index $pages (sub $i 1) }}{{ end -}}
+    {{- if lt (add $i 1) (len $pages) }}{{ $next = index $pages (add $i 1) }}{{ end -}}
+  {{- end -}}
+{{- end }}
+{{- /* pages outside the chapters (tags, categories) have neither */ -}}
+{{- if or $prev $next }}
+<nav class="dt-prev-next" aria-label="{{ i18n "page-navigation" }}">
+  {{- with $prev }}
+  <a href="{{ .RelPermalink }}" class="dt-prev-next__link">
+    <span class="dt-prev-next__label">{{ i18n "previous" }}</span>
+    <span class="dt-prev-next__title">{{ .Title | markdownify }}</span>
+  </a>
+  {{- end }}
+  {{- with $next }}
+  <a href="{{ .RelPermalink }}" class="dt-prev-next__link dt-prev-next__link--next">
+    <span class="dt-prev-next__label">{{ i18n "next" }}</span>
+    <span class="dt-prev-next__title">{{ .Title | markdownify }}</span>
+  </a>
+  {{- end }}
+</nav>
+{{- end }}

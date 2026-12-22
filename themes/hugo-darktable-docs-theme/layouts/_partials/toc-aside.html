@@ -1,0 +1,11 @@
+{{- /* Table of contents in the right-hand column of wide screens. */ -}}
+{{- if partial "has-toc.html" . }}
+{{- $tocLabel := i18n "table-of-contents" }}
+<nav aria-label="{{ $tocLabel }}" data-toc>
+  {{- /* the title leads back to the top of the page */}}
+  <a class="dt-toc__title" href="#" data-toc-top title="{{ i18n "back-to-top" }}" aria-label="{{ $tocLabel }}, {{ i18n "back-to-top" }}">{{ $tocLabel }}</a>
+  {{- /* Hugo wraps the list in a <nav> of its own. This <nav> takes its place,
+         so that the title is part of the navigation too. */}}
+  {{ .TableOfContents | strings.TrimSpace | replaceRE `^<nav id="TableOfContents">|</nav>$` "" | safeHTML }}
+</nav>
+{{- end }}

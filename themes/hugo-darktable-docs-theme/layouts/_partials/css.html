@@ -1,0 +1,9 @@
+{{- /* The theme's stylesheet: assets/css/main.css and the files it imports, bundled into one file. */ -}}
+{{- $opts := dict
+  "targetPath" "css/style.css"
+  "target" (slice "chrome102" "firefox112" "safari15.5")
+  "minify" (not hugo.IsDevelopment)
+-}}
+{{- with resources.Get "css/main.css" | css.Build $opts | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous">
+{{- end }}

@@ -38,6 +38,9 @@ languages:
     title: manual do usuário darktable 5.6
     label: Português
     weight: 10
+    # "pt_br" is no valid language tag: without a locale Hugo finds no
+    # translation file (i18n/) for this language
+    locale: pt-BR
   uk:
     title: darktable 5.6 user manual
     label: Ukrainian
@@ -50,7 +53,9 @@ theme:
   - hugo-darktable-docs-theme
 markup:
   highlight:
-    style: algol_nu
+    # CSS classes instead of inline colors: the theme colors highlighted code
+    # with its own tokens (assets/css/syntax.css)
+    noClasses: false
   tableOfContents:
     endLevel: 3
     ordered: false
@@ -62,8 +67,6 @@ outputs:
     - JSON
 module:
   mounts:
-    - source: ./themes//hugo-darktable-docs-theme/assets/node_modules/fork-awesome/fonts
-      target: static/fonts
     - source: static/darktable.svg
       target: assets/images/darktable.svg
 params:
