@@ -1,0 +1,10 @@
+{{- /* The other languages this page is translated into, at the end of the text (home.html, single.html). */ -}}
+{{- if .IsTranslated }}
+<h2 class="dt-translations__title">{{ i18n "translations" }}</h2>
+<ul class="dt-translations">
+  {{- range sort .Translations ".Language.Label" }}
+  {{- $lang := partial "language-tag.html" .Language }}
+  <li><a href="{{ .RelPermalink }}" hreflang="{{ $lang }}" lang="{{ $lang }}">{{ .Language.Label }}: {{ .Title | markdownify }}</a></li>
+  {{- end }}
+</ul>
+{{- end }}

@@ -1,0 +1,133 @@
+/* Search: the field with its "Ctrl K" hint and the results panel below it (js/search.js).
+   Not the slot in the header that holds the form on wide screens (header.css). */
+
+.dt-search {
+    position: relative;
+    width: 100%;
+}
+
+/* small screens: js/search.js puts the form at the top of the chapters drawer */
+.dt-nav .dt-search {
+    flex: none;
+    padding: 0.75rem;
+    background-color: var(--color-header-bg);
+}
+
+.dt-search__input {
+    display: block;
+    width: 100%;
+    height: var(--target-size);
+    padding: 0.375rem 0.75rem;
+    border: 0;
+    border-radius: var(--radius);
+    background-color: var(--color-search-bg);
+    color: var(--color-search-text);
+    line-height: 1.5;
+    appearance: none;
+
+    &::placeholder {
+        color: var(--color-search-placeholder);
+    }
+
+    &:focus {
+        outline: var(--border-thick) solid var(--color-search-ring);
+    }
+}
+
+/* keyboard shortcut, shown on wide screens while the field is empty and not focused */
+.dt-search__hint {
+    display: none;
+    position: absolute;
+    top: 50%;
+    right: 0.625rem;
+    transform: translateY(-50%);
+    padding: 0.05rem 0.4rem;
+    border: var(--border-thin) solid var(--color-search-hint-border);
+    border-radius: var(--radius-small);
+    color: var(--color-search-placeholder);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    pointer-events: none;
+}
+
+@media (min-width: 992px) {
+    .dt-search__hint {
+        display: block;
+    }
+}
+
+.dt-search__input:focus ~ .dt-search__hint,
+.dt-search__input:not(:placeholder-shown) ~ .dt-search__hint {
+    display: none;
+}
+
+/* the results: a panel right below the field, as wide as the field on small screens */
+.dt-search__results {
+    position: absolute;
+    top: 100%;
+    right: 0.5rem;
+    left: 0.5rem;
+    z-index: var(--z-search-results);
+    max-height: calc(100vh - var(--header-height) - var(--target-size) - 2rem);
+    overflow-y: auto;
+    border: var(--border-thin) solid var(--color-results-border);
+    border-radius: var(--radius);
+    background-color: var(--color-results-bg);
+    box-shadow: var(--shadow-popup);
+
+    mark {
+        padding: 0;
+        border-bottom: var(--border-thick) solid var(--color-mark-underline);
+        background-color: var(--color-mark-bg);
+        color: inherit;
+    }
+}
+
+@media (min-width: 768px) {
+    .dt-search__results {
+        top: calc(100% + 0.5rem);
+        right: 0;
+        left: auto;
+        width: 30rem;
+        max-width: calc(100vw - 3rem);
+        max-height: calc(100vh - var(--header-height) - 1.5rem);
+    }
+}
+
+.dt-search__result {
+    display: block;
+    padding: 0.5rem 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.4rem;
+
+    & + & {
+        border-top: var(--border-thin) solid var(--color-results-divider);
+    }
+
+    &:hover,
+    &:focus {
+        background-color: var(--color-result-hover-bg);
+        color: var(--color-text-strong);
+        text-decoration: none;
+    }
+
+    /* chosen with the arrow keys */
+    &[aria-selected="true"] {
+        background-color: var(--color-result-selected-bg);
+        outline: var(--border-thick) solid;
+        outline-offset: calc(-1 * var(--border-thick));
+    }
+}
+
+.dt-search__result-title {
+    display: block;
+    margin-bottom: 0.25rem;
+}
+
+/* Windows' contrast themes (forced colors) drop all backgrounds: the field
+   gets a border instead */
+@media (forced-colors: active) {
+    .dt-search__input {
+        border: var(--border-thin) solid;
+    }
+}

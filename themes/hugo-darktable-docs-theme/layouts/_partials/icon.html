@@ -1,0 +1,9 @@
+{{- /* Inline SVG icon from assets/icons. Context: the icon's file name without ".svg".
+       The files are unchanged from Bootstrap Icons; their class is swapped for "dt-icon",
+       and they are hidden from screen readers, because every icon sits next to a text
+       or inside a button with an aria-label. */ -}}
+{{- with resources.Get (printf "icons/%s.svg" .) -}}
+  {{- replace .Content (printf `class="bi bi-%s"` $) `class="dt-icon" aria-hidden="true"` | safeHTML -}}
+{{- else -}}
+  {{- errorf "icon.html: no icon %q in assets/icons" . -}}
+{{- end -}}

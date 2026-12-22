@@ -1,0 +1,80 @@
+{{- /* Page header: skip link, logo and title, version and language switchers, search field, chapters button and the spectrum bar. */ -}}
+<header class="dt-header">
+  {{- /* The skip link lives inside the sticky header rather than before it.
+         At the top of <body> it sat off-screen once the page was scrolled,
+         and Firefox anchored the text selection started by a mousedown on
+         empty header space to it, autoscrolling the page up while the
+         button was held. Inside the header it is always in view. */}}
+  <a class="dt-skip-link visually-hidden-focusable" href="#dt-main">{{ i18n "skip-to-content" }}</a>
+  <div class="dt-header__inner">
+    {{- /* the start page of this language, not the root of the version, which
+           only redirects to the English one */}}
+    <a class="dt-header__brand" href="{{ site.Home.RelPermalink }}" rel="home" title="{{ site.Title }}">
+      {{ with resources.Get "images/darktable.svg" }}
+        <img src="{{ .RelPermalink }}" alt="" width="32" height="32" />
+      {{ end }}
+      <span>{{ site.Title }}</span>
+    </a>
+
+    <div class="dt-header__switcher dt-header__switcher--version">
+      {{ partial "switcher-version.html" (dict "Page" .) }}
+    </div>
+
+    <div class="dt-header__spacer"></div>
+
+    <div class="dt-header__switcher">
+      {{ partial "switcher-language.html" (dict "Page" .) }}
+    </div>
+
+    {{- /* The search field. On small screens js/search.js moves this form to the top
+           of the chapters drawer, so there is only ever one search input. The
+           index is the start page's JSON output (layouts/home.json); its address
+           is root-relative like that of every other file, so the search also
+           works on a host other than the one in baseURL. */}}
+    <div class="dt-header__search" data-search-slot>
+      <form class="dt-search" role="search" data-search data-index-url="{{ (site.Home.OutputFormats.Get "json").RelPermalink }}">
+        <input
+          id="dt-search-input"
+          class="dt-search__input"
+          data-search-input
+          type="search"
+          role="combobox"
+          placeholder="{{ i18n "search" }}"
+          autocomplete="off"
+          aria-label="{{ i18n "search" }}"
+          aria-autocomplete="list"
+          aria-controls="dt-search-results"
+          aria-expanded="false"
+        />
+        <kbd class="dt-search__hint" aria-hidden="true" data-search-hint>Ctrl K</kbd>
+        {{- /* results open right below the search field */ -}}
+        <div id="dt-search-results" class="dt-search__results" role="listbox" tabindex="-1" data-search-results hidden aria-label="{{ i18n "search-results-label" }}"></div>
+        {{- /* announces the number of results; %d is replaced by the count */}}
+        <div
+          class="visually-hidden"
+          data-search-status
+          role="status"
+          data-results="{{ i18n "search-results-count" }}"
+          data-no-results="{{ i18n "search-no-results" }}"
+        ></div>
+      </form>
+    </div>
+
+    {{- /* Chapters button, on the right on small screens (hidden from md up).
+           The 404 page has no chapters (404.html), so it has no button either. */ -}}
+    {{- if ne .Kind "404" }}
+    <button
+      class="dt-header__menu-button"
+      type="button"
+      data-menu-button
+      aria-controls="dt-chapters"
+      aria-expanded="false"
+      aria-label="{{ i18n "chapters" }}"
+    >
+      {{ partial "icon.html" "list" }}
+    </button>
+    {{- end }}
+  </div>
+  {{- /* The six colors of the darktable logo */ -}}
+  <div class="dt-spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</header>

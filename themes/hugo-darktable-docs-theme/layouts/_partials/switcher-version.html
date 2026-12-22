@@ -1,0 +1,24 @@
+{{- /* Version switcher: this page in the other versions of the manual.
+       Context: (dict "Page" . "InDrawer" bool) */ -}}
+{{- $page := .Page -}}
+{{- /* path of the baseURL this build was run with, e.g. "/usermanual/5.6/" */ -}}
+{{- $basePath := (urls.Parse site.BaseURL).Path -}}
+{{- /* the version itself, e.g. "5.6" */ -}}
+{{- $current := strings.TrimSuffix "/" (strings.TrimPrefix "/usermanual/" $basePath) -}}
+{{- /* the page's path inside the manual, the same in every version */ -}}
+{{- $path := strings.TrimPrefix $basePath $page.RelPermalink -}}
+
+{{- $items := slice -}}
+{{- range hugo.Data.versions -}}
+  {{- $items = $items | append (dict "URL" (printf "/usermanual/%s/%s" .path $path) "Text" .label "Current" (eq .path $current)) -}}
+{{- end -}}
+
+{{- $version := $current -}}
+{{- if eq $current "development" }}{{ $version = i18n "development" }}{{ end -}}
+
+{{- partial "switcher.html" (dict
+  "ID" (cond .InDrawer "dt-version-menu-drawer" "dt-version-menu")
+  "Label" (printf "%s: %s" (i18n "version") $version)
+  "Items" $items
+  "Up" .InDrawer
+) -}}

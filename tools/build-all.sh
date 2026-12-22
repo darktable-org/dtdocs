@@ -33,13 +33,6 @@ run_part() {
    return $status
 }
 
-#install theme assets (bootstrap, jquery, ...) exactly as pinned in package-lock.json
-install_assets() {
-   (cd themes/hugo-darktable-docs-theme/assets && npm ci --ignore-scripts --no-audit --no-fund)
-}
-
-run_part "Install theme assets" install_assets
-
 run_part "Generate translated files" ./tools/generate-translations.sh --no-update
 
 run_part "Build HTML" ./tools/build-html.sh "$base_url"

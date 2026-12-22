@@ -1,0 +1,24 @@
+{{- /* Images in the content, with a link to the full-size file around them.
+       Anything after a "#" in the path becomes a class, e.g. foo.png#w50
+       (assets/css/content.css). The marker "nolink" (foo.png#w50#nolink)
+       leaves out the link, for logos and other decorative images.
+       The image files live next to the English page; translations use them from there. */ -}}
+{{- $parts := split (path.Base .Destination) "#" -}}
+{{- $classes := after 1 $parts -}}
+{{- $noLink := in $classes "nolink" -}}
+{{- $classes = complement (slice "nolink") $classes -}}
+{{- $isRemote := false -}}
+{{- $parsed := try (urls.Parse .Destination) -}}
+{{- if $parsed.Err -}}
+  {{- warnf "%s: the image %q has no valid address" .Page.RelPermalink .Destination -}}
+{{- else -}}
+  {{- $isRemote = in (slice "http" "https") $parsed.Value.Scheme -}}
+{{- end -}}
+{{- if $isRemote }}
+<img src="{{ .Destination | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} />
+{{- else -}}
+  {{- $src := printf "%s%s" (partial "default-language-page.html" .Page).RelPermalink (index $parts 0) }}
+{{ if not $noLink }}<a href="{{ $src | safeURL }}" target="_blank" data-new-tab="{{ i18n "opens-in-new-tab" }}">{{ end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"{{ with $classes }} class="{{ delimit . " " }}"{{ end }}{{ with .Title }} title="{{ . }}"{{ end }} />
+{{- if not $noLink }}</a>{{ end }}
+{{ end -}}

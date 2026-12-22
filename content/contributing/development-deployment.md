@@ -12,7 +12,7 @@ The full set of outputs (HTML site, EPUB, and per-language PDFs) is built by `./
 
 This generates the translated content from the PO files, then builds the HTML site, the EPUB, and one PDF per enabled language. Outputs are written under `public/`, with PDFs at `public/<lang>/darktable_user_manual.pdf`.
 
-Requirements: `Hugo`, `dart-sass`, `npm`, `weasyprint`, and `po4a` for the translation step. 
+Requirements: `Hugo`, `dart-sass` (for the PDF and EPUB), `weasyprint`, and `po4a` for the translation step.
 
  
 ## GitHub Pages deployment (for development)
@@ -64,4 +64,4 @@ Between 4.8 and 5.6 no snapshots are available because versioning of the manual 
 
 ## Theme
 
-The theme is based on bootstrap 4 and heavily modified. The master branch is the source of truth for the theme. Changes are pushed to master first, then transferred to the deployed release-branches via `git cherry-pick -x`.
+The theme is written in plain CSS and JavaScript and as opposed to the previous theme, has no other dependencies. Its structure and conventions are described in the [theme's README](https://github.com/darktable-org/dtdocs/blob/master/themes/hugo-darktable-docs-theme/README.md). The master branch is the source of truth for the theme. Changes are pushed to master first, then transferred to the deployed release-branches via `git cherry-pick -x`.

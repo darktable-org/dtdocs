@@ -1,0 +1,11 @@
+{{- /* The theme's JavaScript: assets/js/main.js and the modules it imports
+       (lunr included), bundled into one file and loaded after the page is parsed. */ -}}
+{{- $opts := dict
+  "targetPath" "js/bundle.js"
+  "target" "es2020"
+  "format" "iife"
+  "minify" (not hugo.IsDevelopment)
+-}}
+{{- with resources.Get "js/main.js" | js.Build $opts | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" crossorigin="anonymous" defer></script>
+{{- end }}
