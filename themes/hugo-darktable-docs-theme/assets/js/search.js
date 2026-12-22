@@ -7,6 +7,10 @@
 import lunr from './vendor/lunr.js';
 import { isMenuOpen, setMenu, smallScreen } from './menu.js';
 
+// lunr's own trimmer drops every letter outside ASCII at the ends of a word
+const trimmer = (token) => token.update((s) => s.replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, ''));
+lunr.Pipeline.registerFunction(trimmer, 'unicodeTrimmer');
+
 const RESULT_LIMIT = 20;
 const EXCERPT_LENGTH = 160;
 
@@ -32,6 +36,8 @@ async function loadIndex() {
 
     index = lunr(function () {
         this.pipeline.remove(lunr.stemmer);
+        this.pipeline.before(lunr.trimmer, trimmer);
+        this.pipeline.remove(lunr.trimmer);
         this.searchPipeline.remove(lunr.stemmer);
         // the fields and how much a match in each counts
         this.field('title', { boost: 5 });
@@ -40,12 +46,14 @@ async function loadIndex() {
         this.ref('href');
         for (const page of data) this.add(page);
     });
-    // show the results for a term typed while the index was loading
-    showResults();
+    // show the results for a term typed while the index was loading, unless the
+    // focus has moved on: the results would cover what it is on now
+    if (document.activeElement === input) showResults();
 }
 
 function search(text) {
     const terms = lunr.tokenizer(text);
+    if (!terms.length) return [];
     const found = index.query((query) => {
         for (const term of terms) {
             // an exact match counts most
@@ -99,6 +107,7 @@ function resultLink(result, i) {
     link.className = 'dt-search__result';
     link.id = `dt-search-result-${i}`;
     link.href = page.href;
+    link.tabIndex = -1;   // chosen with the arrow keys, not with Tab
     link.setAttribute('role', 'option');
     link.setAttribute('aria-selected', 'false');
 
@@ -211,6 +220,9 @@ export function initSearch() {
     });
     input.addEventListener('input', showResults);
     input.addEventListener('keydown', onKeydown);
+    form.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && !form.contains(e.relatedTarget)) closeResults();
+    });
     form.addEventListener('submit', (e) => e.preventDefault());
 
     document.addEventListener('keydown', (e) => {

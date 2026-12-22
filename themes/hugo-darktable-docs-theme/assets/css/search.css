@@ -68,7 +68,7 @@
     right: 0.5rem;
     left: 0.5rem;
     z-index: var(--z-search-results);
-    max-height: calc(100vh - var(--header-height) - 1.5rem);
+    max-height: calc(100vh - var(--header-height) - var(--target-size) - 2rem);
     overflow-y: auto;
     border: var(--border-thin) solid var(--color-results-border);
     border-radius: var(--radius);
@@ -90,6 +90,7 @@
         left: auto;
         width: 30rem;
         max-width: calc(100vw - 3rem);
+        max-height: calc(100vh - var(--header-height) - 1.5rem);
     }
 }
 
@@ -113,6 +114,8 @@
     /* chosen with the arrow keys */
     &[aria-selected="true"] {
         background-color: var(--color-result-selected-bg);
+        outline: var(--border-thick) solid;
+        outline-offset: calc(-1 * var(--border-thick));
     }
 }
 
@@ -122,14 +125,9 @@
 }
 
 /* Windows' contrast themes (forced colors) drop all backgrounds: the field
-   gets a border instead, the result chosen with the arrow keys an outline */
+   gets a border instead */
 @media (forced-colors: active) {
     .dt-search__input {
         border: var(--border-thin) solid;
-    }
-
-    .dt-search__result[aria-selected="true"] {
-        outline: var(--border-thick) solid;
-        outline-offset: calc(-1 * var(--border-thick));
     }
 }

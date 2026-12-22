@@ -1,6 +1,6 @@
 {{- /* Search index (index.json) of one language, loaded by assets/js/search.js. */ -}}
 {{- $index := slice -}}
 {{- range site.RegularPages -}}
-  {{- $index = $index | append (dict "title" .Title "tags" .Params.tags "content" .Plain "href" .RelPermalink) -}}
+  {{- $index = $index | append (dict "title" .Title "tags" .Params.tags "content" (.Plain | htmlUnescape) "href" .RelPermalink) -}}
 {{- end -}}
 {{- $index | jsonify -}}
