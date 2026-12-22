@@ -36,7 +36,7 @@ git pull
 
 ## Building
 
-This site is built with the static site generator [Hugo](https://github.com/gohugoio/hugo). The website needs version 0.158 or newer; the PDF and EPUB builds compile Sass and need a current Hugo version together with the dependency dart-sass.
+This site is built with the static site generator [Hugo](https://github.com/gohugoio/hugo) (version 0.158 or newer).
 
 You can use a prebuilt binary of the latest version for your system. A detailed guide for installation of the prebuilt binaries is given in the [Hugo installation documentation](https://gohugo.io/installation/).
 
