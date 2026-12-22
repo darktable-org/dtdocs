@@ -1,21 +1,25 @@
-{{- /* Chapters: the tree of all sections and pages, with the branch of the current page open. */ -}}
+{{- /* Chapters: the tree of all sections and pages, with the branch of the current page open.
+       Every page shows the whole tree, so the pages of each section are worked
+       out once per section (partialCached) rather than once per page. */ -}}
 {{- template "nav-children" (dict "Section" site.Home "CurrentPage" . "Top" true) -}}
 
 {{- define "nav-children" -}}{{- /* (dict "Section" .Section "CurrentPage" .CurrentPage "Top" bool) */ -}}
 <ul>
-  {{- range partial "chapter-children.html" .Section -}}
+  {{- range partialCached "chapter-children.html" .Section .Section -}}
   {{- /* a top-level section hands its color down to its label, line and marker */ -}}
   {{- $color := "" -}}
   {{- if $.Top -}}
     {{- with index (partialCached "section-colors.html" . .Lang) .Section }}{{ $color = .color }}{{ end -}}
   {{- end -}}
-  {{- if .IsSection }}
+  {{- /* a section of a partly translated language may have no pages of its own:
+         then it is listed like a page, without a button that opens nothing */ -}}
+  {{- if and .IsSection (partialCached "chapter-children.html" . .) }}
   {{- /* The branch that leads to the current page is rendered open; all other
          sections start closed. The button toggles the class "is-open" (js/nav.js). */ -}}
   {{- $inTrail := or (eq . $.CurrentPage) (.IsAncestor $.CurrentPage) }}
   <li class="dt-nav__section{{ if $inTrail }} is-in-trail is-open{{ end }}"{{ with $color }} style="{{ printf "--color-nav-section: %s;" . | safeCSS }}"{{ end }}>
     {{ template "nav-link" (dict "Page" . "CurrentPage" $.CurrentPage "Top" $.Top) }}
-    <button type="button" class="dt-nav__toggle" data-nav-toggle aria-expanded="{{ if $inTrail }}true{{ else }}false{{ end }}" aria-label="{{ i18n "toggle-section" }}">
+    <button type="button" class="dt-nav__toggle" data-nav-toggle aria-expanded="{{ if $inTrail }}true{{ else }}false{{ end }}" aria-label="{{ i18n "toggle-section" }}: {{ .Title | plainify }}">
       {{ partial "icon.html" "chevron-right" }}
     </button>
     {{ template "nav-children" (dict "Section" . "CurrentPage" $.CurrentPage "Top" false) }}
