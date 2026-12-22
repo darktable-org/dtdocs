@@ -5,7 +5,9 @@
 {{- range partial "chapter-children.html" . -}}
   {{- $pages = $pages | append . -}}
   {{- if .IsSection -}}
-    {{- $pages = $pages | append (partial "chapter-pages.html" .) -}}
+    {{- range partial "chapter-pages.html" . -}}
+      {{- $pages = $pages | append . -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return $pages -}}
