@@ -32,7 +32,7 @@ selective copy (`Ctrl+shift+c`)
 
 : If more than one image is selected, the history stack is taken from the image that was selected first.
 
-paste (`Ctrl+v)`
+paste (`Ctrl+v`)
 : Paste all items of a copied history stack onto all selected images, preserving the existing history stack by appending the edits. If _selective copy_ was used to copy selected modules, only those modules are pasted. 
 
 : Pasting is always performed from the current state of the source image. If you change modules in the source image after copying and then paste, the  changed (most recent) settings will be pasted.
