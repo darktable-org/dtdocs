@@ -31,7 +31,7 @@ that day's work, and their line numbers as approximate (search for the
 quoted text). Notes from 2026-12-19 on give a date and the line numbers on
 that date. Hashes on dtdocs master and darktable master stay valid.
 
-## What's next (handoff, 2026-12-20)
+## What's next (handoff, 2026-12-22)
 
 Recommended order: first the text that is now wrong, then the missing
 explanations.
@@ -39,19 +39,20 @@ explanations.
 Done on 2026-12-20: issue 04's corrections (preferences > processing,
 color calibration's "This technical white balancing", batch editing, the
 "creative" sentences, `process.md:30`); only its optional pointers are
-left (item 9). Settled the same day: color calibration's first use case
+left (item 8). Settled the same day: color calibration's first use case
 (`:39`) stays as it is.
 
-1. **08, copy/paste**: `copy-paste.md` was done on 2026-12-21; left:
-   white balance's "usage warning" (`white-balance.md:134-136`).
-2. **06, CAT warnings**: the condition and remedies in color calibration's
+Done on 2026-12-21 and 2026-12-22: issue 08 (and with it 11), the copy and
+paste page and white balance's "usage warning".
+
+1. **06, CAT warnings**: the condition and remedies in color calibration's
    "CAT warnings" describe the old rule; warnings 1 and 3 are missing. Issue
    02's link from that section waits for this.
-3. **07, D65-screen workaround**: the "caveats" steps now produce a preset
+2. **07, D65-screen workaround**: the "caveats" steps now produce a preset
    that silently does nothing. The main fix (unlock, untick, color
    calibration illuminant) needs no test; the optional auto-applied color
    calibration preset does: test it in darktable before documenting it.
-4. **13, workflow page**: section 2 (setting the white balance in color
+3. **13, workflow page**: section 2 (setting the white balance in color
    calibration instead: the lock, light far from daylight, the D65-screen
    workaround) and section 5 (other cases: display-referred and "none",
    non-raw images, monochrome raws); a link from `input-color-profile.md`.
@@ -59,14 +60,14 @@ left (item 9). Settled the same day: color calibration's first use case
    practical sections ("for the impatient", "creative" white balance)
    before "technical details", while mixed light sits inside it
    ("finalizing white balance"): decide where section 2 goes.
-5. **03**: the white balance page doesn't say what stays available while
+4. **03**: the white balance page doesn't say what stays available while
    its controls are locked.
-6. **09**: limits of temperature/tint (recommended, not required). The
+5. **09**: limits of temperature/tint (recommended, not required). The
    issue file lists the Ansel article on white balance as background.
-7. **10**: the mired step, one sentence per module if at all.
-8. **12**: needs a decision (document the limitation, or wait for a code
+6. **10**: the mired step, one sentence per module if at all.
+7. **12**: needs a decision (document the limitation, or wait for a code
    change). Low priority.
-9. Optional points left in 01, 02, 04 (pointers from highlight
+8. Optional points left in 01, 02, 04 (pointers from highlight
    reconstruction and demosaic), 05 and 13 (a link to the workflow page
    after "Having correct neutrals helps", `color-calibration.md:57`).
 
@@ -151,6 +152,13 @@ On 2026-12-21:
   selective paste explains how plain and selective copy/paste combine.
   Build and link check of the page: no problems.
 
+On 2026-12-22:
+- white balance's "usage warning" (08): camera presets are copied as
+  multipliers like user-modified settings; "as shot" and "camera
+  reference" are safe between cameras, coefficients between non-raw
+  images with the same color space; a link to the copy-paste section.
+  Build and link check of the page: no problems.
+
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
 included, in the white balance, color calibration, setting white balance,
 process, preferences > processing, batch editing and highlight
@@ -209,15 +217,16 @@ includes white balance) were merged into darktable; both are now under
 - [ ] [07 D65-screen workaround ("caveats")](07-d65-screen-workaround.md)
   color calibration page, "caveats". Not started; the color calibration
   preset step is still untested.
-- [ ] [08 Copy/paste, styles and presets of white balance](08-copy-paste-styles-presets.md)
+- [x] [08 Copy/paste, styles and presets of white balance](08-copy-paste-styles-presets.md)
   rewritten on 2026-12-13 for PR #23298: plain paste now includes white
   balance between raws of one camera model and between non-raw images.
-  `copy-paste.md` done on 2026-12-21; white balance's "usage warning" left.
+  `copy-paste.md` done on 2026-12-21, white balance's "usage warning" on
+  2026-12-22.
 - [ ] [10 Temperature sliders step in mired](10-conditional-temperature-mired-step.md)
   merged (PR #23237). One sentence per module, if at all.
-- [ ] [11 Plain paste includes white balance between images of the same camera](11-conditional-plain-paste-same-camera.md)
-  merged (PR #23298). The manual changes are in issue 08: the copy-paste
-  page done on 2026-12-21, white balance's "usage warning" left.
+- [x] [11 Plain paste includes white balance between images of the same camera](11-conditional-plain-paste-same-camera.md)
+  merged (PR #23298). The manual changes are in issue 08, done on
+  2026-12-21 and 2026-12-22.
 
 ## Recommended: better explanation, asked for in the thread
 
