@@ -12,7 +12,8 @@ Sources:
   (`dt-colorcalibration-also-for-manual-wb/issues/`)
 - the darktable source at master `dad43d1ae5` (2026-12-12); master
   `d6d030cac9` (2026-12-19) has no user-visible string changes in
-  `temperature.c` or `channelmixerrgb.c` since then
+  `temperature.c` or `channelmixerrgb.c` since then. Issues 06, 07 and 08
+  were re-checked against `d6d030cac9` on 2026-12-22, with its line numbers
 - the user discussion on discuss.pixls.us,
   [color calibration for any white balance (PR merged)](https://discuss.pixls.us/t/color-calibration-for-any-white-balance-pr-merged/61958),
   posts 1-185, last read on 2026-12-13 (text copy:
@@ -36,30 +37,32 @@ that date. Hashes on dtdocs master and darktable master stay valid.
 Recommended order: first the text that is now wrong, then the missing
 explanations.
 
-Done on 2026-12-20: issue 04's corrections (preferences > processing,
-color calibration's "This technical white balancing", batch editing, the
-"creative" sentences, `process.md:30`); only its optional pointers are
-left (item 6). Settled the same day: color calibration's first use case
-(`:39`) stays as it is.
-
-Done on 2026-12-21 and 2026-12-22: issue 08 (and with it 11), the copy and
-paste page and white balance's "usage warning". Done on 2026-12-22: issue
-06, "CAT warnings" (all four warnings, with issue 02's checkbox link) and a
-note under _adaptation_ on the greyed-out menu; its optional white balance
-mention was added the same day. Code items found on the way (tooltips) are tracked
-in darktable issue #23586. Done on 2026-12-22: issue 07, the "caveats"
-steps (untick the checkbox, an auto-applied color calibration preset with
-"as shot in camera"), white balance's note on the workaround, and a
-"warning messages" section on the white balance page (06's optional item).
+Done since the last handoff:
+- 2026-12-20: issue 04's corrections (preferences > processing, color
+  calibration's "This technical white balancing", batch editing, the
+  "creative" sentences, `process.md:30`); only its optional pointers are
+  left (item 6). Settled: color calibration's first use case (`:39`)
+  stays as it is.
+- 2026-12-21 and 2026-12-22: issue 08 (and with it 11): the copy and paste
+  page, and white balance's "usage warning", since renamed "a note on rgb
+  coefficients".
+- 2026-12-22: issue 06, "CAT warnings" (all four warnings, issue 02's
+  checkbox link, a note under _adaptation_ on the greyed-out menu, and a
+  "warning messages" section on the white balance page); issue 07, the
+  "caveats" steps (untick the checkbox, an auto-applied color calibration
+  preset with "as shot in camera") and white balance's note on the
+  workaround. Small code problems found on the way (tooltips) are tracked
+  in darktable issue #23586.
 
 1. **13, workflow page**: section 2 (setting the white balance in color
    calibration instead: the lock, light far from daylight, the D65-screen
    workaround) and section 5 (other cases: display-referred and "none",
    non-raw images, monochrome raws); a link from `input-color-profile.md`.
-   03, 07 and 09 can then link to section 2. Since 2026-12-20 the page has
-   practical sections ("for the impatient", "creative" white balance)
-   before "technical details", while mixed light sits inside it
-   ("finalizing white balance"): decide where section 2 goes.
+   03, 09 and the "caveats" section (07) can then link to section 2.
+   Since 2026-12-20 the page has practical sections ("for the impatient",
+   "creative" white balance) before "technical details", while mixed light
+   sits inside it ("finalizing white balance"): decide where section 2
+   goes.
 2. **03**: the white balance page doesn't say what stays available while
    its controls are locked.
 3. **09**: limits of temperature/tint (recommended, not required). The
@@ -85,6 +88,14 @@ Also:
   look at the built HTML. Nor does it catch a link whose target contains a
   space (such as an `AGENT:` note inside the parentheses): Markdown doesn't
   render it as a link at all
+- PDF: `/tmp/dtdocs-pdf-build/build-en-pdf.sh` builds the English PDF the
+  way `tools/build-pdf.sh` does, but only English and into `/tmp`
+  (`/tmp/dtdocs-pdf/darktable_user_manual.pdf`, about 40 s). The PDF theme
+  prefixes every id with the page's id, so `#section` and definition-term
+  links (`#adaptation`) work in the PDF; the per-page HTML files of that
+  build are not used for the PDF and their definition-term links don't
+  work, which is expected. On 2026-12-22 the links in the PDF worked in a
+  PDF reader (tested by the user)
 
 ## Progress
 
@@ -176,11 +187,12 @@ On 2026-12-22:
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
 included, in the white balance, color calibration, setting white balance,
 process, preferences > processing, batch editing and highlight
-reconstruction pages.
+reconstruction pages. On 2026-12-22 the same held for the white balance,
+color calibration and copy and paste pages.
 
-Each issue file has a "Status (2026-12-13)" section: what is left, and a
-review of the text written so far. 04 and 13 also have notes from
-2026-12-19 and 2026-12-20.
+Each issue file has a "Status" section: what is left, and a review of the
+text written so far. Most are dated 2026-12-13; 06, 07 and 08 were updated
+on 2026-12-22, and 04 and 13 have notes from 2026-12-19 and 2026-12-20.
 
 Since the list was written, issues 10 (mired step) and 11 (plain paste
 includes white balance) were merged into darktable; both are now under
@@ -208,8 +220,8 @@ includes white balance) were merged into darktable; both are now under
 - [x] [02 "prepare data for color calibration" replaces "as shot to reference"](02-prepare-data-checkbox-replaces-as-shot-to-reference.md)
   written (`315a096b`); linked from `color-calibration.md:69` and `:116`.
   The entry links to the workflow page's unchecked-checkbox subsection
-  (`2d3add32`), and is split into paragraphs (`e5bfe6c2`). One optional
-  point left; the link from "CAT warnings" waits for issue 06.
+  (`2d3add32`), and is split into paragraphs (`e5bfe6c2`). "CAT warnings"
+  links to it since 2026-12-22 (issue 06). One optional point left.
 - [ ] [03 white balance controls are locked unless color calibration follows white balance](03-white-balance-controls-lock.md)
   explanation moved to the workflow page's "set the illuminant once"
   section (rule, reason, how to unlock); white balance keeps a short note
@@ -248,8 +260,9 @@ includes white balance) were merged into darktable; both are now under
 ## Recommended: better explanation, asked for in the thread
 
 - [ ] [09 Limits of temperature/tint](09-temperature-tint-limits.md)
-  white balance page, "usage warning": the displayed temperature can be
-  meaningless far from daylight; when to use color calibration instead.
+  white balance page, "a note on rgb coefficients" (called "usage warning"
+  until 2026-12-22): the displayed temperature can be meaningless far from
+  daylight; when to use color calibration instead.
 
 ## Needs a decision first
 

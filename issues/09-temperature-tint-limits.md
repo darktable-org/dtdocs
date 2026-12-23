@@ -32,10 +32,11 @@ light. The thread shows they hit the model's limits and don't know why.
 
 ## Manual changes
 
-`module-reference/processing-modules/white-balance.md`, "usage warning"
-(:107-111):
-- [ ] the second paragraph already says coefficients may have no valid
-  temperature/tint equivalent. Extend it: what the user sees (a temperature
+`module-reference/processing-modules/white-balance.md`, "a note on rgb
+coefficients" (called "usage warning" until 2026-12-22; `:143-149` on that
+date):
+- [ ] the first paragraph (the second until 2026-12-22) already says
+  coefficients may have no valid temperature/tint equivalent. Extend it: what the user sees (a temperature
   that doesn't round-trip), and the advice to use the picker, or color
   calibration's custom illuminant, for light far from daylight.
 
