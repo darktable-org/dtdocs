@@ -53,11 +53,11 @@ Done since the last handoff:
   preset with "as shot in camera") and white balance's note on the
   workaround. Small code problems found on the way (tooltips) are tracked
   in darktable issue #23586.
-- 2026-12-23: issue 09, a note on extreme light on the white balance page.
+- 2026-12-23: issue 09, a note on extreme light on the white balance page;
+  issue 13, when to set the illuminant in color calibration (a paragraph in
+  "set the illuminant once", replaces the planned section 2).
 
-1. **13, workflow page**: a short paragraph in "set the illuminant once" on
-   why someone would set the illuminant in color calibration instead
-   (decided on 2026-12-23; replaces the planned section 2); section 5
+1. **13, workflow page**: section 5
    (other cases: display-referred and "none", non-raw images, monochrome
    raws); a link from `input-color-profile.md`.
 2. **03**: the white balance page doesn't say what stays available while
@@ -183,7 +183,10 @@ On 2026-12-23:
 - white balance: a note on extreme light after "channel coefficients", and
   "a note on rgb coefficients" extended to very low temperatures (09)
 - the workflow page: new heading "scaling camera rgb vs human vision",
-  'on "creative" white balance' renamed (13)
+  'on "creative" white balance' renamed; when to set the illuminant in color
+  calibration, in "set the illuminant once" (13)
+- color calibration: new subsections "mixed lighting" and '"creative" white
+  balance' (05, 13)
 - build and link check of both pages and color calibration: no problems.
 
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
@@ -209,8 +212,8 @@ includes white balance) were merged into darktable; both are now under
   (2026-12-19), and so does preferences > processing (2026-12-20). New on
   2026-12-20: a paragraph in "for the impatient" on the difference between
   the modules, the section "creative" white balance, and the theory grouped
-  under "technical details". Missing: why to set the illuminant in color
-  calibration instead (a short paragraph), the "other cases" section, and a link from
+  under "technical details". On 2026-12-23: when to set the
+  illuminant in color calibration. Missing: the "other cases" section, and a link from
   `input-color-profile.md`.
 
 ## Shipped in master: must be documented

@@ -203,15 +203,14 @@ Checked against darktable `dad43d1ae5` and dtdocs:
   matches the heading at `color-calibration.md:41`
 
 Missing compared with the outline:
-- [ ] **Section 2, setting the white balance in color calibration instead**:
-  decided on 2026-12-23: no section of its own, it would repeat "set the
+- [x] **Section 2, setting the white balance in color calibration instead**:
+  done on 2026-12-23 (see below), as decided that day: no section of its own, it would repeat "set the
   illuminant once". Suggested instead: a short paragraph in that section on
   why someone would set the illuminant in color calibration: a preference
   for its controls (e.g. hue and chroma of the _custom_ illuminant), or a
   camera-specific white balance preset (link to "caveats", issue 07: don't
-  modify white balance, correct in color calibration). Mixed light is not
-  such a case (one instance still follows white balance) and stays in
-  "finalizing white balance". Light far from daylight is not a reason by
+  modify white balance, correct in color calibration). Mixed light is
+  covered in the same paragraph. Light far from daylight is not a reason by
   itself either: white balance's picker and RGB coefficients still work
   (issue 09).
   Earlier notes: only mixed light is covered. The lock and its reason (issue 03) are in
@@ -269,6 +268,15 @@ section of its own, "scaling camera rgb vs human vision", slightly reworded;
 the next heading is now 'on "creative" white balance' (no page links to its
 anchor). Build and link check of this page, white balance and color
 calibration: no problems.
+
+Also on 2026-12-23: "set the illuminant once" got a paragraph (`:123-131`) on
+when to set the illuminant in color calibration: mixed light, extreme light,
+the "caveats" workaround. It also says that the checkbox must be unchecked
+if color calibration does no chromatic adaptation. The mixed-light paragraph
+left "finalizing white balance"; the setup is only on the color calibration
+page now, in the new subsection "mixed lighting", followed by a new
+subsection '"creative" white balance'. Build and link check of the three
+pages: no problems.
 
 Points from the thread (#135-#185) the page could answer:
 - #165, #168, #174: the checkbox doesn't pass anything to color calibration;

@@ -95,9 +95,6 @@ _from the white balance module_, is calculated from the settings of the _white b
 have to set white balance twice and keep the two in sync. Even though white balance is
 finalized in _color calibration_, you drive it through _white balance_, which helps _demosaic_ and the other modules, too.
 
-Unlike _white balance_, _color calibration_ can be used in several masked
-instances, one per light source. Set _white balance_ for the main light, and use _from the white balance module_ in the _color calibration_ instance masked to the area it lights. Add more instances to cover additional light sources, each with [the corresponding mask and illuminant setting](../../module-reference/processing-modules/color-calibration.md#white-balance-in-the-chromatic-adaptation-transformation-cat-tab).
-
 ## notes on interactions
 
 Since _white balance_ and _color calibration_ are coupled, the following section collects some notes that apply to both.
@@ -121,7 +118,17 @@ _color calibration_ performing chromatic adaptation with its illuminant set to _
 calibration_ for chromatic adaptation (you may still use it as a
 [channel mixer](../../module-reference/processing-modules/color-calibration.md#channel-mixing)).
 In the first case, _prepare data for color calibration_ must also be checked in _white balance_
-(see [below](#when-prepare-data-for-color-calibration-is-unchecked)).
+(see [below](#when-prepare-data-for-color-calibration-is-unchecked)); in the second, it must be unchecked.
+
+Setting the illuminant in _color calibration_ is still needed to handle mixed light sources, where the ability to use
+[several masked instances](../../module-reference/processing-modules/color-calibration.md#mixed-lighting) of
+_color calibration_ makes it possible to deal with them separately. Furthermore, for extreme lighting, where
+_white balance_'s _temperature_ and _tint_ controls are not sufficient, there is no neutral spot to pick,
+and adjusting the RGB coefficients directly proves difficult, the use of _color calibration_'s
+[custom illuminant](../../module-reference/processing-modules/color-calibration.md#illuminant) can be useful.
+Finally, some cameras have broken profile matrices that require a
+[workaround](../../module-reference/processing-modules/color-calibration.md#caveats), which involves setting white
+balance (selecting the illuminant) directly in _color calibration_.
 
 ### when _prepare data for color calibration_ is unchecked
 
