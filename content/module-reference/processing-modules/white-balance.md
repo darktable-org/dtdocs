@@ -110,6 +110,16 @@ The RGB channel coefficients are automatically calculated from the above paramet
 red/green/blue
 : Set the value of each RGB channel coefficient from 0 to 8
 
+---
+
+**Note**: under extreme lighting conditions, such as colored LEDs, _temperature_ and _tint_ may not
+be sufficient to counter the color cast. You may use the _from image area_ mode and pick a suitable neutral spot,
+or adjust RGB coefficients directly. Alternatively, switch _color calibration_ to the
+[_custom_ illuminant](color-calibration.md#illuminant), and use the [_hue_](color-calibration.md#hue) and [_chroma_](color-calibration.md#chroma) controls to
+neutralize the scene.
+
+---
+
 # additional functionality
 
 ## colored sliders
@@ -142,7 +152,7 @@ of [_color calibration_](color-calibration.md#cat-warnings).
 
 # a note on rgb coefficients
 
-The only parameters that are used internally by this module's operation are the _rgb channel coefficients_. The _temperature_ and _tint_ sliders are provided as a more user-friendly way to adjust those parameters. The mathematical relationship between the two sets of values is not straightforward. It is possible to set the channel coefficients such that there is no valid equivalent temperature and tint setting (mainly where very high temperature values are calculated from the sliders). Editing white balance using temperature and tint on an image previously edited using channel coefficients may therefore give odd results, at least where high temperature values are involved.
+The only parameters that are used internally by this module's operation are the _rgb channel coefficients_. The _temperature_ and _tint_ sliders are provided as a more user-friendly way to adjust those parameters. The mathematical relationship between the two sets of values is not straightforward. It is possible to set the channel coefficients such that there is no valid equivalent temperature and tint setting (mainly where very high or very low temperature values are calculated from the sliders). Editing white balance using temperature and tint on an image previously edited using channel coefficients may therefore give odd results, at least where extreme temperature values are involved.
 
 Additionally, the relationship between the channel coefficients and temperature/tint sliders depends on characteristics specific to the camera used to take the photograph. This means that applying user-modified white balance settings from an image made with one camera to an image made with another will, in general, not give consistent results. The same is true for camera-specific presets such as _daylight_ and _cloudy_. Such presets are actually transferred as coefficients, and matched to presets by comparing the copied coefficients to those belonging to the target image's camera model; a failed match will set _user modified_ mode.
 

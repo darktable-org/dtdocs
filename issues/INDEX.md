@@ -32,7 +32,7 @@ that day's work, and their line numbers as approximate (search for the
 quoted text). Notes from 2026-12-19 on give a date and the line numbers on
 that date. Hashes on dtdocs master and darktable master stay valid.
 
-## What's next (handoff, 2026-12-22)
+## What's next (handoff, 2026-12-23)
 
 Recommended order: first the text that is now wrong, then the missing
 explanations.
@@ -41,7 +41,7 @@ Done since the last handoff:
 - 2026-12-20: issue 04's corrections (preferences > processing, color
   calibration's "This technical white balancing", batch editing, the
   "creative" sentences, `process.md:30`); only its optional pointers are
-  left (item 6). Settled: color calibration's first use case (`:39`)
+  left (item 5). Settled: color calibration's first use case (`:39`)
   stays as it is.
 - 2026-12-21 and 2026-12-22: issue 08 (and with it 11): the copy and paste
   page, and white balance's "usage warning", since renamed "a note on rgb
@@ -53,24 +53,19 @@ Done since the last handoff:
   preset with "as shot in camera") and white balance's note on the
   workaround. Small code problems found on the way (tooltips) are tracked
   in darktable issue #23586.
+- 2026-12-23: issue 09, a note on extreme light on the white balance page.
 
-1. **13, workflow page**: section 2 (setting the white balance in color
-   calibration instead: the lock, light far from daylight, the D65-screen
-   workaround) and section 5 (other cases: display-referred and "none",
-   non-raw images, monochrome raws); a link from `input-color-profile.md`.
-   03, 09 and the "caveats" section (07) can then link to section 2.
-   Since 2026-12-20 the page has practical sections ("for the impatient",
-   "creative" white balance) before "technical details", while mixed light
-   sits inside it ("finalizing white balance"): decide where section 2
-   goes.
+1. **13, workflow page**: a short paragraph in "set the illuminant once" on
+   why someone would set the illuminant in color calibration instead
+   (decided on 2026-12-23; replaces the planned section 2); section 5
+   (other cases: display-referred and "none", non-raw images, monochrome
+   raws); a link from `input-color-profile.md`.
 2. **03**: the white balance page doesn't say what stays available while
    its controls are locked.
-3. **09**: limits of temperature/tint (recommended, not required). The
-   issue file lists the Ansel article on white balance as background.
-4. **10**: the mired step, one sentence per module if at all.
-5. **12**: needs a decision (document the limitation, or wait for a code
+3. **10**: the mired step, one sentence per module if at all.
+4. **12**: needs a decision (document the limitation, or wait for a code
    change). Low priority.
-6. Optional points left in 02, 04 (pointers from highlight
+5. Optional points left in 02, 04 (pointers from highlight
    reconstruction and demosaic), 05 and 13 (a link to the workflow page
    after "Having correct neutrals helps", `color-calibration.md:57`).
 
@@ -184,6 +179,13 @@ On 2026-12-22:
   "usage warning" renamed "a note on rgb coefficients". Build and link
   check of both pages: no problems.
 
+On 2026-12-23:
+- white balance: a note on extreme light after "channel coefficients", and
+  "a note on rgb coefficients" extended to very low temperatures (09)
+- the workflow page: new heading "scaling camera rgb vs human vision",
+  'on "creative" white balance' renamed (13)
+- build and link check of both pages and color calibration: no problems.
+
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
 included, in the white balance, color calibration, setting white balance,
 process, preferences > processing, batch editing and highlight
@@ -207,8 +209,8 @@ includes white balance) were merged into darktable; both are now under
   (2026-12-19), and so does preferences > processing (2026-12-20). New on
   2026-12-20: a paragraph in "for the impatient" on the difference between
   the modules, the section "creative" white balance, and the theory grouped
-  under "technical details". Missing: setting the white balance in color
-  calibration instead, the "other cases" section, and a link from
+  under "technical details". Missing: why to set the illuminant in color
+  calibration instead (a short paragraph), the "other cases" section, and a link from
   `input-color-profile.md`.
 
 ## Shipped in master: must be documented
@@ -259,10 +261,10 @@ includes white balance) were merged into darktable; both are now under
 
 ## Recommended: better explanation, asked for in the thread
 
-- [ ] [09 Limits of temperature/tint](09-temperature-tint-limits.md)
-  white balance page, "a note on rgb coefficients" (called "usage warning"
-  until 2026-12-22): the displayed temperature can be meaningless far from
-  daylight; when to use color calibration instead.
+- [x] [09 Limits of temperature/tint](09-temperature-tint-limits.md)
+  white balance page: done on 2026-12-23, a note after "channel
+  coefficients" on what to use under extreme light, and "a note on rgb
+  coefficients" now covers very low temperatures too.
 
 ## Needs a decision first
 

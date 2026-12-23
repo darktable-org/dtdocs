@@ -204,14 +204,24 @@ Checked against darktable `dad43d1ae5` and dtdocs:
 
 Missing compared with the outline:
 - [ ] **Section 2, setting the white balance in color calibration instead**:
-  only mixed light is covered. The lock and its reason (issue 03) are in
+  decided on 2026-12-23: no section of its own, it would repeat "set the
+  illuminant once". Suggested instead: a short paragraph in that section on
+  why someone would set the illuminant in color calibration: a preference
+  for its controls (e.g. hue and chroma of the _custom_ illuminant), or a
+  camera-specific white balance preset (link to "caveats", issue 07: don't
+  modify white balance, correct in color calibration). Mixed light is not
+  such a case (one instance still follows white balance) and stays in
+  "finalizing white balance". Light far from daylight is not a reason by
+  itself either: white balance's picker and RGB coefficients still work
+  (issue 09).
+  Earlier notes: only mixed light is covered. The lock and its reason (issue 03) are in
   the new section "set the illuminant once" (`2d3add32`). Not
   mentioned: light far from daylight (issue 09); the
   D65-screen workaround (issue 07). "white balance for the impatient" says
   "normally" (reworded on 2026-12-19); the exceptions need a
   sentence each, or a link. Since 2026-12-20 the page puts practical
   advice before "technical details"; mixed light is inside it, in
-  "finalizing white balance", so decide where this section goes.
+  "finalizing white balance".
 - [x] **The unticked checkbox**: what happens (same result as "as shot in
   camera", both modules warn; issue 06).
   Moved from `color-calibration.md:69` in `2d3add32` to the new "notes on
@@ -253,6 +263,12 @@ Changed on 2026-12-20:
   module pages and `process.md` link to, are unchanged
 - built and link-checked: white balance, color calibration, this page,
   `process.md`, preferences > processing
+
+Changed on 2026-12-23: the second paragraph of "for the impatient" is now a
+section of its own, "scaling camera rgb vs human vision", slightly reworded;
+the next heading is now 'on "creative" white balance' (no page links to its
+anchor). Build and link check of this page, white balance and color
+calibration: no problems.
 
 Points from the thread (#135-#185) the page could answer:
 - #165, #168, #174: the checkbox doesn't pass anything to color calibration;

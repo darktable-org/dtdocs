@@ -19,8 +19,9 @@ light. The thread shows they hit the model's limits and don't know why.
   modified" bug that also showed 1901 K (#23285, fixed in `0180286036`)
 - the lowest reachable temperature depends on the camera matrix (thread
   #106)
-- for such light, use color calibration's custom illuminant (hue/chroma) or
-  its picker; white balance then locks (issue 03). Hue/chroma in white
+- for such light, white balance's picker and RGB coefficients still work;
+  color calibration's custom illuminant (hue/chroma) and picker are the
+  alternative, and white balance then locks (issue 03). Hue/chroma in white
   balance is planned for after 5.8 (thread #102); don't mention it
 - background: the article by color calibration's author,
   [white balances](https://ansel.photos/en/resources/white-balances/)
@@ -35,14 +36,29 @@ light. The thread shows they hit the model's limits and don't know why.
 `module-reference/processing-modules/white-balance.md`, "a note on rgb
 coefficients" (called "usage warning" until 2026-12-22; `:143-149` on that
 date):
-- [ ] the first paragraph (the second until 2026-12-22) already says
+- [x] the first paragraph (the second until 2026-12-22) already says
   coefficients may have no valid temperature/tint equivalent. Extend it: what the user sees (a temperature
-  that doesn't round-trip), and the advice to use the picker, or color
-  calibration's custom illuminant, for light far from daylight.
+  that doesn't round-trip), and the advice for light far from daylight
+  (agreed on 2026-12-23): first white balance's own means, "from image area"
+  on a neutral spot or the RGB coefficients directly; color calibration's
+  custom illuminant (hue and chroma) is the alternative, for example when
+  there is no neutral spot to pick.
 
-## Status (2026-12-13)
+Later, not for the 5.8 manual: hue and chroma controls are planned for white
+balance. When they are added, revise this advice and the paragraph suggested
+for "set the illuminant once" on the workflow page (issue 13).
 
-Not started. `color-calibration.md:69` now says that temperature/tint can be
+## Status (2026-12-23)
+
+Done. The advice is a note after "channel coefficients" on the white balance
+page (`:115-119`). "a note on rgb coefficients" (`:155`) now says that very
+high or very low temperatures may have no valid equivalent, and that using
+temperature/tint after editing coefficients may give odd results; that is
+enough about values that don't round-trip. Build and link check: no problems.
+
+### Earlier (2026-12-13)
+
+`color-calibration.md:69` now says that temperature/tint can be
 set in white balance, and that the CCT is meaningless far from daylight;
 the white balance page doesn't say it yet.
 

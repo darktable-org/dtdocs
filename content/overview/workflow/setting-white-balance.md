@@ -13,15 +13,17 @@ Even though the color processing related to correcting white balance is spread a
 normally set white balance in the _white balance_ module, and leave _color calibration_ at its defaults.
 darktable will take care of the rest.
 
-The difference between the two modules is that _white balance_ scales RGB channels (in the case of color raw files,
-using the camera's color space), which does not match human vision, while _color calibration_ performs an
+# scaling camera rgb vs human vision
+
+The difference between _white balance_ and _color calibration_ is that the former scales RGB channels (in the case of
+color raw files, using the camera's color space), which does not match human vision, while the latter performs an
 operation called _chromatic adaptation_, which is modeled after human vision. _white balance_ can ensure
 neutral grays and whites, but not faithful color reproduction, which is why proper _chromatic adaptation_, performed
 by _color calibration_, is needed. _white balance_ can drive the whole process; by default, _color calibration_
-is set to follow _white balance_, adjusting colors as needed. For technical reasons explained below,
+is set to follow _white balance_, adjusting colors as needed. For technical reasons explained further below,
 _chromatic adaptation_ cannot be performed directly on raw data.
 
-# "creative" white balance
+# on "creative" white balance
 
 Neither the _white balance_ module nor chromatic adaptation in _color calibration_ is intended for "creative" use.
 Their primary goal is to technically correct the white balance of the image ensuring that neutral
