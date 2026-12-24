@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-22 05:04+0000\n"
-"PO-Revision-Date: 2026-12-20 03:08+0000\n"
+"POT-Creation-Date: 2026-12-23 04:21+0000\n"
+"PO-Revision-Date: 2026-12-23 22:42+0000\n"
 "Last-Translator: Victor Forsiuk <vvforce@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/darktable-"
 "documentation/dtdocs-github/uk/>\n"
@@ -2843,6 +2843,16 @@ msgid ""
 ": On Linux with a Wayland compositor that supports color management, and on macOS, darktable passes its images to the color management of the system, which allows it to show them in wide gamut and HDR. Enable this option to convert images to the display profile in darktable instead. Use it only as a workaround for compositor or driver bugs (default off).\n"
 ": On Linux with X11, and on Windows, darktable always converts images itself, and this option has no effect.\n"
 msgstr ""
+"Конвертувати у профіль дисплея в Darktable\n"
+": У середовищі Linux із композитором Wayland, який підтримує керування "
+"кольором, а також у macOS, Darktable передає зображення системній підсистемі "
+"керування кольором, що дозволяє відображати їх із широким колірним "
+"охопленням та в режимі HDR. Увімкніть цю опцію, щоб натомість виконувати "
+"перетворення зображень у профіль дисплея засобами самого Darktable. "
+"Використовуйте цей параметр лише як тимчасове рішення для обходу помилок у "
+"композиторі або драйвері (за замовчуванням вимкнено).\n"
+": У середовищі Linux із X11, а також у Windows, Darktable завжди конвертує "
+"зображення самостійно, а ця опція не має жодного ефекту.\n"
 
 #. type: Plain text
 #: content/preferences-settings/miscellaneous.md
@@ -2853,6 +2863,22 @@ msgid ""
 ": This option only has an effect where darktable converts images to the display profile itself: on Linux with X11, on Linux with a Wayland compositor that does not support color management, and on Windows (see [display profile](../special-topics/color-management/display-profile.md)).\n"
 ": Do not use this option on Windows with automatic color management or HDR turned on, or on macOS together with _convert to the display profile in darktable_. There, the system converts darktable's output again, so the colors are converted twice and shown incorrectly.\n"
 msgstr ""
+"Файл профілю дисплея\n"
+": Вкажіть абсолютний шлях до ICC-профілю, який Darktable використовуватиме "
+"як профіль дисплея для головного вікна та другого вікна режиму \"Темна "
+"кімната\" — замість профілю, отриманого від системи. Скористайтеся цим "
+"параметром, якщо система не надає коректний профіль для вашого монітора. "
+"Якщо поле порожнє або файл не є придатним для зчитування RGB-профілем, "
+"Darktable використає системний профіль і виведе відповідне повідомлення.\n"
+": Цей параметр діє лише в тих випадках, коли Darktable самостійно виконує "
+"перетворення зображень у профіль дисплея: у Linux (з X11 або з композитором "
+"Wayland, що не підтримує керування кольором), а також у Windows (див. "
+"[Профіль дисплея](../special-topics/color-management/display-profile.md)).\n"
+": Не використовуйте цей параметр у Windows, якщо увімкнено автоматичне "
+"керування кольором або режим HDR, а також у macOS разом із опцією "
+"_Конвертувати у профіль дисплея в Darktable_. У таких випадках система "
+"повторно конвертує вихідні дані Darktable, через що кольори піддаються "
+"подвійній конвертації і відображаються некоректно.\n"
 
 #. type: Plain text
 #: content/preferences-settings/miscellaneous.md
@@ -7087,31 +7113,31 @@ msgstr ""
 #: content/module-reference/processing-modules/demosaic.md
 #, no-wrap
 msgid "DNG GainMap"
-msgstr ""
+msgstr "DNG GainMap"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/demosaic.md
 #, no-wrap
 msgid "Some DNG files contain a GainMap in their `OpcodeList3` tag. This is a correction for lens shading and color shading that the camera recorded but did not apply to the raw data -- DJI drones, for example, write such a map. Without the correction, these images show darkened corners and a color cast that the camera's own JPEG does not have.\n"
-msgstr ""
+msgstr "Деякі файли DNG містять \"мапу підсилення\" (GainMap) у тегу `OpcodeList3`. Це корекція затемнення та відхилень у передачі кольору, спричинених об’єктивом; камера зафіксувала ці дані, але не застосувала їх до raw зображення — наприклад, таку мапу записують дрони DJI. Без цієї корекції на знімках помітні затемнені кути та небажані відтінки кольорів, яких немає у файлах JPEG, створених самою камерою.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/demosaic.md
 #, no-wrap
 msgid "If a file contains a supported GainMap, the demosaic module applies it automatically, directly after demosaicing. There is no control for this correction. Capture sharpening and dual demosaicing are performed before the correction. The detail mask is calculated afterwards, so the _details threshold_ refinement of drawn and parametric masks in later modules works on the corrected data. GainMaps with an unsupported layout are ignored; start darktable with `-d imageio` to see why a map was rejected.\n"
-msgstr ""
+msgstr "Якщо файл містить підтримувану мапу підсилення (GainMap), модуль демозаїки застосовує її автоматично, одразу після процесу демозаїки. Елементів керування для цього коригування не передбачено. Збільшення різкості знімка та подвійна демозаїка виконуються до застосування цього коригування. Маска деталізації розраховується після нього, тому уточнення за допомогою параметра _Поріг деталей_ у намальованих і параметричних масках (у наступних модулях) застосовується вже до скоригованих даних. Мапи підсилення з непідтримуваною структурою ігноруються; щоб дізнатися причину відхилення мапи, запустіть darktable з параметром `-d imageio`.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/demosaic.md
 #, no-wrap
 msgid "Images processed with a darktable version earlier than 5.8 are left without the correction, so that they render as before. Since there is no control for the correction, the only way to apply it to such an image is to reset the demosaic module or discard the history stack. Note that resetting the module also resets all other demosaic settings, such as the demosaicing method and capture sharpening.\n"
-msgstr ""
+msgstr "Зображення, оброблені в версії Darktable, старішій за 5.8, залишаються без цієї корекції, щоб їхній вигляд не змінювався. Оскільки окремого елемента керування для цієї корекції не передбачено, єдиний спосіб застосувати її до такого зображення — це скинути налаштування модуля демозаїкізації або скасувати історію обробки. Зауважте, що скидання налаштувань модуля також призводить до скидання всіх інших параметрів демозаїку, зокрема методу демозаїзації та збільшення різкості знімка.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/demosaic.md
 #, no-wrap
 msgid "Linear DNG files are not demosaiced, so the demosaic module does not correct them. If such a file also contains a GainMap in its `OpcodeList2` tag, the _flat field correction_ setting of the [_raw black/white point_](./raw-black-white-point.md) module applies both maps.\n"
-msgstr ""
+msgstr "Файли Linear DNG не проходять через процес демозаїку, тому модуль демозаїкізації їх не коригує. Якщо такий файл також містить мапу підсилення (GainMap) у тегу `OpcodeList2`, то налаштування _Корекції плоского поля_ у модулі [_Точки чорного і білого в raw_](./raw-black-white-point.md) застосовує обидві мапи.\n"
 
 #. type: Title #
 #: content/module-reference/processing-modules/demosaic.md
@@ -7165,7 +7191,7 @@ msgstr "подвійна демозаїкізація також буде дос
 #: content/module-reference/processing-modules/demosaic.md
 #, no-wrap
 msgid "Presets, styles and history stacks created with a darktable version earlier than 5.8 switch the [DNG GainMap](#dng-gainmap) correction off when applied, since that correction did not exist when they were created.\n"
-msgstr ""
+msgstr "Пресети, стилі та стеки історії, створені у версії Darktable, старішій за 5.8, під час застосування вимикають корекцію [DNG GainMap](#dng-gainmap), оскільки на момент їх створення цієї корекції ще не існувало.\n"
 
 #. type: Bullet: '1. '
 #: content/module-reference/processing-modules/demosaic.md
@@ -9480,17 +9506,15 @@ msgstr ""
 
 #. type: Plain text
 #: content/module-reference/processing-modules/raw-black-white-point.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "flat field correction\n"
-#| ": Use flat field correction to compensate for lens shading. This field only appears for applicable Raw files and will automatically use any GainMap embedded in the Raw. You can choose to disable this correction if desired.\n"
+#, no-wrap
 msgid ""
 "flat field correction\n"
 ": Use flat field correction to compensate for lens shading. This field only appears for applicable Raw files and will automatically use any GainMap embedded in the Raw. You can choose to disable this correction if desired.\n"
 ": For linear DNG files, this setting also applies a GainMap from the file's `OpcodeList3` tag. For all other raw files, such a GainMap is applied by the [_demosaic_](./demosaic.md#dng-gainmap) module.\n"
 msgstr ""
 "Корекція плоского поля\n"
-": Використовуйте корекцію плоского поля, щоб компенсувати затінення об'єктива. Це поле відображається лише для файлів raw з підтримкою такої корекції й автоматично використовуватиме будь-яку карту GainMap, вбудовану в raw. Ви можете вимкнути цю корекцію, якщо хочете.\n"
+": Використовуйте корекцію плоского поля, щоб компенсувати затінення об'єктива. Це поле відображається лише для файлів raw з підтримкою такої корекції й автоматично використовуватиме будь-яку мапу GainMap, вбудовану в raw. За бажанням ви можете вимкнути цю корекцію.\n"
+": Для лінійних файлів DNG це налаштування також застосовує мапу підсилення (GainMap) із тегу `OpcodeList3`. Для всіх інших файлів у форматі raw така мапа підсилення застосовується модулем [_Демозаїкізація_](./demosaic.md#dng-gainmap).\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/module-reference/processing-modules/negadoctor.md
@@ -12157,7 +12181,7 @@ msgid ""
 ": The upper bound that the curve converges to, relative to the peak of the output. This can be used to limit the maximum output luminance. For SDR output the peak is display white; for HDR output it is the peak of the export (see [HDR output](#hdr-output)).\n"
 msgstr ""
 "Цільова яскравість білого\n"
-": Верхня межа, до якої наближається крива, відносно пікового значення вихідного сигналу. Цей параметр можна використовувати для обмеження максимальної яскравості вихідного зображення. Для виводу в режимі SDR піковим значенням є \"рівень білого кольору дисплея\"; для виводу в режимі HDR — це пікове значення експортованого матеріалу (див. [HDR-вихід](#hdrвихід)).\n"
+": Верхня межа, до якої наближається крива, відносно пікового значення вихідного сигналу. Цей параметр можна використовувати для обмеження максимальної яскравості вихідного зображення. Для виводу в режимі SDR піковим значенням є \"рівень білого кольору дисплея\"; для виводу в режимі HDR — це пікове значення експортованого матеріалу (див. [HDR-вихід](#hdr-вихід)).\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/agx.md
@@ -12513,6 +12537,17 @@ msgstr "У режимі виводу HDR модуль _AgX_ дотримуєть
 #, no-wrap
 msgid "The [curve plot](#show-curve) and the curve warnings show the curve that the darkroom uses for the image on your screen. They show the HDR curve only when an HDR profile (PQ or HLG, see [HDR output](./output-color-profile.md#hdr-output)) is selected in the [_output color profile_](./output-color-profile.md) module and the image is shown on an HDR screen, or while [soft proof](../utility-modules/darkroom/soft-proof.md) or [gamut check](../utility-modules/darkroom/gamut.md) with an HDR profile is active. Otherwise they show the SDR curve. The picker for _pivot target output_ always works on the SDR curve.\n"
 msgstr ""
+"[Графік кривої](#показати-криву) та попередження щодо кривої відображають "
+"криву, яку використовує режим \"Темної кімнати\" для зображення на вашому "
+"екрані. Вони показують HDR-криву лише тоді, коли в модулі [_Вихідний "
+"колірний профіль_](./output-color-profile.md) вибрано HDR-профіль (PQ або "
+"HLG; див. [HDR-вихід](./output-color-profile.md#hdr-вихід)), а зображення "
+"відображається на HDR-екрані — або ж коли активовано режим [екранної "
+"кольоропроби (імітації виводу)](../utility-modules/darkroom/soft-proof.md) "
+"чи [перевірки охоплення](../utility-modules/darkroom/gamut.md) з "
+"використанням HDR-профілю. В інших випадках відображається SDR-крива. "
+"Піпетка для параметра _Цільовий вихід опорної точки_ завжди працює на основі "
+"SDR-кривої.\n"
 
 #. type: Plain text
 #: content/module-reference/processing-modules/agx.md
@@ -21977,10 +22012,9 @@ msgstr "HLG конвертується для дисплея з номіналь
 
 #. type: Plain text
 #: content/module-reference/processing-modules/output-color-profile.md
-#, fuzzy, no-wrap
-#| msgid "The ratio between the peak of the output and reference white is the _headroom_ of the output. The [_AgX_](./agx.md#hdr-output) and [_sigmoid_](./sigmoid.md) tone mappers follow it, so that a single edit can be exported to SDR, HLG and PQ without changes.\n"
+#, no-wrap
 msgid "The ratio between the peak of the output and reference white is the _headroom_ of the output. The [_AgX_](./agx.md#hdr-output) and [_sigmoid_](./sigmoid.md) tone mappers follow it, so that a single edit can be exported to SDR, HLG and PQ without changes. For an overview of HDR in darktable, see [HDR output](../../special-topics/color-management/hdr-output.md).\n"
-msgstr "Співвідношення між піковим значенням вихідного сигналу та еталонним білим кольором — це так званий \"запас яскравості\" вихідного сигналу. Алгоритми тонального відображення модулів [_AgX_](./agx.md#hdrвихід) та [_Сигмоїда_](./sigmoid.md) враховують цей параметр, завдяки чому одне й те саме редагування можна експортувати в SDR, HLG та PQ без змін.\n"
+msgstr "Співвідношення між піковим значенням вихідного сигналу та еталонним білим кольором — це так званий \"запас яскравості\" вихідного сигналу. Алгоритми тонального відображення модулів [_AgX_](./agx.md#hdr-вихід) та [_Сигмоїда_](./sigmoid.md) враховують цей параметр, завдяки чому одне й те саме редагування можна експортувати в SDR, HLG та PQ без змін. Огляд роботи з HDR у Darktable див. у розділі [HDR-вихід](../../special-topics/color-management/hdr-output.md).\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/module-reference/processing-modules/color-correction.md
@@ -22387,11 +22421,14 @@ msgstr ": Якщо вибрано кілька зображень, стек іс
 #: content/module-reference/utility-modules/shared/copy-paste.md
 #, no-wrap
 msgid ""
-"paste (`Ctrl+v)`\n"
+"paste (`Ctrl+v`)\n"
 ": Paste all items of a copied history stack onto all selected images, preserving the existing history stack by appending the edits. If _selective copy_ was used to copy selected modules, only those modules are pasted. \n"
 msgstr ""
 "Вставити (`Ctrl+V`)\n"
-": Вставити всі елементи скопійованого стеку історії змін на всі вибрані зображення, зберігаючи наявний стек історії та додаючи нові зміни в його кінець. Якщо для копіювання вибраних модулів було використано _вибіркове копіювання_, вставляються лише ці модулі. \n"
+": Вставити всі елементи скопійованого стеку історії змін на всі вибрані "
+"зображення, зберігаючи наявний стек історії та додаючи нові зміни в його "
+"кінець. Якщо для копіювання вибраних модулів було використано _вибіркове "
+"копіювання_, вставляються лише ці модулі. \n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/shared/copy-paste.md
@@ -26022,7 +26059,7 @@ msgstr "Дані зображення конвертуються в _профі�
 #: content/module-reference/utility-modules/shared/scopes.md
 #, no-wrap
 msgid "The scopes module takes its data at the end of the preview pixelpipe, where the image has already been converted for the screen. On platforms where darktable converts the image to your display profile itself -- Linux with X11, Wayland without color management by the compositor, and Windows (see [display profile](../../../special-topics/color-management/display-profile.md)) -- colors outside the gamut of that profile are clipped in this step, and the scopes show the clipped values. On Wayland with color management by the compositor and on macOS, darktable converts the image to a wide gamut color space instead, and nothing is clipped in this step.\n"
-msgstr ""
+msgstr "Модуль гістограм отримує дані наприкінці конвеєра обробки для попереднього перегляду — на етапі, коли зображення вже перетворено для відображення на екрані. На платформах, де Darktable самостійно перетворює зображення відповідно до профілю вашого дисплея (Linux із X11, Wayland без керування кольором на рівні композитора, а також Windows — див. [Профіль дисплея](../../../special-topics/color-management/display-profile.md)), кольори, що виходять за межі охоплення цього профілю, на цьому етапі обрізаються (обмежуються), і гістограми відображають уже ці обмежені значення. Натомість у середовищі Wayland із керуванням кольором на рівні композитора, а також у macOS, Darktable перетворює зображення у колірний простір із широким охопленням, тому на цьому кроці жодні кольори не обрізаються.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/module-reference/utility-modules/shared/focus-peaking.md
@@ -27706,10 +27743,14 @@ msgstr "_Кліппінг охоплення_: Вихідний колірний
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/clipping.md
-#, fuzzy, no-wrap
-#| msgid "The \"clipping warning\" module is used to highlight those pixels that cannot be accurately represented in the output color space, either due to luminance or gamut clipping. Prior to darktable 3.4, the clipping highlighted any pixels that exceeded the maximum allowed value on any of the [R,G,B] channels, or that had been completely crushed to black. From darktable 3.4 onwards, the clipping warning indicator has some additional modes to help you to differentiate between luminance and gamut clipping, so that you can make better decisions about how to address any issues.\n"
+#, no-wrap
 msgid "The \"clipping warning\" module is used to highlight those pixels that cannot be accurately represented in the output color space, either due to luminance or gamut clipping. Several modes help you to differentiate between luminance and gamut clipping, so that you can make better decisions about how to address any issues.\n"
-msgstr "Модуль \"Попередження про кліппінг\" використовується для виділення тих пікселів, які неможливо точно представити у вихідному кольоровому просторі через обрізання або яскравості, або охоплення. До Darktable 3.4 попередження виділяло будь-які пікселі, які перевищували гранично допустиме значення на будь-якому з каналів [R, G, B], або які були повністю заміщені чорним. Починаючи з Darktable 3.4, індикатор попередження про обрізання має деякі додаткові режими, які допоможуть вам розрізнити обрізання яскравості та охоплення, щоб ви могли приймати кращі рішення щодо вирішення будь-яких проблем.\n"
+msgstr ""
+"Модуль \"Попередження про кліппінг\" використовується для виділення тих "
+"пікселів, які неможливо точно представити у вихідному кольоровому просторі "
+"через обрізання або за яскравостю, або за колірним охопленням. Кілька "
+"режимів допоможуть вам розрізнити обрізання яскравості та охоплення, щоб ви "
+"могли приймати кращі рішення щодо вирішення будь-яких проблем.\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/clipping.md
@@ -27722,6 +27763,18 @@ msgstr ""
 #, no-wrap
 msgid "The clipping warning runs after the [_output color profile_](../../processing-modules/output-color-profile.md) module, where the image has already been converted for the screen. On platforms where darktable converts the image to your display profile itself -- Linux with X11, Wayland without color management by the compositor, and Windows (see [display profile](../../../special-topics/color-management/display-profile.md)) -- colors outside the gamut of that profile are clipped in this step, and the warning only sees the clipped values. On Wayland with color management by the compositor and on macOS, darktable converts the image to a wide gamut color space instead, and nothing is clipped in this step.\n"
 msgstr ""
+"Попередження про відсікання (кліпінг) спрацьовує після модуля [_Вихідний "
+"колірний профіль_](../../processing-modules/output-color-profile.md), на "
+"етапі, коли зображення вже перетворено для відображення на екрані. На "
+"платформах, де Darktable самостійно перетворює зображення відповідно до "
+"профілю вашого дисплея — а це Linux з X11 або з Wayland без керування "
+"кольором на рівні композитора та Windows (див. [Профіль дисплея](../../../"
+"special-topics/color-management/display-profile.md)) — кольори, що виходять "
+"за межі охоплення цього профілю, на цьому етапі відсікаються, і механізм "
+"попередження \"бачить\" лише вже відсічені значення. Натомість у середовищі "
+"Wayland із керуванням кольором на рівні композитора, а також в ОС macOS, "
+"Darktable перетворює зображення в колірний простір із широким охопленням, "
+"тому на цьому етапі відсікання не відбувається.\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/clipping.md
@@ -27878,18 +27931,33 @@ msgstr "Натисніть на значок ![soft proof](./soft-proof/soft-pro
 #, no-wrap
 msgid "Soft proof applies to the image in the main darkroom window only. The second darkroom window always shows the image without soft proof -- the _second preview window color assessment_ option below only switches it to color assessment mode.\n"
 msgstr ""
+"Екранна кольоропроба (імітація виводу) застосовується лише до зображення в "
+"головному вікні \"Темної кімнати\". У другому вікні зображення завжди "
+"відображається без імітації виводу — розташована нижче опція _Умови оцінки "
+"кольорів для другого вікна перегляду_ лише перемикає це вікно в режим оцінки "
+"кольорів.\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/soft-proof.md
 #, no-wrap
 msgid "Soft proof shows the image as it would be exported with the softproof profile. With an HDR (PQ or HLG) softproof profile, tone mappers that follow the output peak map the highlights to the peak of that profile, so you can check an HDR export on screen (see [HDR output](../../../special-topics/color-management/hdr-output.md)).\n"
 msgstr ""
+"Екранна кольоропроба відображає зображення в тому вигляді, як воно було б "
+"експортовано з використанням профілю для такої проби. У разі застосування "
+"HDR-профілю для екранної кольоропроби (PQ або HLG) модулі тонального "
+"відображення, що відстежують пікові значення вихідного сигналу, приводять "
+"світлі ділянки зображення у відповідність до пікових значень цього профілю. "
+"Це дозволяє перевірити результат експорту в HDR безпосередньо на екрані "
+"(див. [HDR-вихід](../../../special-topics/color-management/hdr-output.md)).\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/soft-proof.md
 #, no-wrap
 msgid "Right-click on this icon, the [gamut check](./gamut.md) icon or the second darkroom window icon to open a dialog with the following options:\n"
 msgstr ""
+"Клікніть правою кнопкою миші на цьому значку, значку [перевірки охоплення](./"
+"gamut.md) або значку другого вікна Темної кімнати, щоб відкрити діалогове "
+"вікно з такими параметрами:\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/soft-proof.md
@@ -27898,6 +27966,9 @@ msgid ""
 "second preview window color assessment\n"
 ": Show the image in the second darkroom window in [color assessment](./color-assessment.md) mode.\n"
 msgstr ""
+"Умови оцінки кольорів для другого вікна перегляду\n"
+": Відобразити зображення в другому вікні Темної кімнати в режимі [оцінки "
+"кольорів](./color-assessment.md).\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/soft-proof.md
@@ -27929,6 +28000,12 @@ msgid ""
 "black point compensation\n"
 ": Adapt the black point of the image to the black point of the softproof profile (default on). This keeps shadow detail that would otherwise be clipped when the profile cannot reproduce a deep black, as is common for printer profiles.\n"
 msgstr ""
+"Компенсація точки чорного\n"
+": Адаптація точки чорного в зображенні до точки чорного в профілі для "
+"екранної кольоропроби (імітації виводу). За замовчуванням увімкнено. Це "
+"дозволяє зберегти деталі в тінях, які інакше були б втрачені (відсічені) у "
+"випадках, коли профіль не здатний відтворити глибокий чорний колір — що "
+"часто трапляється з профілями для друку.\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/soft-proof.md
@@ -27937,6 +28014,12 @@ msgid ""
 "histogram profile\n"
 ": Set the color profile used by the [scopes](../shared/scopes.md) and the [global color picker](./global-color-picker.md). While soft proof or gamut check is active, the scopes and the color picker always use the softproof profile, regardless of this setting.\n"
 msgstr ""
+"Профіль гістограми\n"
+": Визначає колірний профіль, що використовується [модулем гістограм](../"
+"shared/scopes.md) та [глобальною піпеткою кольору](./global-color-picker.md)"
+". Якщо активовано режим кольоропроби (імітації виводу) або перевірку "
+"охоплення, ці інструменти завжди використовують профіль імітації виводу, "
+"незалежно від цього налаштування.\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/soft-proof.md
@@ -27949,7 +28032,7 @@ msgstr "Darktable постачається із заздалегідь визн�
 #: content/module-reference/utility-modules/darkroom/soft-proof.md
 #, no-wrap
 msgid "**Note:** In darktable 5.6 and earlier, the display profile was set in this dialog. darktable now takes it from the system. See [display profile](../../../special-topics/color-management/display-profile.md) for more information.\n"
-msgstr ""
+msgstr "**Примітка:** У Darktable 5.6 і раніших версіях профіль дисплея встановлювався в цьому діалоговому вікні. Тепер Darktable отримує його із системи. Докладнішу інформацію див. у розділі [Профіль дисплея](../../../special-topics/color-management/display-profile.md).\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/module-reference/utility-modules/darkroom/global-color-picker.md
@@ -27985,7 +28068,7 @@ msgstr "Ви можете клікнути правою кнопкою миші 
 #: content/module-reference/utility-modules/darkroom/global-color-picker.md
 #, no-wrap
 msgid "The global color picker takes its samples at the end of the preview pixelpipe, where the image has already been converted for the screen, and shows the values in the [histogram profile](../shared/scopes.md#histogram-profile). On platforms where darktable converts the image to your display profile itself -- Linux with X11, Wayland without color management by the compositor, and Windows (see [display profile](../../../special-topics/color-management/display-profile.md)) -- colors outside the gamut of that profile are clipped in this step, and the picker shows the clipped values. On Wayland with color management by the compositor and on macOS, darktable converts the image to a wide gamut color space instead, and nothing is clipped in this step.\n"
-msgstr ""
+msgstr "Глобальна піпетка кольору бере проби в кінці конвеєра обробки пікселів для попереднього перегляду — на етапі, коли зображення вже перетворено для відображення на екрані, — і відображає отримані значення у [профілі гістограми](../shared/scopes.md#профіль-гістограми). На платформах, де Darktable самостійно перетворює зображення відповідно до профілю вашого дисплея (Linux із X11, Wayland без керування кольором на рівні композитора, а також Windows — див. [Профіль дисплея](../../../special-topics/color-management/display-profile.md)), кольори, що виходять за межі колірного охоплення цього профілю, на цьому етапі обрізаються, і піпетка кольору показує вже обмежені (обрізані) значення. Натомість у середовищі Wayland із керуванням кольором на рівні композитора, а також у macOS, Darktable перетворює зображення у колірний простір із широким охопленням, тому на цьому кроці жодні кольори не обрізаються.\n"
 
 #. type: Plain text
 #: content/module-reference/utility-modules/darkroom/global-color-picker.md
@@ -30708,7 +30791,7 @@ msgstr " Щоб в Darktable кольори на екрані відобража
 #: content/special-topics/color-management/display-profile.md
 #, no-wrap
 msgid "How darktable obtains the display profile and shows the image depends on the platform:\n"
-msgstr ""
+msgstr "Те, як Darktable отримує профіль дисплея та відображає зображення, залежить від платформи:\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/display-profile.md
@@ -30717,6 +30800,8 @@ msgid ""
 "Linux (X11)\n"
 ": darktable queries your X display server's xatom as well as the system service colord (if available) for the right profile, and converts the image to that profile itself. If required you can enforce a specific method in [preferences > miscellaneous](../../preferences-settings/miscellaneous.md). The image is not shown in HDR.\n"
 msgstr ""
+"Linux (X11)\n"
+": Darktable звертається до xatom вашого сервера дисплея X, а також до системної служби colord (якщо вона доступна), щоб отримати відповідний профіль, і самостійно перетворює зображення відповідно до цього профілю. За потреби ви можете примусово задати конкретний метод у розділі [Налаштування > Різне](../../preferences-settings/miscellaneous.md). Зображення не відображається в режимі HDR.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/display-profile.md
@@ -30727,6 +30812,10 @@ msgid ""
 ": The rest of the interface, including thumbnails, culling and full preview, is shown as sRGB.\n"
 ": If the compositor does not manage the colors of the window, darktable converts the image to the display profile itself, which it gets from colord, as on X11. This is also the case in GNOME while HDR is turned off in the display settings.\n"
 msgstr ""
+"Linux (Wayland)\n"
+": Якщо композитор підтримує керування кольором, Darktable передає йому зображення, а той своєю чергою виконує їхнє перетворення для відображення на екрані. Завдяки цьому зображення в режимі \"Темна кімната\" (зокрема миттєві знімки та зображення в другому вікні), а також у режимі слайд-шоу, можуть відображатися з використанням широкого колірного охоплення, а на HDR-дисплеях — у форматі HDR.\n"
+": Решта елементів інтерфейсу, зокрема мініатюри, вікно вибракування знімків і режим повного попереднього перегляду, відображаються у просторі sRGB.\n"
+": Якщо композитор не здійснює керування кольором для вікна, Darktable самостійно перетворює зображення відповідно до профілю дисплея (отриманого через службу colord) — так само, як це відбувається в середовищі X11. Це також стосується середовища GNOME, якщо в налаштуваннях дисплея вимкнено режим HDR.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/display-profile.md
@@ -30736,6 +30825,9 @@ msgid ""
 ": darktable passes its images to macOS, which converts them for display on the screen. The image in the darkroom (including snapshots and the second window) and in the slideshow is shown in wide gamut and, on screens with extended dynamic range (EDR), such as the XDR displays of MacBook Pros, in HDR.\n"
 ": The rest of the interface, including thumbnails, culling and full preview, is shown as sRGB.\n"
 msgstr ""
+"macOS\n"
+": Darktable передає зображення в macOS, яка перетворює їх для відображення на екрані. Зображення в режимі \"Темна кімната\" (зокрема миттєві знімки та зображення в другому вікні), а також у режимі слайд-шоу, відображаються з використанням широкого колірного охоплення. На екранах із розширеним динамічним діапазоном (EDR) — наприклад, на дисплеях XDR у ноутбуках MacBook Pro — вони відображаються у форматі HDR.\n"
+": Решта елементів інтерфейсу, зокрема мініатюри, вікно вибракування знімків і режим повного попереднього перегляду, відображаються у просторі sRGB.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/display-profile.md
@@ -30744,38 +30836,44 @@ msgid ""
 "Windows\n"
 ": darktable uses the profile that Windows assigns to the monitor and converts the image to that profile itself. If Windows reports no profile, as with automatic color management or HDR turned on, darktable uses sRGB. The image is not shown in HDR on screen, but you can still export HDR images (see [_output color profile_](../../module-reference/processing-modules/output-color-profile.md#hdr-output)).\n"
 msgstr ""
+"Windows\n"
+": Darktable використовує профіль, який Windows призначає монітору, і самостійно перетворює зображення відповідно до цього профілю. Якщо Windows не надає жодного профілю (наприклад, у разі використання автоматичного керування кольором або ввімкненого режиму HDR), Darktable використовує sRGB. На екрані зображення не відображається в режимі HDR, проте ви все одно можете експортувати зображення у форматі HDR (див. [_Вихідний колірний профіль_](../../module-reference/processing-modules/output-color-profile.md#hdr-вихід)).\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/display-profile.md
 #, no-wrap
 msgid "On an HDR screen, the _AgX_ and _sigmoid_ tone mappers map the highlights in the darkroom to the peak of the [_output color profile_](../../module-reference/processing-modules/output-color-profile.md) of the image, not to the peak of the screen. See [HDR output](./hdr-output.md#viewing-hdr-in-darktable) for details.\n"
 msgstr ""
+"На екрані з підтримкою HDR модулі тонального відображення _AgX_ та "
+"_Сигмоїда_ відображають світлі ділянки відповідно до пікового значення "
+"[_Вихідного колірного профілю_](../../module-reference/processing-modules/"
+"output-color-profile.md) зображення, а не до пікових можливостей самого "
+"екрана. Докладнішу інформацію див. у розділі [HDR-вихід](./hdr-"
+"output.md#перегляд-hdr-у-darktable).\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/display-profile.md
-#, fuzzy, no-wrap
-#| msgid "The module can be disabled in [preferences > Lua options](../../../preferences-settings/lua-options.md) by disabling Lua scripts. \n"
+#, no-wrap
 msgid "Two settings in [preferences > miscellaneous](../../preferences-settings/miscellaneous.md) change this behavior:\n"
-msgstr "Модуль можна вимкнути в [Налаштування > Опції Lua](../../../preferences-settings/lua-options.md), вимкнувши там сценарії Lua. \n"
+msgstr "Два налаштування в [Налаштування > Різне](../../preferences-settings/miscellaneous.md) змінюють цю поведінку:\n"
 
 #. type: Bullet: '- '
 #: content/special-topics/color-management/display-profile.md
 #, no-wrap
 msgid "_display profile file_ allows you to set an ICC profile file that darktable uses as the display profile instead of the profile from the system.\n"
-msgstr ""
+msgstr "_Файл профілю дисплея_ дозволяє вказати файл профілю ICC, який Darktable використовуватиме як профіль дисплея замість профілю, отриманого із системи.\n"
 
 #. type: Bullet: '- '
 #: content/special-topics/color-management/display-profile.md
 #, no-wrap
 msgid "_convert to the display profile in darktable_ stops darktable from passing its images to the color management of the system. Use this only as a workaround for compositor or driver bugs.\n"
-msgstr ""
+msgstr "_Конвертувати у профіль дисплея в Darktable_ запобігає передачі зображень із Darktable до системи керування кольором операційної системи. Використовуйте це лише як тимчасовий захід для обходу помилок у композиторі або драйвері.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/display-profile.md
-#, fuzzy, no-wrap
-#| msgid "To investigate your display profile configuration you can run the [`darktable-cmstest`](../program-invocation/darktable-cmstest.md) binary (Linux only) which prints out useful information (e.g. profile name per-monitor) and tells you if the system is correctly configured.\n"
+#, no-wrap
 msgid "To investigate your display profile configuration you can run the [`darktable-cmstest`](../program-invocation/darktable-cmstest.md) binary (Linux with X11 only) which prints out useful information (e.g. profile name per-monitor) and tells you if the system is correctly configured. You can also start darktable with `darktable -d control` to see which display profile darktable uses and where it comes from, and whether darktable passes the image to the color management of the system (\"native\") or converts it itself (\"cairo\").\n"
-msgstr "Для вивчення конфігурації вашого профілю ви можете запустити двійковий файл [`darktable-cmstest`](../program-invocation/darktable-cmstest.md) (лише для Linux), який друкує корисну інформацію (наприклад, ім'я профілю для кожного монітора) і повідомляє, чи правильно налаштована система.\n"
+msgstr "Для вивчення конфігурації вашого профілю ви можете запустити двійковий файл [`darktable-cmstest`](../program-invocation/darktable-cmstest.md) (лише для Linux із X11), який друкує корисну інформацію (наприклад, ім'я профілю для кожного монітора) і повідомляє, чи правильно налаштована система. Ви також можете запустити Darktable за допомогою `darktable -d control`, щоб побачити, який профіль дисплея використовує Darktable і звідки він береться, а також чи Darktable передає зображення до системи керування кольором (\"native\"), чи конвертує його сам (\"cairo\").\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/display-profile.md
@@ -30810,10 +30908,9 @@ msgstr "Darktable автоматично зчитує профіль відоб�
 
 #. type: Bullet: '- '
 #: content/special-topics/color-management/overview.md
-#, fuzzy, no-wrap
-#| msgid "Output files can be encoded in one of darktable's built-in profiles, including sRGB and Adobe RGB, or into a color space supplied by the user as an ICC profile.\n"
+#, no-wrap
 msgid "Output files can be encoded in one of darktable's built-in profiles, including sRGB and Adobe RGB, or into a color space supplied by the user as an ICC profile. HDR profiles (PQ and HLG) produce HDR images -- see [HDR output](./hdr-output.md).\n"
-msgstr "Вихідні файли можуть кодуватися в одному із вбудованих профілів Darktable, включаючи sRGB та Adobe RGB, або в кольоровий простір, що надається користувачем як профіль ICC.\n"
+msgstr "Вихідні файли можуть кодуватися в одному із вбудованих профілів Darktable, включаючи sRGB та Adobe RGB, або в кольоровий простір, що надається користувачем як профіль ICC. Профілі HDR (PQ та HLG) дозволяють створювати HDR-зображення — див. [HDR-вихід](./hdr-output.md).\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/special-topics/color-management/rendering-intent.md
@@ -30878,34 +30975,35 @@ msgstr "Управління кольором"
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "darktable can export images to high dynamic range formats and can show the image in HDR while you edit it on some platforms. This section gives an overview and links to the details.\n"
-msgstr ""
+msgstr "Darktable дозволяє експортувати зображення у формати з розширеним динамічним діапазоном (HDR), а на деяких платформах — відображати зображення в режимі HDR безпосередньо під час редагування. У цьому розділі наведено загальний огляд і посилання на детальну інформацію.\n"
 
 #. type: Title #
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "HDR profiles"
-msgstr ""
+msgstr "Профілі HDR"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "An image becomes an HDR image when you export it with an HDR profile. The [_output color profile_](../../module-reference/processing-modules/output-color-profile.md#hdr-output) module and the [_export_](../../module-reference/utility-modules/shared/export.md) module offer four of them: _PQ Rec2020_, _PQ P3_, _HLG Rec2020_ and _HLG P3_.\n"
-msgstr ""
+msgstr "Зображення стає HDR-зображенням, якщо його експортувати з використанням HDR-профілю. Модуль [_Вихідний колірний профіль_](../../module-reference/processing-modules/output-color-profile.md#hdr-output) та модуль [_Експорт_](../../module-reference/utility-modules/shared/export.md) пропонують чотири такі профілі: _PQ Rec. 2020_, _PQ P3_, _HLG Rec. 2020_ і _HLG P3_.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "PQ and HLG are the two transfer functions for HDR images:\n"
-msgstr ""
+msgstr "PQ та HLG — це дві передавальні функції для HDR-зображень:\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
-#, fuzzy, no-wrap
-#| msgid "PQ can encode up to 10000 nits. The brightest highlights reach the _PQ peak_ set in the [_export_](../utility-modules/shared/export.md#global-options) module (default 1000 nits).\n"
+#, no-wrap
 msgid ""
 "PQ (perceptual quantizer)\n"
 ": Encodes absolute brightness up to 10000 nits. darktable places the brightest highlights at the _PQ peak_ set in the [_export_](../../module-reference/utility-modules/shared/export.md#global-options) module (default 1000 nits).\n"
-msgstr "PQ дозволяє кодувати яскравість до 10 000 ніт. Найяскравіші ділянки досягають \"Піку PQ\", який задається в модулі [_Експорт_](../utility-modules/shared/export.md#глобальні-опції) (за замовчуванням — 1000 ніт).\n"
+msgstr ""
+"PQ (перцептивний квантувальник)\n"
+": Кодує абсолютну яскравість до 10 000 ніт. Darktable розміщує найяскравіші ділянки зображення на рівні _Піку PQ_, який задається в модулі [_Експорт_](../../module-reference/utility-modules/shared/export.md#глобальні-опції) (за замовчуванням — 1000 ніт).\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
@@ -30914,25 +31012,26 @@ msgid ""
 "HLG (hybrid log-gamma)\n"
 ": Encodes brightness relative to the screen. darktable converts HLG for a nominal 1000 nit display, so the brightest highlights reach 1000 nits.\n"
 msgstr ""
+"HLG (Hybrid Log-Gamma)\n"
+": Кодує яскравість відносно екрана. Darktable конвертує HLG для дисплея з номінальною яскравістю 1000 ніт, завдяки чому найяскравіші ділянки зображення досягають рівня 1000 ніт.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "In both cases darktable places the white of an SDR image at the HDR \"reference white\" of 203 nits, so that mid-tones look as bright as in an SDR export. The room above reference white is the _headroom_ of the output. With the default PQ peak of 1000 nits, the headroom is about 4.9 times reference white.\n"
-msgstr ""
+msgstr "В обох випадках Darktable розміщує білий колір SDR-зображення на рівні \"еталонного білого\" (reference white) для HDR, що становить 203 ніти; завдяки цьому півтони виглядають так само яскраво, як і при експорті в SDR. Діапазон яскравості, що перевищує рівень еталонного білого, називається _запасом яскравості_ (headroom) вихідного зображення. За стандартного пікового значення PQ у 1000 нітів цей запас приблизно в 4,9 раза перевищує рівень еталонного білого.\n"
 
 #. type: Title #
 #: content/special-topics/color-management/hdr-output.md
-#, fuzzy, no-wrap
-#| msgid "supported file formats"
+#, no-wrap
 msgid "file formats"
-msgstr "Підтримувані формати файлів"
+msgstr "Формати файлів"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "To keep their brightness and color, export HDR images in a format that can carry them with enough precision: 10-bit or higher AVIF, HEIF or JPEG XL, or 16-bit PNG. These formats also record that the image is HDR, so that HDR screens and viewers show it correctly. See [_output color profile_](../../module-reference/processing-modules/output-color-profile.md#hdr-output) and [_PQ peak_](../../module-reference/utility-modules/shared/export.md#global-options) for details.\n"
-msgstr ""
+msgstr "Щоб зберегти яскравість і колір, експортуйте HDR-зображення у форматі, який забезпечує достатню точність передачі даних: AVIF, HEIF або JPEG XL (10 біт чи більше) або ж 16-бітний PNG. Ці формати також містять інформацію про те, що зображення є HDR-контентом, завдяки чому HDR-екрани та програми для перегляду відображають його коректно. Докладнішу інформацію див. у розділах [_Вихідний колірний профіль_](../../module-reference/processing-modules/output-color-profile.md#hdr-вихід) та [_Пік PQ_](../../module-reference/utility-modules/shared/export.md#глобальні-опції).\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/special-topics/color-management/hdr-output.md
@@ -30945,63 +31044,88 @@ msgstr "Відображення тонів"
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "The [_AgX_](../../module-reference/processing-modules/agx.md#hdr-output) and [_sigmoid_](../../module-reference/processing-modules/sigmoid.md) tone mappers adapt to the headroom of the output: shadows and mid-tones keep their SDR brightness, and only the highlights extend up to the peak. A single edit can therefore be exported to SDR, HLG and PQ without changes.\n"
-msgstr ""
+msgstr "Модулі тонального відображення [_AgX_](../../module-reference/processing-modules/agx.md#hdr-вихід) та [_Сигмоїда_](../../module-reference/processing-modules/sigmoid.md) адаптуються до запасу яскравості виходу: тіні та середні тони зберігають свою яскравість, характерну для SDR, а в область підвищеної яскравості потрапляють лише найсвітліші ділянки зображення. Завдяки цьому один і той самий варіант обробки можна експортувати у формати SDR, HLG та PQ без жодних змін.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "New instances of these modules do this automatically. Edits made before darktable supported HDR output keep their SDR white until you tick _follow output peak_ in the module.\n"
-msgstr ""
+msgstr "Нові екземпляри цих модулів роблять це автоматично. Редагування, виконані до того, як Darktable почав підтримувати вихід HDR, зберігають свій білий колір SDR, доки ви не позначите опцію _Відстежувати пік виходу_ у модулі.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "The other [tone mappers](../../overview/workflow/tone-mapping.md), such as _filmic rgb_ and _spektrafilm_, do not adapt to the headroom of the output. They keep their white at reference white, so their highlights are no brighter in an HDR export than in an SDR export.\n"
 msgstr ""
+"Інші [модулі відображення тонів](../../overview/workflow/tone-mapping.md), "
+"як-от _Filmic RGB_ та _Spektrafilm_, не адаптуються до запасу яскравості "
+"вихідного сигналу. Вони зберігають рівень білого на рівні \"еталонного "
+"білого\", тому в HDR-експорті їхні світлі ділянки не яскравіші, ніж в SDR-"
+"експорті.\n"
 
 #. type: Title #
 #: content/special-topics/color-management/hdr-output.md
-#, fuzzy, no-wrap
-#| msgid "activating OpenCL in darktable"
+#, no-wrap
 msgid "viewing HDR in darktable"
-msgstr "Активація OpenCL у Darktable"
+msgstr "Перегляд HDR у Darktable"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "Whether darktable shows the image in HDR while you edit depends on the platform (see [display profile](./display-profile.md)):\n"
-msgstr ""
+msgstr "Те, чи відображає Darktable зображення як HDR під час редагування, залежить від платформи (див. [Профіль дисплея](./display-profile.md)):\n"
 
 #. type: Bullet: '- '
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "On Linux with a Wayland compositor that supports color management and an HDR display, and on macOS with a screen that supports extended dynamic range (EDR), the image in the darkroom and in the slideshow can be shown in HDR. Thumbnails and the rest of the interface are always shown in SDR.\n"
-msgstr ""
+msgstr "У Linux із композитором Wayland, що підтримує керування кольором, та HDR-дисплеєм, а також у macOS із екраном, що підтримує розширений динамічний діапазон (EDR), зображення в режимі \"Темної кімнати\" та під час показу слайдів може відображатися як HDR. Мініатюри та решта інтерфейсу завжди відображаються як SDR.\n"
 
 #. type: Bullet: '- '
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "On Linux with X11, and on Windows, the image is shown in SDR. You can still export HDR images.\n"
-msgstr ""
+msgstr "У Linux з X11 та у Windows зображення відображається як SDR. При цьому ви все одно можете експортувати зображення в HDR.\n"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "On an HDR screen, AgX and sigmoid map the highlights in the darkroom to the peak of the output color profile of the image, not to the peak of the screen, so that the darkroom shows the image as it will be exported. With the default sRGB output profile, they map the image to SDR. With a PQ or HLG output profile, they map it up to the peak of that profile, unless the screen shows less. This only applies to instances that follow the output peak. darktable does not limit the image itself to the peak of the output profile: without one of these tone mappers, or with one that does not follow the output peak, highlights can show brighter than SDR white on an HDR screen even when the output profile is sRGB. To check an HDR export, select an HDR profile in the _output color profile_ module, or use [soft proof](../../module-reference/utility-modules/darkroom/soft-proof.md) or [gamut check](../../module-reference/utility-modules/darkroom/gamut.md) with an HDR profile.\n"
 msgstr ""
+"На HDR-екрані алгоритми модулів AgX та Сигмоїда відображають світлі ділянки "
+"відповідно до пікового значення вихідного колірного профілю зображення, а не "
+"до пікових можливостей самого екрана. Завдяки цьому зображення у вікні "
+"редагування виглядає так само, як воно виглядатиме після експорту. Якщо "
+"вибрано стандартний вихідний профіль sRGB, вони відображають зображення до "
+"діапазону SDR. У разі використання профілю PQ або HLG зображення "
+"відображається до пікового значення цього профілю (якщо тільки можливості "
+"екрана не є меншими). Це стосується лише тих випадків, коли відображення "
+"прив’язане до пікового значення вихідного профілю. Програма Darktable не "
+"обмежує саме зображення піковим значенням вихідного профілю: якщо не "
+"використовувати жоден із цих модулів тонального відображення (або "
+"застосувати такий, що не враховує пікове значення вихідного профілю), світлі "
+"ділянки на HDR-екрані можуть виглядати яскравішими за білий колір в SDR, "
+"навіть якщо вибрано вихідний профіль sRGB. Щоб перевірити результат перед "
+"експортом в HDR, виберіть відповідний HDR-профіль у модулі _Вихідний "
+"колірний профіль_ або скористайтеся функціями [екранної кольоропроби "
+"(імітації виводу)](../../module-reference/utility-modules/darkroom/soft-"
+"proof.md) чи [перевірки колірного охоплення (gamut check)](../../module-"
+"reference/utility-modules/darkroom/gamut.md), обравши HDR-профіль.\n"
 
 #. type: Title #
 #: content/special-topics/color-management/hdr-output.md
-#, fuzzy, no-wrap
-#| msgid "common actions"
+#, no-wrap
 msgid "command line"
-msgstr "Загальні дії"
+msgstr "Командний рядок"
 
 #. type: Plain text
 #: content/special-topics/color-management/hdr-output.md
 #, no-wrap
 msgid "When you export with [`darktable-cli`](../program-invocation/darktable-cli.md), set the peak of PQ output with `--pq-peak`.\n"
 msgstr ""
+"Коли ви експортуєте за допомогою [`darktable-cli`](../program-invocation/"
+"darktable-cli.md) встановіть пікове значення вихідного сигналу PQ за "
+"допомогою параметра `--pq-peak`.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/special-topics/color-management/rendering-method.md
@@ -32836,10 +32960,16 @@ msgstr "darktable-cmstest"
 
 #. type: Plain text
 #: content/special-topics/program-invocation/darktable-cmstest.md
-#, fuzzy, no-wrap
-#| msgid "The `darktable-cmstest` binary (Linux only) investigates whether the color management subsystem of your computer is correctly configured and displays some useful information about the installed monitor profile(s).\n"
+#, no-wrap
 msgid "The `darktable-cmstest` binary (Linux with X11 only) investigates whether the color management subsystem of your computer is correctly configured and displays some useful information about the installed monitor profile(s). It does not show what darktable uses on Wayland. To see which display profile darktable uses on any platform, start darktable with `darktable -d control` (see [display profile](../color-management/display-profile.md)).\n"
-msgstr "Бінарний файл `darktable-cmstest` (лише для Linux) досліджує, чи правильно налаштована підсистема керування кольором вашого комп'ютера, та відображає деяку корисну інформацію про встановлені профілі монітора.\n"
+msgstr ""
+"Бінарний файл `darktable-cmstest` (лише для Linux із X11) досліджує, чи "
+"правильно налаштована підсистема керування кольором на вашому комп'ютері, та "
+"відображає деяку корисну інформацію про встановлені профілі монітора. Цей "
+"інструмент не показує, який профіль використовує Darktable у середовищі "
+"Wayland. Щоб дізнатися, який профіль дисплея використовує Darktable на будь-"
+"якій платформі, запустіть програму за допомогою `darktable -d control` (див. "
+"[Профіль дисплея](../color-management/display-profile.md)).\n"
 
 #. type: Plain text
 #: content/special-topics/program-invocation/darktable-cmstest.md
@@ -38276,6 +38406,12 @@ msgid ""
 "[image information line](../module-reference/utility-modules/darkroom/image-info-line.md)\n"
 ": Show information about the image being edited. The line is shown here when its position is set to “bottom” (default) in [preferences > darkroom](../preferences-settings/darkroom.md#general).\n"
 msgstr ""
+"[Рядок інформації про зображення](../module-reference/utility-modules/"
+"darkroom/image-info-line.md)\n"
+": Відображає інформацію про зображення, яке редагується. Цей рядок "
+"відображається в цьому місці, якщо в [Налаштування > Темна кімната](../"
+"preferences-settings/darkroom.md#загальні) для його розташування вибрано "
+"значення \"Знизу\" (за замовчуванням).\n"
 
 #. type: Plain text
 #: content/darkroom/darkroom-view-layout.md
@@ -38374,6 +38510,10 @@ msgid ""
 "![](./darkroom-view-layout/view-log-history.png#icon#nolink) view log history\n"
 ": Show the [log history](../overview/user-interface/bottom-panel.md#common-controls).\n"
 msgstr ""
+"![](./darkroom-view-layout/view-log-history.png#icon#nolink) Переглянути "
+"історію журналу\n"
+": Показ [історії журналу](../overview/user-interface/bottom-panel.md#спільні-"
+"елементи-керування) екранних попереджень.\n"
 
 #. type: Plain text
 #: content/darkroom/darkroom-view-layout.md
@@ -45773,6 +45913,22 @@ msgid ""
 ": ![culling dynamic icon](./lighttable-view-layout/culling-dynamic-layout.png#icon) [culling (dynamic mode)](./lighttable-modes/culling.md#modes)\n"
 ": ![full preview icon](./lighttable-view-layout/full-preview-layout.png#icon) [full preview](./lighttable-modes/full-preview.md)\n"
 msgstr ""
+"[Вибір режиму](./lighttable-modes/_index.md)\n"
+": Виберіть режим перегляду на Світловому столі:\n"
+": ![Значок файлового менеджера](./lighttable-view-layout/filemanager-"
+"layout.png#icon) [Файловий менеджер](./lighttable-modes/filemanager.md)\n"
+": ![Значок масштабованого перегляду](./lighttable-view-layout/zoomable-"
+"lighttable-layout.png#icon) [Масштабований Світловий стіл](./lighttable-"
+"modes/zoomable-lighttable.md)\n"
+": ![Значок вибракування (фіксований режим)](./lighttable-view-layout/culling-"
+"fixed-layout.png#icon) [Вибракування (фіксований режим)](./lighttable-modes/"
+"culling.md#режими)\n"
+": ![Значок вибракування (динамічний режим)](./lighttable-view-layout/culling-"
+"dynamic-layout.png#icon) [Вибракування (динамічний режим)](./lighttable-"
+"modes/culling.md#режими)\n"
+": ![Значок повного попереднього перегляду](./lighttable-view-layout/full-"
+"preview-layout.png#icon) [Повний попередній перегляд](./lighttable-modes/"
+"full-preview.md)\n"
 
 #. type: Plain text
 #: content/lighttable/lighttable-view-layout.md
@@ -45801,6 +45957,10 @@ msgid ""
 "![view-log-history icon](./lighttable-view-layout/view-log-history.png#icon) view log history\n"
 ": Show the [log history](../overview/user-interface/bottom-panel.md#common-controls).\n"
 msgstr ""
+"![значок перегляду історії журналу](./lighttable-view-layout/view-log-"
+"history.png#icon) Переглянути історію журналу\n"
+": Показ [історії журналу](../overview/user-interface/bottom-panel.md#спільні-"
+"елементи-керування) екранних попереджень.\n"
 
 #. type: Plain text
 #: content/lighttable/undo-redo.md
@@ -46326,10 +46486,17 @@ msgstr "Іноді натискання W або Ctrl+W може не мати �
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/full-preview.md
-#, fuzzy, no-wrap
-#| msgid "If you want the full preview to stay in place without having to hold the W key, you can enable sticky preview mode by pressing F. In sticky preview mode, you can zoom and pan within the image in a similar way to the [culling](./culling.md) mode. Press F or ESC to return to the original view.\n"
+#, no-wrap
 msgid "If you want the full preview to stay in place without having to hold the W key, you can enable sticky preview mode by pressing F, or by clicking the ![full preview icon](./full-preview/full-preview-layout.png#icon) icon in the [bottom panel](../lighttable-view-layout.md#bottom-panel). In sticky preview mode, you can zoom and pan within the image in a similar way to the [culling](./culling.md) mode. Press F or ESC to return to the original view.\n"
-msgstr "Якщо ви хочете, щоб повний попередній перегляд залишався на місці без необхідності утримувати клавішу W, ви можете ввімкнути \"липкий\" режим попереднього перегляду, натиснувши кнопку F. У липкому режимі попереднього перегляду ви можете збільшувати та панорамувати зображення, подібно до режиму [вибракування](./culling.md). Натисніть F або ESC, щоб повернутися до початкового вигляду.\n"
+msgstr ""
+"Якщо ви хочете, щоб повний попередній перегляд залишався на місці без "
+"необхідності утримувати клавішу W, ви можете ввімкнути \"липкий\" режим "
+"попереднього перегляду, натиснувши F або клікнувши значок ![значок повного "
+"попереднього перегляду](./full-preview/full-preview-layout.png#icon) на "
+"[нижній панелі](../lighttable-view-layout.md#нижня-панель). У липкому режимі "
+"попереднього перегляду ви можете масштабувати та панорамувати зображення, "
+"подібно до режиму [вибракування](./culling.md). Натисніть F або ESC, щоб "
+"повернутися до початкового вигляду.\n"
 
 #. type: Yaml Front Matter Hash Value: title
 #: content/lighttable/lighttable-modes/filemanager.md
@@ -46348,6 +46515,9 @@ msgstr "У режимі за замовчуванням зображення в�
 #, no-wrap
 msgid "Click the ![filemanager icon](./filemanager/filemanager-layout.png#icon) icon in the [bottom panel](../lighttable-view-layout.md#bottom-panel) to enter filemanager mode.\n"
 msgstr ""
+"Клікніть значок ![Значок файлового менеджера](./filemanager/filemanager-"
+"layout.png#icon) на [нижній панелі](../lighttable-view-layout.md#нижня-"
+"панель), щоб перейти в режим файлового менеджера.\n"
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/filemanager.md
@@ -46403,19 +46573,26 @@ msgstr ""
 #: content/lighttable/lighttable-modes/zoomable-lighttable.md
 #, no-wrap
 msgid "zoomable lighttable"
-msgstr "Масштабований світловий стіл"
+msgstr "Масштабований Світловий стіл"
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/zoomable-lighttable.md
 #, no-wrap
 msgid "The _zoomable lighttable_ mode provides an alternative way to navigate large collections of images, but with some similarities to the filemanager mode (described below).\n"
-msgstr "Режим _масштабованого світлового столу_ забезпечує альтернативний спосіб навігації великими колекціями зображень, але з деякою подібністю до режиму файлового менеджера (описаний нижче).\n"
+msgstr ""
+"Режим _масштабованого Світлового столу_ забезпечує альтернативний спосіб "
+"навігації великими колекціями зображень, але з деякою подібністю до режиму "
+"файлового менеджера (описаний нижче).\n"
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/zoomable-lighttable.md
 #, no-wrap
 msgid "Click the ![zoomable lighttable icon](./zoomable-lighttable/zoomable-lighttable-layout.png#icon) icon in the [bottom panel](../lighttable-view-layout.md#bottom-panel) to enter zoomable lighttable mode.\n"
 msgstr ""
+"Клікніть значок ![Значок масштабованого Світлового столу](./zoomable-"
+"lighttable/zoomable-lighttable-layout.png#icon) на [нижній панелі](../"
+"lighttable-view-layout.md#нижня-панель), щоб увійти в режим масштабованого "
+"Світлового столу.\n"
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/zoomable-lighttable.md
@@ -46426,8 +46603,11 @@ msgid ""
 ": Zooming the thumbnails does not change the number of thumbnails per row, so the lighttable can exceed the visible area on all sides.\n"
 msgstr ""
 "Масштабування\n"
-": Прокручуйте колесо миші, щоб збільшити/зменшити світловий стіл (порівняйте з Ctrl+прокрутка в режимі [файлового менеджера](./filemanager.md)).\n"
-": Масштабування мініатюр не змінює кількість мініатюр на рядок, тому світловий стіл (в розумінні набору рядків мініатюр) може перевищувати видиму область з усіх боків.\n"
+": Прокручуйте колесо миші, щоб збільшити/зменшити Світловий стіл (порівняйте "
+"з Ctrl+прокрутка в режимі [файлового менеджера](./filemanager.md)).\n"
+": Масштабування мініатюр не змінює кількість мініатюр на рядок, тому "
+"Світловий стіл (в розумінні набору рядків мініатюр) може перевищувати видиму "
+"область з усіх боків.\n"
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/zoomable-lighttable.md
@@ -46546,16 +46726,16 @@ msgstr ": Клавіатурним прискорювачем за замовч�
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/culling.md
-#, fuzzy, no-wrap
-#| msgid ""
-#| "dynamic mode\n"
-#| ": All of the selected images are shown. If no selection is set (or if only one image is selected) the last value from fixed mode is used.\n"
+#, no-wrap
 msgid ""
 "![culling dynamic icon](./culling/culling-dynamic-layout.png#icon) dynamic mode\n"
 ": All of the selected images are shown. If no selection is set (or if only one image is selected) the last value from fixed mode is used.\n"
 msgstr ""
-"Динамічний режим\n"
-": Відображаються всі вибрані зображення. Якщо вибір не встановлений (або якщо вибрано лише одне зображення), використовується останнє значення з фіксованого режиму.\n"
+"![значок динамічного вибракування](./culling/culling-dynamic-"
+"layout.png#icon) Динамічний режим\n"
+": Відображаються всі вибрані зображення. Якщо вибір не встановлений (або "
+"якщо вибрано лише одне зображення), використовується останнє значення з "
+"фіксованого режиму.\n"
 
 #. type: Plain text
 #: content/lighttable/lighttable-modes/culling.md
@@ -46817,13 +46997,13 @@ msgstr "Додайте мову, на яку хочете перекласти. 
 #: content/contributing/translations-setup.md
 #, no-wrap
 msgid ""
-"     en-us:\n"
+"     en:\n"
 "       title: darktable user manual\n"
-"       weight: 1\n"
+"       label: English\n"
 msgstr ""
-"     en-us:\n"
+"     en:\n"
 "       title: darktable user manual\n"
-"       weight: 1\n"
+"       label: English\n"
 
 #. type: Bullet: '4. '
 #: content/contributing/translations-setup.md
@@ -46894,8 +47074,15 @@ msgstr "Перейдіть до `themes/hugo-darktable-docs-theme/i18n`.\n"
 #. type: Bullet: '2. '
 #: content/contributing/translations-setup.md
 #, no-wrap
-msgid "Copy the file `en-us.yaml` and name the new file after your language using a locale code with a dash (e.g. `de-de.yaml`, `fr-fr.yaml`).\n"
-msgstr "Скопіюйте файл `en-us.yaml` та назвіть новий файл своєю мовою, використовуючи код локалі через дефіс (наприклад, `de-de.yaml`, `fr-fr.yaml`).\n"
+msgid "Copy the file `en.yaml` and name the new file after the language's key in `config.yaml` (e.g. `de.yaml`, `pt_br.yaml`). A text missing from it is shown in English. If the key is not a valid language tag, such as `pt_br`, Hugo finds the file only when the language also has a `locale` in `config.yaml`, `config-pdf.yaml` and `config-epub.yaml` (e.g. `locale: pt-BR`).\n"
+msgstr ""
+"Скопіюйте файл `en.yaml` і назвіть новий файл відповідно до ключа мови, "
+"вказаного в `config.yaml` (наприклад, `de.yaml`, `pt_br.yaml`). Якщо в цьому "
+"файлі бракує певного тексту, він відображатиметься англійською мовою. Якщо "
+"ключ не є стандартним мовним тегом (як-от `pt_br`), Hugo розпізнає цей файл "
+"лише за умови, що для відповідної мови в `config.yaml`, `config-pdf.yaml` та "
+"`config-epub.yaml` також задано параметр `locale` (наприклад, `locale: pt-"
+"BR`).\n"
 
 #. type: Bullet: '3. '
 #: content/contributing/translations-setup.md
@@ -46912,8 +47099,10 @@ msgstr "Збережіть перекладений yaml-файл у git, над
 #. type: Bullet: '5. '
 #: content/contributing/translations-setup.md
 #, no-wrap
-msgid "Repeat for `themes/hugo-darktable-docs-epub-theme/i18n` and `themes/hugo-darktable-docs-pdf-theme/i18n`. These themes use shorter locale codes, using only the language code (e.g. `de.yaml`) or an underscore for regional variants (e.g. `pt_br.yaml`).\n"
-msgstr "Повторіть для `themes/hugo-darktable-docs-epub-theme/i18n` та `themes/hugo-darktable-docs-pdf-theme/i18n`. Ці теми використовують коротші коди локалей, використовуючи лише код мови (наприклад, `de.yaml`) з можливим додаванням регіональних варіантів після символу підкреслення (наприклад, `pt_br.yaml`).\n"
+msgid "Repeat for `themes/hugo-darktable-docs-epub-theme/i18n` and `themes/hugo-darktable-docs-pdf-theme/i18n`, with the same file names.\n"
+msgstr ""
+"Повторіть це для `themes/hugo-darktable-docs-epub-theme/i18n` та `themes/"
+"hugo-darktable-docs-pdf-theme/i18n`, використовуючи ті самі імена файлів.\n"
 
 #. type: Title #
 #: content/contributing/translations-setup.md
@@ -47270,8 +47459,12 @@ msgstr "Локальний запуск `hugo` для попереднього �
 #. type: Plain text
 #: content/contributing/workflow.md
 #, no-wrap
-msgid "[hugo](https://github.com/gohugoio/hugo) can also be executed locally to create a local live preview of the docs. This is useful to check for formatting, links etc. Install hugo through the means fitting your OS and make sure [dart-sass](https://sass-lang.com/install/) is installed/available in your path. \n"
-msgstr "Також можна запустити веб-сервер [Hugo](https://github.com/gohugoio/hugo) локально для створення локального попереднього перегляду документації. Це корисно для перевірки форматування, посилань тощо. Встановіть Hugo у спосіб, що підходить для вашої операційної системи, і переконайтеся, що [dart-sass](https://sass-lang.com/install/) встановлено і він доступний у вашому системному шляху (PATH). \n"
+msgid "[hugo](https://github.com/gohugoio/hugo) can also be executed locally to create a local live preview of the docs. This is useful to check for formatting, links etc. Install hugo through the means fitting your OS.\n"
+msgstr ""
+"Також можна запустити веб-сервер [Hugo](https://github.com/gohugoio/hugo) "
+"локально для створення локального попереднього перегляду документації. Це "
+"корисно для перевірки форматування, посилань тощо. Встановіть Hugo у спосіб, "
+"що підходить для вашої операційної системи.\n"
 
 #. type: Title ###
 #: content/contributing/workflow.md
@@ -47282,36 +47475,16 @@ msgstr "1. Використовуйте сумісну версію Hugo"
 #. type: Plain text
 #: content/contributing/workflow.md
 #, no-wrap
-msgid "The official deployment uses the latest version of hugo. \n"
-msgstr "Офіційне розгортання використовує останню версію Hugo. \n"
-
-#. type: Title ###
-#: content/contributing/workflow.md
-#, no-wrap
-msgid "2. Generate the stylesheets"
-msgstr "2. Згенеруйте таблиці стилів"
-
-#. type: Plain text
-#: content/contributing/workflow.md
-#, no-wrap
-msgid "Before you can preview the site with Hugo you need to generate the stylesheets:\n"
-msgstr "Перш ніж ви зможете переглянути сайт за допомогою Hugo, вам потрібно створити таблиці стилів:\n"
-
-#. type: Fenced code block
-#: content/contributing/workflow.md
-#, no-wrap
-msgid ""
-"cd ./themes/hugo-darktable-docs-theme/assets/\n"
-"npm ci --ignore-scripts\n"
+msgid "The official deployment uses the latest version of hugo. The theme needs version 0.158 or newer.\n"
 msgstr ""
-"cd ./themes/hugo-darktable-docs-theme/assets/\n"
-"npm ci --ignore-scripts\n"
+"Офіційне розгортання використовує останню версію Hugo. Тема сайту потребує "
+"версії 0.158 або новішої.\n"
 
 #. type: Title ###
 #: content/contributing/workflow.md
 #, no-wrap
-msgid "3. Start the preview"
-msgstr "3. Запустіть попередній перегляд"
+msgid "2. Start the preview"
+msgstr "2. Запустіть попередній перегляд"
 
 #. type: Plain text
 #: content/contributing/workflow.md
@@ -47980,8 +48153,10 @@ msgstr "Це генерує перекладений контент з PO-фай
 #. type: Plain text
 #: content/contributing/development-deployment.md
 #, no-wrap
-msgid "Requirements: `Hugo`, `dart-sass`, `npm`, `weasyprint`, and `po4a` for the translation step. \n"
-msgstr "Вимоги: `Hugo`, `dart-sass`, `npm`, `weasyprint` та `po4a` для кроку перекладу. \n"
+msgid "Requirements: `Hugo`, `dart-sass` (for the PDF and EPUB), `weasyprint`, and `po4a` for the translation step.\n"
+msgstr ""
+"Вимоги: `Hugo`, `dart-sass` (для PDF та EPUB), `weasyprint` та `po4a` для "
+"кроку перекладу.\n"
 
 #. type: Title ##
 #: content/contributing/development-deployment.md
@@ -48166,8 +48341,39 @@ msgstr "Тема"
 #. type: Plain text
 #: content/contributing/development-deployment.md
 #, no-wrap
-msgid "The theme is based on bootstrap 4 and heavily modified. The master branch is the source of truth for the theme. Changes are pushed to master first, then transferred to the deployed release-branches via `git cherry-pick -x`.\n"
-msgstr "Тема базується на Bootstrap 4 і зазнала значних змін. Гілка `master` є джерелом актуального коду теми. Зміни спочатку вносяться в `master`, а потім переносяться до опублікованих гілок релізів за допомогою команди `git cherry-pick -x`.\n"
+msgid "The theme is written in plain CSS and JavaScript and as opposed to the previous theme, has no other dependencies. Its structure and conventions are described in the [theme's README](https://github.com/darktable-org/dtdocs/blob/master/themes/hugo-darktable-docs-theme/README.md). The master branch is the source of truth for the theme. Changes are pushed to master first, then transferred to the deployed release-branches via `git cherry-pick -x`.\n"
+msgstr ""
+"Тема написана з використанням простого CSS та JavaScript і, на відміну від "
+"попередньої теми, не має жодних інших залежностей. Її структура описана у "
+"файлі [README цієї теми](https://github.com/darktable-org/dtdocs/blob/master/"
+"themes/hugo-darktable-docs-theme/README.md). Гілка `master` є джерелом "
+"актуального коду теми. Зміни спочатку вносяться в `master`, а потім "
+"переносяться до опублікованих гілок релізів за допомогою команди `git cherry-"
+"pick -x`.\n"
+
+#, no-wrap
+#~ msgid "Copy the file `en-us.yaml` and name the new file after your language using a locale code with a dash (e.g. `de-de.yaml`, `fr-fr.yaml`).\n"
+#~ msgstr "Скопіюйте файл `en-us.yaml` та назвіть новий файл своєю мовою, використовуючи код локалі через дефіс (наприклад, `de-de.yaml`, `fr-fr.yaml`).\n"
+
+#, no-wrap
+#~ msgid "Repeat for `themes/hugo-darktable-docs-epub-theme/i18n` and `themes/hugo-darktable-docs-pdf-theme/i18n`. These themes use shorter locale codes, using only the language code (e.g. `de.yaml`) or an underscore for regional variants (e.g. `pt_br.yaml`).\n"
+#~ msgstr "Повторіть для `themes/hugo-darktable-docs-epub-theme/i18n` та `themes/hugo-darktable-docs-pdf-theme/i18n`. Ці теми використовують коротші коди локалей, використовуючи лише код мови (наприклад, `de.yaml`) з можливим додаванням регіональних варіантів після символу підкреслення (наприклад, `pt_br.yaml`).\n"
+
+#, no-wrap
+#~ msgid "2. Generate the stylesheets"
+#~ msgstr "2. Згенеруйте таблиці стилів"
+
+#, no-wrap
+#~ msgid "Before you can preview the site with Hugo you need to generate the stylesheets:\n"
+#~ msgstr "Перш ніж ви зможете переглянути сайт за допомогою Hugo, вам потрібно створити таблиці стилів:\n"
+
+#, no-wrap
+#~ msgid ""
+#~ "cd ./themes/hugo-darktable-docs-theme/assets/\n"
+#~ "npm ci --ignore-scripts\n"
+#~ msgstr ""
+#~ "cd ./themes/hugo-darktable-docs-theme/assets/\n"
+#~ "npm ci --ignore-scripts\n"
 
 #, no-wrap
 #~ msgid ""
