@@ -96,7 +96,7 @@ For example, the shortcut `e double-press + pan`, can be activated by pressing `
 ## short and long presses
 
 By default, all key presses and button clicks in a shortcut are _short_, i.e., the key/button is pressed and immediately released. However, the last repetition of a key/button press in a shortcut can also be a _long_ one.
-You can turn a normal key/button press into a long press by simply holding it a little longer before releasing it (longer than double-click speed but shorter than twice double-click speed). This applies to key presses and mouse clicks alike.
+You can turn a normal key/button press into a long press by simply holding it a little longer before releasing it (longer than double-click duration but shorter than twice double-click duration). This applies to key presses and mouse clicks alike.
 Hence `e double-press` and `e long double-press` are two distinct shortcuts that can be assigned to different actions. The associated action triggers when the key is released, which entails that a shortcut ending with a long press cannot be used for a directional shortcut.
 
 ## movements in directional shortcuts
