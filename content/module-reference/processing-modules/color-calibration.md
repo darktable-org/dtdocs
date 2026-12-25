@@ -54,25 +54,47 @@ Chromatic adaptation is controlled within the Chromatic Adaptation Transformatio
 
 The _color calibration_ and _white balance_ modules can be automatically applied to perform chromatic adaptation for new edits by setting the workflow option ([preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)) to one of the _scene-referred_ options. If you prefer to perform all white balancing using only the _white balance_ module (without chromatic adaptation in _color calibration_), you may use the _display-referred (legacy)_ or the _none_ option. Neither option precludes the use of other modules (such as [_color balance RGB_](./color-balance-rgb.md)) for creative color grading further along the pixel pipeline.
 
-For new scene-referred edits of color raw images, _color calibration_ calculates the color of the light illuminating the scene (the illuminant) from the settings of the _white balance_ module: its illuminant is set to _from the white balance module_. In this case, you should use the _white balance_ module to ensure neutrals are correct from the start. Having correct neutrals helps modules such as _demosaic_ and _highlight reconstruction_.
+For new scene-referred edits of color raw images, _color calibration_ calculates the color of the light illuminating the scene (the illuminant) from the settings of the _white balance_ module: its illuminant is set to _from the white balance module_. In this case, you should use the _white balance_ module to ensure neutrals are correct from the start. Having correct neutrals helps modules such as _demosaic_ and _highlight reconstruction_; see [why both modules are needed](../../overview/workflow/setting-white-balance.md#color-calibration).
 
-Before darktable 5.8, new edits got an illuminant calculated from the camera Exif values. To do that now, select _as shot in camera_. To make that the default for new edits, create a [preset](../../darkroom/processing-modules/presets.md#creating-and-editing-presets), and mark it to be applied automatically. However, the previous behavior was to automatically switch to daylight, black body or custom illuminant, depending on the values read from Exif. Selecting _as shot in camera_, manually or via a preset, does not do this: select the daylight, black body or custom illuminant yourself.
+Before darktable 5.8, new edits got an illuminant calculated from the camera Exif values. To do that now, select
+_as shot in camera_. To make that the default for new edits, create a [preset](../../darkroom/processing-modules/presets.md#creating-and-editing-presets), and mark it to be applied
+automatically. However, the previous behavior was to automatically switch to daylight, black body or custom illuminant,
+depending on the values read from Exif. Selecting _as shot in camera_, manually or via a preset, does not do this:
+select the daylight, black body or custom illuminant yourself.
 
-The processing logic is the same, no matter whether the illuminant is calculated from the settings of the _white balance_ module, from camera Exif values, picked from the image in _color calibration_, or set using the sliders of _color calibration_. The illuminant is then used to balance the scene, performing operations in a color space based on the responses of human cone (color vision) cells. The result is chromatic adaptation, which makes grays and whites neutral and also renders colors more faithfully than scaling values in the camera's color space, as the _white balance_ module does.
+The processing logic is the same, no matter whether the illuminant is calculated from the settings of the _white balance_
+module, from camera Exif values, picked from the image in _color calibration_, or set using the sliders of
+_color calibration_. The illuminant is then used to balance the scene, performing operations in a color space based on
+the responses of human cone (color vision) cells. The result is chromatic adaptation, which makes grays and whites
+neutral and also renders colors more faithfully than scaling values in the camera's color space, as the _white balance_
+module does.
 
-For consistency, the _color calibration_ module's default settings always assume that the standard matrix is used in the _input color profile_ module -- any non-standard settings in this module are ignored. However, _color calibration_'s defaults can read any auto-applied preset in the _white balance_ module.
+For consistency, the _color calibration_ module's default settings always assume that the standard matrix is used in the
+_input color profile_ module -- any non-standard settings in this module are ignored. However, _color calibration_'s
+defaults can read any auto-applied preset in the _white balance_ module.
 
 ## mixed lighting
 
-Unlike the _white balance_ module, _color calibration_ can be used with [masks](../../darkroom/masking-and-blending/masks/_index.md). This means that you can selectively correct different parts of the image to account for differing light sources. Even then, set _white balance_ according to the dominant illuminant. Then use one _color calibration_ instance with the illuminant set to _from the white balance module_, masked to the area lit by the dominant light, and use suitably chosen illuminants for the other instances that have complementary masks. With two instances, the simplest way is to add the mask of the first instance to the second as a [raster mask](../../darkroom/masking-and-blending/masks/raster.md) and invert it. This keeps the controls of _white balance_ enabled, and early modules such as _demosaic_ get the white balance of the dominant illuminant.
+Unlike the _white balance_ module, _color calibration_ can be used with [masks](../../darkroom/masking-and-blending/masks/_index.md). This means that you can selectively
+correct different parts of the image to account for differing light sources. Even then, set _white balance_ according to
+the dominant illuminant. Then use one _color calibration_ instance with the illuminant set to
+_from the white balance module_, masked to the area lit by the dominant light, and use suitably chosen illuminants for
+the other instances that have complementary masks. With two instances, the simplest way is to add the mask of the first
+instance to the second as a [raster mask](../../darkroom/masking-and-blending/masks/raster.md) and invert it. This keeps the controls of _white balance_ enabled, and
+early modules such as _demosaic_ get the white balance of the dominant illuminant.
 
 ## "creative" white balance
 
-Chromatic adaptation is not intended for "creative" use. Its primary goal is to technically correct the white balance of the image. For creative color operations (e.g. warming / cooling the image), it is usually better to use other modules such as [_color balance rgb_](./color-balance-rgb.md).
+Chromatic adaptation is not intended for "creative" use. Its primary goal is to technically correct the white balance of
+the image. For creative color operations (e.g. warming / cooling the image), it is usually better to use other modules
+such as [_color balance rgb_](./color-balance-rgb.md).
 
 ## CAT tab workflow
 
-The default illuminant is _from the white balance module_. When this option is selected, _color calibration_ relies on the coefficients set in the _white balance_ module, whether via _as shot_, a camera preset, the temperature/tint or RGB sliders, or its picker. It needs [_prepare data for color calibration_](./white-balance.md#prepare-data-for-color-calibration) checked in _white balance_. Otherwise, both modules show a warning; see [when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked).
+The default illuminant is _from the white balance module_. When this option is selected, _color calibration_ relies on
+the coefficients set in the _white balance_ module, whether via _as shot_, a camera preset, the temperature/tint or RGB
+sliders, or its picker. It needs [_prepare data for color calibration_](./white-balance.md#prepare-data-for-color-calibration) checked in _white balance_. Otherwise,
+both modules show a warning; see [when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked).
 
 Alternatively, select _as shot in camera_ to calculate the illuminant from the camera's Exif white balance. You can also use the [picker](../../darkroom/processing-modules/module-controls.md#pickers) (to the right of the color patch) to select a neutral color from the image or, if one is unavailable, select the entire image. In this case, the algorithm finds the average color within the chosen area and sets that color as the illuminant. This method relies on the "gray-world" assumption, which predicts that the average color of a natural scene will be neutral. This method will not work for artificial scenes, for example those with painted surfaces.
 
