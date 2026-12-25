@@ -141,3 +141,14 @@ _white balance_ is set to (except _camera reference_, which hides the checkbox):
 _white balance_ then only changes the brightness (a side effect of scaling the RGB channels).
 
 For details, please see the documentation of [_white balance_](../../module-reference/processing-modules/white-balance.md) and [_color calibration_](../../module-reference/processing-modules/color-calibration.md).
+
+# special cases
+
+- neither _white balance_ nor _color calibration_ is enabled for true monochrome raw files, as cameras producing them
+  lack a color filter and the files provide no color information and have no color channels. _white balance_ cannot be
+  enabled at all, and a message reminds the user about this. _color calibration_ can be enabled, for example to create
+  a tint via channel mixing, but is of limited use.
+- for non-raw images, both modules start disabled, but can be enabled if needed.
+- for color raw files, only _white balance_ is enabled, with _prepare data for color calibration_ unchecked, if the
+  [workflow](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults) is set to _none_ or
+  _display-referred (legacy)_.

@@ -142,13 +142,16 @@ Line numbers at `f15188ea`.
   - [x] **:45**: the chain moves to the page; "camera reference" is no longer the
     modern workflow's setting (issue 04). Done on 2026-12-20 (now `:53`):
     links to the page's "the role of input color profile"
-  - [ ] Optional, **:49**: rewritten in `4ab7e6cf`; it keeps one sentence on
-    why neutrals matter (demosaic, highlight reconstruction). A link to the
-    page would fit there
-- [ ] `module-reference/processing-modules/input-color-profile.md`: **new
+  - [x] Optional, **:49**: rewritten in `4ab7e6cf`; it keeps one sentence on
+    why neutrals matter (demosaic, highlight reconstruction). Done on
+    2026-12-25: it links to the page's "color calibration" section
+- [x] `module-reference/processing-modules/input-color-profile.md`: **new
   sentence**: with "prepare data for color calibration" ticked in white
   balance, this module replaces white balance's multipliers with the camera
-  reference ones before applying the matrix; link to the page
+  reference ones before applying the matrix; link to the page.
+  Done on 2026-12-25 as a pointer only (user's decision): the replacement is
+  a technical detail with no control in this module, so the page says that
+  the module plays a role and links to "the role of input color profile"
 - [x] `preferences-settings/processing.md:39` and
   `guides-tutorials/batch-editing.md:46`: a link to the page, with the
   corrections listed (and ticked) in issue 04. `processing.md` done on
@@ -232,12 +235,13 @@ Missing compared with the outline:
   the subsection says the checkbox is checked by default for new
   scene-referred edits of color raw images, and the section intro's typo is
   fixed.
-- [ ] **Section 5, other cases**: display-referred and "none" (no color
+- [x] **Section 5, other cases**: display-referred and "none" (no color
   calibration by default), non-raw images (color calibration not
-  auto-applied, checkbox unticked), monochrome raws.
+  auto-applied, checkbox unticked), monochrome raws. Done on 2026-12-25 as
+  a separate section at the end of the page, "special cases"; checked
+  against the source.
 - **Links to the page**: ticked in "Manual changes" above. `process.md`
-  links to it since 2026-12-19. Still missing from
-  `input-color-profile.md`.
+  links to it since 2026-12-19, `input-color-profile.md` since 2026-12-25.
 
 Changed on 2026-12-19: the intro says the settings are in
 two modules; "white balance for the impatient" says the processing spans

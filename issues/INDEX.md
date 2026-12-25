@@ -38,25 +38,15 @@ The user writes the manual text. The agent reviews it, suggests wording in
 chat, runs the link check and keeps these issue files up to date.
 
 The wrong text is corrected, except for one small, optional inaccuracy in
-05, and issues 01-09 and 11 are
-done (details under "Progress"). What is left are missing explanations, in
-the recommended order:
+05, and issues 01-09, 11 and 13 are
+done (details under "Progress"). What is left, in the recommended order:
 
-1. **13, workflow page**:
-   - section 5, "other cases": display-referred and "none" workflows,
-     non-raw images, monochrome raws. The facts are in the issue file's
-     outline, item 5. Suggested place: the end of "technical details",
-     before "notes on interactions"
-   - `input-color-profile.md`: one sentence on the replacement of white
-     balance's coefficients, with a link to the workflow page's "the role of
-     input color profile"
-2. **10**: the mired step, one sentence per module if at all.
-3. **12**: needs the user's decision (document the limitation, or wait for a
+1. **10**: the mired step, one sentence per module if at all.
+2. **12**: needs the user's decision (document the limitation, or wait for a
    code change). Low priority.
-4. Optional points left in 02, 04 (pointers from highlight
-   reconstruction and demosaic), 05 and 13 (a link to the workflow page
-   after "Having correct neutrals helps", `color-calibration.md:57`).
-5. Optional wording in the workflow page's "set the illuminant once",
+3. Optional points left in 02, 04 (pointers from highlight
+   reconstruction and demosaic) and 05.
+4. Optional wording in the workflow page's "set the illuminant once",
    suggested on 2026-12-23 (check whether it was already changed):
    - `:123`: color calibration's own illuminant is needed for the
      *additional* lights in mixed lighting; the main light still follows
@@ -194,7 +184,13 @@ On 2026-12-23:
 On 2026-12-25:
 - white balance: what stays available while the controls are locked, in the
   note under "module controls", under _settings_ and under _prepare data for
-  color calibration_ (03). Build and link check: no problems.
+  color calibration_ (03)
+- links to the workflow page from input color profile (a pointer, without
+  the replacement of the coefficients) and from color calibration's "Having
+  correct neutrals helps" (13)
+- the workflow page: new section "special cases" (monochrome raws, non-raw
+  images, display-referred and "none" workflows) (13)
+- build and link check of the changed pages: no problems.
 
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
 included, in the white balance, color calibration, setting white balance,
@@ -213,7 +209,7 @@ includes white balance) were merged into darktable; both are now under
 
 ## New page: the overview the module pages link to
 
-- [ ] [13 New page "setting white balance" in the workflow section](13-white-balance-workflow-page.md)
+- [x] [13 New page "setting white balance" in the workflow section](13-white-balance-workflow-page.md)
   `overview/workflow/setting-white-balance.md`: first version written (`60ddaef1`);
   both module pages link to it (`315a096b`). New section "notes on
   interactions" (the lock, the unticked checkbox). `process.md` links to it
@@ -221,8 +217,8 @@ includes white balance) were merged into darktable; both are now under
   2026-12-20: a paragraph in "for the impatient" on the difference between
   the modules, the section "creative" white balance, and the theory grouped
   under "technical details". On 2026-12-23: when to set the
-  illuminant in color calibration. Missing: the "other cases" section, and a link from
-  `input-color-profile.md`.
+  illuminant in color calibration. On 2026-12-25: a link from
+  `input-color-profile.md`, and the section "special cases".
 
 ## Shipped in master: must be documented
 
