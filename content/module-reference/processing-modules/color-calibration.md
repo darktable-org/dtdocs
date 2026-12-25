@@ -151,6 +151,10 @@ temperature
 
 : This control is only provided for illuminants that lie near the Planckian locus and provides fine-adjustment along that locus. For other illuminants the concept of "color temperature" doesn't make sense, so no temperature slider is provided.
 
+: The temperature is not adjusted in a numerically uniform way (the same number of kelvins on each scroll or arrow-key press),
+but rather using mireds, which is more perceptually uniform. For details, see [_temperature_](./white-balance.md#temperature)
+in _white balance_.
+
 hue
 : For custom white balance, set the _hue_ of the illuminant color in LCh color space (derived from CIE Luv space).
 

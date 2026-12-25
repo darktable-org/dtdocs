@@ -3,8 +3,8 @@
 ## Status
 
 Merged on 2026-11-23: PR #23237 (`9bdd928b99`), release note
-`RELEASE_NOTES.md:325-330` (UI/UX Improvements). Must be documented, if at
-all.
+`RELEASE_NOTES.md:325-330` (UI/UX Improvements). Documented on
+2026-12-25; nothing left.
 
 ## What it changes
 
@@ -20,9 +20,10 @@ larger. Dragging and typed values are unchanged; params are unchanged.
 
 ## Manual changes
 
-- [ ] `module-reference/processing-modules/white-balance.md:44-45` and
+- [x] `module-reference/processing-modules/white-balance.md:44-45` and
   `color-calibration.md:110-113` (temperature): one sentence each on the
-  step, if at all.
+  step, if at all. Done on 2026-12-25: white balance explains the step,
+  color calibration has a short version and links there.
 - The manual documents no per-slider step sizes elsewhere:
   `darkroom/processing-modules/module-controls.md:38-43` only describes the
   Shift (x10) and Ctrl (/10) modifiers, which apply to the mired step too.

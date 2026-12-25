@@ -61,7 +61,12 @@ preset list, remain available at all times.
 This section provides scene-illuminant _temperature_ and _tint_ controls to adjust the white balance of the image. Click on the _scene illuminant temp_ section label to cycle between 3 different [color modes](#colored-sliders) for the temperature/tint sliders.
 
 temperature
-: Set the color temperature in kelvin.
+: Set the color temperature in kelvin. Each scroll or arrow-key step changes it by 1 [mired](https://en.wikipedia.org/wiki/Mired).
+This ensures that scrolling with the mouse wheel or adjustments made using the arrow keys result in steps that
+have a similar visual effect. A 4 K step at 2000 K changes the color about the same way as a 25 K change does at 5000 K,
+or a 100 K step at 10000 K. A fixed step size, for example 50 K, would be too coarse at low temperatures, and would make
+hardly any difference at the high end of the range. The usual modifiers (Ctrl, Shift) can be used to make the step
+size smaller or larger, respectively.
 
 tint
 : Alter the color tint of the image, from magenta (tint < 1) to green (tint > 1).

@@ -38,15 +38,14 @@ The user writes the manual text. The agent reviews it, suggests wording in
 chat, runs the link check and keeps these issue files up to date.
 
 The wrong text is corrected, except for one small, optional inaccuracy in
-05, and issues 01-09, 11 and 13 are
+05, and issues 01-11 and 13 are
 done (details under "Progress"). What is left, in the recommended order:
 
-1. **10**: the mired step, one sentence per module if at all.
-2. **12**: needs the user's decision (document the limitation, or wait for a
+1. **12**: needs the user's decision (document the limitation, or wait for a
    code change). Low priority.
-3. Optional points left in 02, 04 (pointers from highlight
+2. Optional points left in 02, 04 (pointers from highlight
    reconstruction and demosaic) and 05.
-4. Optional wording in the workflow page's "set the illuminant once",
+3. Optional wording in the workflow page's "set the illuminant once",
    suggested on 2026-12-23 (check whether it was already changed):
    - `:123`: color calibration's own illuminant is needed for the
      *additional* lights in mixed lighting; the main light still follows
@@ -190,6 +189,8 @@ On 2026-12-25:
   correct neutrals helps" (13)
 - the workflow page: new section "special cases" (monochrome raws, non-raw
   images, display-referred and "none" workflows) (13)
+- white balance and color calibration: the temperature sliders' mired step
+  (10)
 - build and link check of the changed pages: no problems.
 
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
@@ -261,7 +262,7 @@ includes white balance) were merged into darktable; both are now under
   balance between raws of one camera model and between non-raw images.
   `copy-paste.md` done on 2026-12-21, white balance's "usage warning" on
   2026-12-22.
-- [ ] [10 Temperature sliders step in mired](10-conditional-temperature-mired-step.md)
+- [x] [10 Temperature sliders step in mired](10-conditional-temperature-mired-step.md)
   merged (PR #23237). One sentence per module, if at all.
 - [x] [11 Plain paste includes white balance between images of the same camera](11-conditional-plain-paste-same-camera.md)
   merged (PR #23298). The manual changes are in issue 08, done on
