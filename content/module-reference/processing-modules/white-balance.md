@@ -46,10 +46,13 @@ White balance is not intended for "creative" use. Its primary goal is to technic
 ---
 
 **Note**: most controls in _white balance_ are disabled if _color calibration_ is used for chromatic adaptation
-and no such instance has the illuminant set to [_from the white balance module_](./color-calibration.md#cat-tab-controls).
-The _white balance_ module then displays the message "the white balance is controlled in the color calibration module".
-The reason is that white balance should normally be controlled in one place, either in _white balance_ or in _color calibration_;
-for details, see [set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
+and no such instance has the [_illuminant_](./color-calibration.md#illuminant) set to _from the white balance module_.
+The reason is that white balance should normally be controlled in one place, either in _white balance_ or in
+_color calibration_; for details, see
+[set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
+When controls are disabled, the module displays the message "the white balance is controlled in the color calibration module".
+Controls that remain available are specifically mentioned below. Generic controls, such as the module's reset button and
+preset list, remain available at all times.
 
 ---
 
@@ -66,7 +69,10 @@ tint
 ## white balance presets
 
 settings
-: Choose from a predetermined list of white balances. The available settings are derived from the presets available in the camera used to take the photograph. The following options are provided in addition to any camera-defined white balance presets.
+: Choose from a predetermined list of white balances. The available settings are derived from the presets available in
+the camera used to take the photograph. The presets depend on the camera model, and typically include choices like
+_direct sunlight_, _shade_, _cloudy_, potentially more. The following options are provided in addition to any such
+camera-defined white balance presets.
 
 : - _as shot_: The white balance as reported by the camera
 
@@ -78,27 +84,37 @@ settings
 
 : For convenience these modes can also be set by clicking on one of the buttons in the [button bar](#button-bar) above the _settings_ drop-down.
 
+: **Note**: When _color calibration_ is used for chromatic adaptation, and its illuminant is not set to _from the white balance module_,
+only _as shot_, _user modified_ and _camera reference_ are available; all camera-specific presets are disabled.
+
 prepare data for color calibration
-: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. This
-option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact
-method of applying white balance), and is therefore checked by default if using one of the _scene-referred_ workflows.
+: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_.
+When _white balance_ is set to _camera reference_ mode, the checkbox is not applicable and is therefore hidden.
+
+: This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation
+(a more exact method of applying white balance), and is therefore checked by default if using one of the
+_scene-referred_ workflows.
 See
 [setting white balance > when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked)
 for what happens if it is unchecked.
 
-: On the other hand, _prepare data for color calibration_ only makes sense if _color calibration_ does chromatic adaptation,
-which, by default, is not the case in the _display-referred (legacy)_ and _none_ workflows (see
-[preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)).
-Therefore, it remains unchecked by default in those cases.
+: On the other hand, _prepare data for color calibration_ only makes sense if _color calibration_ does chromatic adaptation.
+The workflows _display-referred (legacy)_ and _none_ assume only _white balance_ is used
+(see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)).
+Therefore, _prepare data for color calibration_ remains unchecked by default in those cases.
 
 : For the technical background, please see
 [setting white balance > the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).
 
 : **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since
-_prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been
-removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
+_prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The
+equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
 
-: **Note**: the checkbox must remain unticked if using the camera matrix [workaround](color-calibration.md#caveats) with _color calibration_.
+: **Note**: this control remains available even when _color calibration_ is used for chromatic adaptation with an
+illuminant other than _from the white balance module_. In that case, _white balance_ would normally be set to _as shot_
+with the checkbox ticked. Another typical scenario is the use of the matrix [workaround](color-calibration.md#caveats),
+when it must be unticked.
+
 
 finetune
 : Finetune a camera-specific white balance preset. This is only shown if it is available for the camera in question. The direction of adjustment is dependent on the provided presets. If your camera doesn't have white balance presets available, check [this guide](https://github.com/darktable-org/darktable/wiki/White-balance-presets) to see how you can submit your own.

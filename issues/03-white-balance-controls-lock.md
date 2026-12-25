@@ -46,7 +46,7 @@ there" (`temperature.c:2298-2305`).
 ## Manual changes
 
 `module-reference/processing-modules/white-balance.md`:
-- [ ] new section (after module controls, or a note at the top): the rule, what
+- [x] new section (after module controls, or a note at the top): the rule, what
   is locked and what is not, the label, the two ways to unlock, and the
   reason (one place to set the white balance).
 
@@ -81,6 +81,12 @@ page, so that the module pages don't repeat it.
   (more than the one sentence planned). Ticked above. The part on setting
   the white balance in color calibration (issue 13, section 2) is not
   written yet; when it is, it can link to this section.
+
+On 2026-12-25 the white balance page got what stays available: the generic
+controls (reset, presets) in the note under "module controls", the three
+modes under _settings_, and the checkbox in its own entry, with the two
+typical setups while the controls are locked (_as shot_ with the checkbox
+ticked; the "caveats" workaround with it unticked). Nothing left.
 
 ## Questions users asked (thread)
 

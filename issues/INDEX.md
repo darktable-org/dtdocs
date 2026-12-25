@@ -32,42 +32,44 @@ that day's work, and their line numbers as approximate (search for the
 quoted text). Notes from 2026-12-19 on give a date and the line numbers on
 that date. Hashes on dtdocs master and darktable master stay valid.
 
-## What's next (handoff, 2026-12-23)
+## What's next (handoff, 2026-12-25)
 
-Recommended order: first the text that is now wrong, then the missing
-explanations.
+The user writes the manual text. The agent reviews it, suggests wording in
+chat, runs the link check and keeps these issue files up to date.
 
-Done since the last handoff:
-- 2026-12-20: issue 04's corrections (preferences > processing, color
-  calibration's "This technical white balancing", batch editing, the
-  "creative" sentences, `process.md:30`); only its optional pointers are
-  left (item 5). Settled: color calibration's first use case (`:39`)
-  stays as it is.
-- 2026-12-21 and 2026-12-22: issue 08 (and with it 11): the copy and paste
-  page, and white balance's "usage warning", since renamed "a note on rgb
-  coefficients".
-- 2026-12-22: issue 06, "CAT warnings" (all four warnings, issue 02's
-  checkbox link, a note under _adaptation_ on the greyed-out menu, and a
-  "warning messages" section on the white balance page); issue 07, the
-  "caveats" steps (untick the checkbox, an auto-applied color calibration
-  preset with "as shot in camera") and white balance's note on the
-  workaround. Small code problems found on the way (tooltips) are tracked
-  in darktable issue #23586.
-- 2026-12-23: issue 09, a note on extreme light on the white balance page;
-  issue 13, when to set the illuminant in color calibration (a paragraph in
-  "set the illuminant once", replaces the planned section 2).
+The wrong text is corrected, except for one small, optional inaccuracy in
+05, and issues 01-09 and 11 are
+done (details under "Progress"). What is left are missing explanations, in
+the recommended order:
 
-1. **13, workflow page**: section 5
-   (other cases: display-referred and "none", non-raw images, monochrome
-   raws); a link from `input-color-profile.md`.
-2. **03**: the white balance page doesn't say what stays available while
-   its controls are locked.
-3. **10**: the mired step, one sentence per module if at all.
-4. **12**: needs a decision (document the limitation, or wait for a code
-   change). Low priority.
-5. Optional points left in 02, 04 (pointers from highlight
+1. **13, workflow page**:
+   - section 5, "other cases": display-referred and "none" workflows,
+     non-raw images, monochrome raws. The facts are in the issue file's
+     outline, item 5. Suggested place: the end of "technical details",
+     before "notes on interactions"
+   - `input-color-profile.md`: one sentence on the replacement of white
+     balance's coefficients, with a link to the workflow page's "the role of
+     input color profile"
+2. **10**: the mired step, one sentence per module if at all.
+3. **12**: needs the user's decision (document the limitation, or wait for a
+   code change). Low priority.
+4. Optional points left in 02, 04 (pointers from highlight
    reconstruction and demosaic), 05 and 13 (a link to the workflow page
    after "Having correct neutrals helps", `color-calibration.md:57`).
+5. Optional wording in the workflow page's "set the illuminant once",
+   suggested on 2026-12-23 (check whether it was already changed):
+   - `:123`: color calibration's own illuminant is needed for the
+     *additional* lights in mixed lighting; the main light still follows
+     white balance
+   - `:129`: "broken profile matrices" is stronger than what "caveats" says
+     ("most likely comes from issues with the standard input matrix")
+
+Settled, don't reopen: color calibration's first use case
+(`color-calibration.md:39`) stays as it is; no separate section on when to
+use color calibration instead of white balance (it is a paragraph in "set
+the illuminant once"); the planned hue and chroma controls of white balance
+are not for the 5.8 manual (issue 09 lists what to revise later). Small code
+problems found on the way (tooltips) are tracked in darktable issue #23586.
 
 Also:
 - the forum thread was last read on 2026-12-13 (post #185): re-read the
@@ -189,6 +191,11 @@ On 2026-12-23:
   balance' (05, 13)
 - build and link check of both pages and color calibration: no problems.
 
+On 2026-12-25:
+- white balance: what stays available while the controls are locked, in the
+  note under "module controls", under _settings_ and under _prepare data for
+  color calibration_ (03). Build and link check: no problems.
+
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
 included, in the white balance, color calibration, setting white balance,
 process, preferences > processing, batch editing and highlight
@@ -197,7 +204,8 @@ color calibration and copy and paste pages.
 
 Each issue file has a "Status" section: what is left, and a review of the
 text written so far. Most are dated 2026-12-13; 06, 07 and 08 were updated
-on 2026-12-22, and 04 and 13 have notes from 2026-12-19 and 2026-12-20.
+on 2026-12-22, 09 on 2026-12-23, 03 on 2026-12-25, and 04 and 13 have notes from 2026-12-19
+on (13 up to 2026-12-23).
 
 Since the list was written, issues 10 (mired step) and 11 (plain paste
 includes white balance) were merged into darktable; both are now under
@@ -227,11 +235,12 @@ includes white balance) were merged into darktable; both are now under
   The entry links to the workflow page's unchecked-checkbox subsection
   (`2d3add32`), and is split into paragraphs (`e5bfe6c2`). "CAT warnings"
   links to it since 2026-12-22 (issue 06). One optional point left.
-- [ ] [03 white balance controls are locked unless color calibration follows white balance](03-white-balance-controls-lock.md)
+- [x] [03 white balance controls are locked unless color calibration follows white balance](03-white-balance-controls-lock.md)
   explanation moved to the workflow page's "set the illuminant once"
   section (rule, reason, how to unlock); white balance keeps a short note
   (rule, reason, label), color calibration one sentence and a link
-  (`2d3add32`). Missing on the white balance page: what stays available.
+  (`2d3add32`). What stays available is on the white balance page since
+  2026-12-25.
 - [x] [04 Where to set the white balance now (workflow guidance)](04-where-to-set-white-balance.md)
   the white balance note is rewritten and the module pages link to the
   workflow page; `process.md` is updated (2026-12-19). On 2026-12-20:
