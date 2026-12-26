@@ -52,6 +52,51 @@ One option would be to apply chromatic adaptation only after demosaicing. Howeve
 
 The solution implemented by darktable is to scale RGB channels in _white balance_, ensuring proper neutrals and approximately correct colors, and then refine that in _color calibration_. An important step connecting the two modules is _input color profile_.
 
+The diagram illustrates the flow for color raw images, using the scene-referred defaults. The center column shows processing steps and the data passed between them; the arrows on the sides show the _white balance_ settings that _input color profile_ and _color calibration_ read.
+
+```goat
+                                             raw data
+                                                |  sensor R/G/B readings
+                                                v
+                        .----------------------------------------------.
+           .------------+                white balance                 +-------------.
+           |            |             scales the channels              |             |
+           |            '-----------------------+----------------------'             |
+           |                                    |  balanced R/G/B values             |
+           |                                    v                                    |
+           |            .----------------------------------------------.             |
+           |            |           highlight reconstruction           |             |
+                        '-----------------------+----------------------'             |
+       checkbox                                 |  balanced R/G/B values             |
+         state                                  v                                    |
+                        .----------------------------------------------.             |
+           |            |                   demosaic                   |             |
+           |            '-----------------------+----------------------'
+           |                                    |  RGB pixels                  white balance
+           |                                    v                              coefficients
+           |            .----------------------------------------------.
+           |            |             input color profile              |             |
+           |            |                                              |             |
+           |            |  1. if "prepare data for color calibration"  |             |
+           '----------->|     is checked in white balance, replaces    |             |
+                        |     the white balance coefficients with the  |             |
+                        |     camera reference ones                    |             |
+                        |  2. applies the profile                      |             |
+                        '-----------------------+----------------------'             |
+                                                |  RGB pixels in the                 |
+                                                |  working color space               |
+                                                v                                    |
+                        .----------------------------------------------.             |
+                        |              color calibration               |             |
+                        |          calculates the illuminant,          |<------------'
+                        |                adapts colors                 |
+                        '-----------------------+----------------------'
+                                                |  white balanced pixels
+                                                v
+
+                                          later modules
+```
+
 ### the role of input color profile
 
 This module maps color representation from the input color space to darktable's working space. The use of the working space helps isolate processing from differences between inputs. Additionally, and this is important for the white balancing workflow, _input color profile_ can undo the channel scaling performed by _white balance_, and re-scale the data using the camera reference coefficients, which the camera profile and _color calibration_ need. This replacement is performed if the [_prepare data for color calibration_](../../module-reference/processing-modules/white-balance.md#prepare-data-for-color-calibration) checkbox is ticked in _white balance_ (the default for new scene-referred edits of color raw files).
