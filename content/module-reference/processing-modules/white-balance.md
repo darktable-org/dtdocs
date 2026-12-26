@@ -83,7 +83,7 @@ prepare data for color calibration
 
 : This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact method of applying white balance), and is therefore checked by default if using one of the _scene-referred_ workflows.
 
-: See [setting white balance > when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked) for what happens if it is unchecked.
+: For the effect of unchecking it, see [setting white balance](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked).
 
 : On the other hand, _prepare data for color calibration_ only makes sense if _color calibration_ does chromatic adaptation. The workflows _display-referred (legacy)_ and _none_ assume only _white balance_ is used (see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)). Therefore, _prepare data for color calibration_ starts unchecked in those cases, and should be left like that.
 
