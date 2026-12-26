@@ -32,7 +32,9 @@ The following sections explain the processing details and how the two modules wo
 
 ## white balance
 
-_white balance_ is a module that works by scaling the RGB channels. Even that simple processing happens in one of two ways:
+_white balance_ is a module that works by scaling the RGB channels. That is not how we describe light sources; we would use the words "tint" and "color temperature". It is also not how we speak about light conditions ("bright daylight", "cloudy", "warm light from an incandescent bulb"); similar terms are used for in-camera white balance options. The _white balance_ module provides both kinds of controls (temperature and tint, as well as the camera's white balance options, if available), but applies both as RGB coefficients (numbers used to scale the color channels).
+
+Once the coefficients are determined, processing happens in one of two ways:
 - for RGB images, such as JPEG and TIFF files, each pixel already provides all three components. The pixels' channels are then scaled independently according to the white balance coefficients.
 - for most raw images, each pixel (sometimes called a _sensel_, '**sen**sor **el**ement') provides only **one** channel's reading, which is scaled by the coefficient belonging to the sensel's color channel.
 
