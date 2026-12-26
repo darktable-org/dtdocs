@@ -69,7 +69,7 @@ Line numbers at `315a096b`.
   "display-referred (legacy)" and "none"), and a link to the workflow page's
   "input color profile" section for what it does.
 - [x] **button bar sentence**: back under "settings" (`:69`, `315a096b`).
-- [ ] Optional: say that "as shot" (`:61`) is the default mode, with
+- [x] Optional (done on 2026-12-26, without the checkbox part): say that "as shot" (`:61`) is the default mode, with
   the checkbox ticked in scene-referred edits of raws. `:34` already says the
   defaults come from the camera's white balance.
 

@@ -100,6 +100,11 @@ the guidance.
   "auto-apply pixel workflow defaults") and says they assume data scaled
   with the camera reference (D65) coefficients and converted by input
   color profile; it still links to color calibration's CAT section
+- [x] `module-reference/processing-modules/highlight-reconstruction.md:124`:
+  desaturating clipped highlights to white was called impossible, because
+  white was not defined yet. Done on 2026-12-26: it can be problematic unless
+  white balance and color calibration use the same illuminant. The "arbitrary
+  3D signal" sentence stays.
 - [ ] Optional: `module-reference/processing-modules/highlight-reconstruction.md:42`
   (was `:36`; the page changed upstream in `d9e0d60a`), `demosaic.md:94`: a
   pointer that a correct white balance in the white balance module helps

@@ -79,7 +79,7 @@ the camera used to take the photograph. The presets depend on the camera model, 
 _direct sunlight_, _shade_, _cloudy_, potentially more. The following options are provided in addition to any such
 camera-defined white balance presets.
 
-: - _as shot_: The white balance as reported by the camera
+: - _as shot_: The white balance as reported by the camera. This is the default.
 
 : - _from image area_: Draw a rectangle over a neutral color in the image to calculate white balance from that area.
 

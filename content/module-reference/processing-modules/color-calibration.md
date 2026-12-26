@@ -202,7 +202,10 @@ The chromatic adaptation in this module relies on a number of assumptions about 
 
 -   "double CAT applied" with multiple _color calibration_ instances
 
-    If two or more instances of _color calibration_ have been created, each attempting to perform chromatic adaptation, an error will be shown on the second instance. This could be a valid use case (for instance where masks have been set up to apply different white balances to different non-overlapping areas of the image) in which case the warnings can be ignored. For most other cases, chromatic adaptation should be disabled in one of the instances to avoid double-corrections.
+    If two or more instances of _color calibration_ have been created, each attempting to perform chromatic adaptation,
+    an error will be shown on the second instance, unless it uses a mask. Multiple instances using masks is a valid use
+    case, enabling you to deal with [mixed lighting](#mixed-lighting). For most other cases, chromatic adaptation should
+    be disabled in one of the instances to avoid double-corrections.
 
     By default, if an instance of the _color calibration_ module is already performing chromatic adaptation, each new instance you create will automatically have its adaptation set to _none (bypass)_ to avoid this "double-correction" error.
 

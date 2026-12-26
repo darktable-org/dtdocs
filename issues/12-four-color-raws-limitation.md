@@ -2,8 +2,9 @@
 
 ## Status
 
-Open in the darktable issue notes, decision needed; low priority (4-color
-CYGM/RGBE cameras are very rare). Recorded in
+Decided on 2026-12-25: no manual change. The user considers it a bug, not a
+feature to document. The bug is still open, low priority (4-color CYGM/RGBE
+cameras are very rare). Recorded in
 `/tmp/dt-issues/open/channelmixerrgb-from-wb-illuminant-ignores-fourth-multiplier/`.
 Still the case in master `dad43d1ae5`: the illuminant is offered for every
 raw with a color matrix (`channelmixerrgb.c:4310-4311`), and
@@ -25,7 +26,7 @@ Options in the code notes: hide the illuminant for 4-color raws
 
 ## Manual changes, if documented
 
-- [ ] `module-reference/processing-modules/color-calibration.md:108`, at the
+- [x] No change (decided 2026-12-25). Was: `module-reference/processing-modules/color-calibration.md:108`, at the
   new illuminant (issue 01): one sentence that on 4-color raws it ignores the
   4th channel, and to use another illuminant there. Skip if the code changes
   first.

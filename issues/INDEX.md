@@ -16,10 +16,11 @@ Sources:
   were re-checked against `d6d030cac9` on 2026-12-22, with its line numbers
 - the user discussion on discuss.pixls.us,
   [color calibration for any white balance (PR merged)](https://discuss.pixls.us/t/color-calibration-for-any-white-balance-pr-merged/61958),
-  posts 1-185, last read on 2026-12-13 (text copy:
-  `/tmp/pixls-61958/thread-2026-12-13.txt`). Posts are cited as "thread #N";
+  posts 1-191, last read on 2026-12-26 (text copy:
+  `/tmp/pixls-61958/thread-2026-12-26.txt`; #190 is missing from it). Posts are cited as "thread #N";
   append `/N` to the thread URL to open one. The issue files were written from
-  posts 1-134; posts 135-185 were added on 2026-12-13. The thread began with
+  posts 1-134; posts 135-185 were added on 2026-12-13, 186-191 on
+  2026-12-26 (nothing new to document). The thread began with
   PR #20304 alone: the copy/paste changes came later (from post 68 on).
 
 Line numbers in notes up to 2026-12-13 refer to dtdocs `f15188ea` and
@@ -32,37 +33,43 @@ that day's work, and their line numbers as approximate (search for the
 quoted text). Notes from 2026-12-19 on give a date and the line numbers on
 that date. Hashes on dtdocs master and darktable master stay valid.
 
-## What's next (handoff, 2026-12-25)
+## What's next (handoff, 2026-12-26)
 
 The user writes the manual text. The agent reviews it, suggests wording in
 chat, runs the link check and keeps these issue files up to date.
 
-The wrong text is corrected, except for one small, optional inaccuracy in
-05, and issues 01-11 and 13 are
-done (details under "Progress"). What is left, in the recommended order:
+All items of issues 01-13 are done (details under "Progress"). Only optional
+additions are left, the user's choice:
+   - 04: pointers from highlight reconstruction and demosaic. Recommended to
+     skip: both pages already mention white balance
+   - input color profile: where the camera matrix comes from (shipped with
+     darktable, or stored in a DNG's metadata; thread #188-#189). `:30` says
+     only that it is specific to the camera model. Not a white balance topic
 
-1. **12**: needs the user's decision (document the limitation, or wait for a
-   code change). Low priority.
-2. Optional points left in 02, 04 (pointers from highlight
-   reconstruction and demosaic) and 05.
-3. Optional wording in the workflow page's "set the illuminant once",
-   suggested on 2026-12-23 (check whether it was already changed):
-   - `:123`: color calibration's own illuminant is needed for the
-     *additional* lights in mixed lighting; the main light still follows
-     white balance
-   - `:129`: "broken profile matrices" is stronger than what "caveats" says
-     ("most likely comes from issues with the standard input matrix")
+The forum thread was read up to #191 on 2026-12-26. Check it again before the
+manual is finished.
 
-Settled, don't reopen: color calibration's first use case
-(`color-calibration.md:39`) stays as it is; no separate section on when to
-use color calibration instead of white balance (it is a paragraph in "set
-the illuminant once"); the planned hue and chroma controls of white balance
+Related code issue, not manual work: the missing "double CAT applied"
+warning is recorded, unverified and not filed, in
+`/tmp/dt-issues/open/channelmixerrgb-double-cat-warning-ignores-unmasked-plus-masked-instances/`.
+Next step there: reproduce it in the GUI, then decide between a separate
+GitHub issue and an item in #23586. If the warning changes in darktable,
+revise "double CAT applied" in `color-calibration.md`.
+
+Settled, don't reopen: "double CAT applied" stays as reworded on 2026-12-25,
+as "mixed lighting", which it links to, already describes the complementary
+masks (user's decision, 2026-12-26); color calibration's first use case
+(`color-calibration.md:39`) stays as it is; the workflow page's sentence on
+mixed lighting (`:123`) stays too, as it links to the detailed description;
+no separate section on when to use color calibration instead of white
+balance (it is a paragraph in "set the illuminant once"); input color
+profile's page only points to the workflow page, without the replacement of
+the coefficients (13); the 4-color limitation is a bug, not something to
+document (12); the planned hue and chroma controls of white balance
 are not for the 5.8 manual (issue 09 lists what to revise later). Small code
 problems found on the way (tooltips) are tracked in darktable issue #23586.
 
 Also:
-- the forum thread was last read on 2026-12-13 (post #185): re-read the
-  newer posts and add new questions to the issue files
 - after each change, build and check the links:
   `/tmp/dtdocs-linkcheck/run.sh <pages>` (Hugo 0.170.1, as `flake.lock`
   pins; without arguments it checks the white balance, color calibration
@@ -191,7 +198,19 @@ On 2026-12-25:
   images, display-referred and "none" workflows) (13)
 - white balance and color calibration: the temperature sliders' mired step
   (10)
+- the workflow page, "set the illuminant once": "broken profile matrices"
+  reworded to match "caveats"
+- color calibration: "double CAT applied" is not shown on masked instances
+  (05)
 - build and link check of the changed pages: no problems.
+
+On 2026-12-26:
+- highlight reconstruction, '"guided laplacians" mode and filmic's highlight
+  reconstruction': desaturating clipped highlights to white is no longer
+  called impossible, but problematic unless white balance and color
+  calibration use the same illuminant (04)
+- white balance: _as shot_ is named as the default (02)
+- build and link check of both pages: no problems.
 
 On 2026-12-20 a Hugo 0.170.1 build had no broken links, `#section` links
 included, in the white balance, color calibration, setting white balance,
@@ -231,7 +250,7 @@ includes white balance) were merged into darktable; both are now under
   written (`315a096b`); linked from `color-calibration.md:69` and `:116`.
   The entry links to the workflow page's unchecked-checkbox subsection
   (`2d3add32`), and is split into paragraphs (`e5bfe6c2`). "CAT warnings"
-  links to it since 2026-12-22 (issue 06). One optional point left.
+  links to it since 2026-12-22 (issue 06). Nothing left.
 - [x] [03 white balance controls are locked unless color calibration follows white balance](03-white-balance-controls-lock.md)
   explanation moved to the workflow page's "set the illuminant once"
   section (rule, reason, how to unlock); white balance keeps a short note
@@ -248,8 +267,8 @@ includes white balance) were merged into darktable; both are now under
   and the batch editing note corrected. Optional pointers from highlight
   reconstruction and demosaic left.
 - [x] [05 Mixed lighting with masked color calibration instances](05-mixed-lighting-masked-instances.md)
-  written (`color-calibration.md:57`, the workflow page). An optional
-  pre-existing inaccuracy is left.
+  written (`color-calibration.md:57`, the workflow page). "Double CAT
+  applied" was reworded on 2026-12-25; nothing left.
 - [x] [06 CAT warnings](06-cat-warnings.md)
   color calibration page, "CAT warnings": done on 2026-12-22, including the
   optional mention on the white balance page.
@@ -275,11 +294,11 @@ includes white balance) were merged into darktable; both are now under
   coefficients" on what to use under extreme light, and "a note on rgb
   coefficients" now covers very low temperatures too.
 
-## Needs a decision first
+## Decided: no manual change
 
-- [ ] [12 4-color raws: "from the white balance module" ignores the 4th multiplier](12-four-color-raws-limitation.md)
-  document the limitation, or wait for a code change. Low priority. Unchanged
-  in master `dad43d1ae5`.
+- [x] [12 4-color raws: "from the white balance module" ignores the 4th multiplier](12-four-color-raws-limitation.md)
+  a bug, not a feature to document (user's decision, 2026-12-25). Still open
+  in the darktable issue notes, low priority.
 
 ## Considered, no manual change needed
 

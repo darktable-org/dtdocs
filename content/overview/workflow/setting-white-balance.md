@@ -126,9 +126,9 @@ _color calibration_ makes it possible to deal with them separately. Furthermore,
 _white balance_'s _temperature_ and _tint_ controls are not sufficient, there is no neutral spot to pick,
 and adjusting the RGB coefficients directly proves difficult, the use of _color calibration_'s
 [custom illuminant](../../module-reference/processing-modules/color-calibration.md#illuminant) can be useful.
-Finally, some cameras have broken profile matrices that require a
-[workaround](../../module-reference/processing-modules/color-calibration.md#caveats), which involves setting white
-balance (selecting the illuminant) directly in _color calibration_.
+Finally, for some cameras the standard profile matrix gives wrong colors when used with _color calibration_, and
+requires a [workaround](../../module-reference/processing-modules/color-calibration.md#caveats), which involves setting
+white balance (selecting the illuminant) directly in _color calibration_.
 
 ### when _prepare data for color calibration_ is unchecked
 

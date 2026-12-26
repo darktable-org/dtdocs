@@ -33,10 +33,16 @@ its default) still works; white balance is then locked.
 - [x] the new workflow page (issue 13) names mixed light as a reason to set
   the white balance in color calibration, and links here; the setup itself
   stays on the color calibration page.
-- [ ] Optional, a pre-existing inaccuracy at **:144** (was `:145`): the
+- [x] Optional, a pre-existing inaccuracy at **:144** (was `:145`): the
   "double CAT applied" warning is not shown on an instance that uses a mask
   (`!g->is_blending`, `channelmixerrgb.c:2274`, also in 5.6.2), while the
-  text says it is shown and can be ignored.
+  text says it is shown and can be ignored. Done on 2026-12-25: "unless it
+  uses a mask", with a link to "mixed lighting".
+- [x] `color-calibration.md:205-208`, same paragraph: no further change
+  (user's decision, 2026-12-26). "Mixed lighting", which it links to, already
+  describes the complementary masks. That darktable shows no warning for one
+  instance without a mask plus one with a mask is a code issue, recorded in
+  `/tmp/dt-issues/open/`.
 
 ## Status (2026-12-13)
 
@@ -48,7 +54,7 @@ early modules get the dominant light's white balance. The workflow page
 (`60ddaef1`, "finalizing white balance") has the short version and links
 here. Both match the facts above.
 
-Left: only the optional `:144` point.
+Nothing left.
 
 ## Questions users asked (thread)
 
