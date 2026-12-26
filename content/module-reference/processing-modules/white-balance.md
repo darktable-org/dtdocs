@@ -25,7 +25,7 @@ output
 
 ---
 
-**Note**: this page documents the _white balance_ module. In order to understand how white balancing is done in darktable, and how various modules work together, please read [setting white balance](../../overview/workflow/setting-white-balance.md).
+**Note:** this page documents the _white balance_ module. In order to understand how white balancing is done in darktable, and how various modules work together, please read [setting white balance](../../overview/workflow/setting-white-balance.md).
 
 ---
 
@@ -37,7 +37,7 @@ White balance is not intended for "creative" use. Its primary goal is to technic
 
 ---
 
-**Note**: The [_color calibration_](./color-calibration.md) module provides a more accurate method to white balancing. It is automatically applied to new photos when a scene-referred workflow is selected in the preferences ([processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md)). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the computations performed by _color calibration_, ensuring a single point to control white balance. See [setting white balance](../../overview/workflow/setting-white-balance.md) for more explanations on the interplay between the two modules.
+**Note:** The [_color calibration_](./color-calibration.md) module provides a more accurate method of white balancing. It is automatically applied to new photos when a scene-referred workflow is selected in the preferences ([processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the computations performed by _color calibration_, ensuring a single point to control white balance. See [setting white balance](../../overview/workflow/setting-white-balance.md) for more explanations on the interplay between the two modules.
 
 ---
 
@@ -45,7 +45,7 @@ White balance is not intended for "creative" use. Its primary goal is to technic
 
 ---
 
-**Note**: most controls in _white balance_ are disabled if _color calibration_ is used for chromatic adaptation and no such instance has the [_illuminant_](./color-calibration.md#illuminant) set to _from the white balance module_. The reason is that white balance should normally be set only once, either in _white balance_ or in _color calibration_; for details, see [set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
+**Note:** most controls in _white balance_ are disabled if _color calibration_ is used for chromatic adaptation and no such instance has the [_illuminant_](./color-calibration.md#illuminant) set to _from the white balance module_. The reason is that white balance should normally be set only once, either in _white balance_ or in _color calibration_; for details, see [set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
 
 When controls are disabled, the module displays the message "the white balance is controlled in the color calibration module". Controls that remain available are specifically mentioned below. Generic controls, such as the module's reset button and preset list, remain available at all times.
 
@@ -76,7 +76,7 @@ settings
 
 : For convenience these modes can also be set by clicking on one of the buttons in the [button bar](#button-bar) above the _settings_ drop-down.
 
-: **Note**: When _color calibration_ is used for chromatic adaptation, and its illuminant is not set to _from the white balance module_, only _as shot_, _user modified_ and _camera reference_ are available; all camera-specific presets are disabled.
+: **Note:** When _color calibration_ is used for chromatic adaptation, and its illuminant is not set to _from the white balance module_, only _as shot_, _user modified_ and _camera reference_ are available; all camera-specific presets are disabled.
 
 prepare data for color calibration
 : The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. When _white balance_ is set to _camera reference_ mode, the checkbox is not applicable and is therefore hidden.
@@ -89,9 +89,9 @@ prepare data for color calibration
 
 : For the technical background, please see [setting white balance > the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).
 
-: **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
+: **Note:** Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
 
-: **Note**: this control remains available even when _color calibration_ is used for chromatic adaptation with an illuminant other than _from the white balance module_. In that case, _white balance_ would normally be set to _as shot_ with the checkbox ticked. Another typical scenario is the use of the matrix [workaround](color-calibration.md#caveats), when it must be unticked.
+: **Note:** this control remains available even when _color calibration_ is used for chromatic adaptation with an illuminant other than _from the white balance module_. In that case, _white balance_ would normally be set to _as shot_ with the checkbox ticked. Another typical scenario is the use of the matrix [workaround](color-calibration.md#caveats), when it must be unticked.
 
 
 finetune
@@ -106,7 +106,7 @@ red/green/blue
 
 ---
 
-**Note**: under extreme lighting conditions, such as colored LEDs, _temperature_ and _tint_ may not be sufficient to counter the color cast. You may use the _from image area_ mode and pick a suitable neutral spot, or adjust RGB coefficients directly. Alternatively, switch _color calibration_ to the [_custom_ illuminant](color-calibration.md#illuminant), and use the [_hue_](color-calibration.md#hue) and [_chroma_](color-calibration.md#chroma) controls to neutralize the scene.
+**Note:** under extreme lighting conditions, such as colored LEDs, _temperature_ and _tint_ may not be sufficient to counter the color cast. You may use the _from image area_ mode and pick a suitable neutral spot, or adjust RGB coefficients directly. Alternatively, switch _color calibration_ to the [_custom_ illuminant](color-calibration.md#illuminant), and use the [_hue_](color-calibration.md#hue) and [_chroma_](color-calibration.md#chroma) controls to neutralize the scene.
 
 ---
 

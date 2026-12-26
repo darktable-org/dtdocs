@@ -27,7 +27,7 @@ output
 
 ---
 
-**Note**: this page documents the _color calibration_ module. In order to understand how white balancing is done in darktable, and how various modules work together, please read [setting white balance](../../overview/workflow/setting-white-balance.md).
+**Note:** this page documents the _color calibration_ module. In order to understand how white balancing is done in darktable, and how various modules work together, please read [setting white balance](../../overview/workflow/setting-white-balance.md).
 
 ---
 
@@ -93,7 +93,7 @@ The picker always sets the illuminant to _custom_, with sliders for hue and chro
 
 ---
 
-**Note**: Internally, the illuminant is represented by its absolute chromaticity coordinates in CIE xyY color space. The illuminant selection options in the module are merely interfaces to set up this chromaticity from real-world relationships and are intended to make this process faster. It does not matter to the algorithm if the CCT is tagged _invalid_ -- this just means that the relationship between the CCT and the corresponding xyY coordinates is not physically accurate. Regardless, the color set for the illuminant, as displayed in the patch, will always be honored by the algorithm.
+**Note:** Internally, the illuminant is represented by its absolute chromaticity coordinates in CIE xyY color space. The illuminant selection options in the module are merely interfaces to set up this chromaticity from real-world relationships and are intended to make this process faster. It does not matter to the algorithm if the CCT is tagged _invalid_ -- this just means that the relationship between the CCT and the corresponding xyY coordinates is not physically accurate. Regardless, the color set for the illuminant, as displayed in the patch, will always be honored by the algorithm.
 
 ---
 
@@ -333,7 +333,7 @@ The settings you configured in _step 1_ are "sticky" -- they will stay active un
 
 ---
 
-**Note**: Perfectly matching your control sample against the target chromaticity may still not yield a similar perceptual result, even if the numbers are exactly the same. The ratio of lightness between the control sample and its surrounding, as well as the color contrasts at play in the frame, will alter the perception of colors in ways that are very difficult to model. To build an intuition of this problem, see the [gray strawberries illusion](https://www.sciencealert.com/in-spite-of-what-your-eyes-tell-you-these-strawberries-aren-t-red).
+**Note:** Perfectly matching your control sample against the target chromaticity may still not yield a similar perceptual result, even if the numbers are exactly the same. The ratio of lightness between the control sample and its surrounding, as well as the color contrasts at play in the frame, will alter the perception of colors in ways that are very difficult to model. To build an intuition of this problem, see the [gray strawberries illusion](https://www.sciencealert.com/in-spite-of-what-your-eyes-tell-you-these-strawberries-aren-t-red).
 
 ---
 
@@ -398,7 +398,7 @@ Use the following process to create your profile preset/style:
 
 ---
 
-**Note**: You don't _need_ to use the standard matrix in the _input color profile_ module when performing a calibration, but be aware that the _as shot in camera_ default white balance will not work properly with any other profile, and that you will need to always use the same input profile whenever you reuse such calibration settings.
+**Note:** You don't _need_ to use the standard matrix in the _input color profile_ module when performing a calibration, but be aware that the _as shot in camera_ default white balance will not work properly with any other profile, and that you will need to always use the same input profile whenever you reuse such calibration settings.
 
 ---
 
