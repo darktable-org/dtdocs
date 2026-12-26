@@ -16,19 +16,19 @@ Use the following recipe to quickly get white balance right.
 - **Weird light? Use _color calibration_.** If the controls in _white balance_ are not sufficient, do not waste much time there. Set neutrals as well as you can (this will help modules early in the pipeline), or simply switch back to _as shot_, and then switch to _color calibration_. Set its [_illuminant_](../../module-reference/processing-modules/color-calibration.md#illuminant) to _custom_ and dial in the color to correct against via its _hue_ and _chroma_ controls. Strongly colored artificial light sources, such as sodium street lamps and colored LED lighting, fall outside what the temperature/tint approach can reach. Note: once you switch to the _custom_ illuminant, most controls in _white balance_ will be disabled, as now _color calibration_ will take care of white balancing. See [set the illuminant once](#set-the-illuminant-once) below. 
 - **Mixed light? Use masked instances of _color calibration_.** When a single white balance can't cover the whole frame (daylight through a window and a warm lamp in the same room), use multiple masked _color calibration_ instances. See [mixed lighting](../../module-reference/processing-modules/color-calibration.md#mixed-lighting). 
 
-# scaling camera rgb vs human vision
-
-The difference between _white balance_ and _color calibration_ is that the former scales RGB channels (in the case of color raw files, using the camera's color space), which does not match how human vision adapts to different lighting conditions, while the latter performs an operation called _chromatic adaptation_, which is modeled after human vision. _white balance_ can ensure neutral grays and whites, but not faithful color reproduction, which is why proper _chromatic adaptation_, performed by _color calibration_, is needed. _white balance_ can drive the whole process; by default, _color calibration_ is set to follow _white balance_, adjusting colors as needed. For technical reasons explained further below, _chromatic adaptation_ cannot be performed directly on raw data.
-
 # on "creative" white balance
 
-Neither the _white balance_ module nor chromatic adaptation in _color calibration_ is intended for "creative" use. Their primary goal is to technically correct the white balance of the image ensuring that neutral colored objects in the scene are rendered as neutral in the image, and that colors are also represented accurately. Using either to tint the image would cause clipping, or would mean that it is impossible to reach pure white, wasting dynamic range of the display or print.
+Neither _white balance_ nor the white balancing done by _color calibration_ is intended for "creative" use. Their primary goal is to technically correct the white balance of the image ensuring that neutral colored objects in the scene are rendered as neutral in the image, and that colors are also represented accurately. Using either to tint the image would cause clipping, or would mean that it is impossible to reach pure white, wasting dynamic range of the display or print.
 
 For creative color operations, for example warming / cooling or otherwise tinting the image, it is usually better to use other modules, such as [_color balance rgb_](../../module-reference/processing-modules/color-balance-rgb.md). 
 
 # technical details
 
 The following sections explain the processing details and how the two modules work together; you will only need to be aware of their interaction for more advanced processing. Feel free to skip the rest of this page if you are new to darktable; come back and refer to it later as needed, or if you are interested in the exact mechanism. 
+
+## scaling camera rgb vs human vision
+
+The difference between _white balance_ and _color calibration_ is that the former scales RGB channels (in the case of color raw files, using the camera's color space), which does not match how human vision adapts to different lighting conditions, while the latter performs an operation called _chromatic adaptation_, which is modeled after human vision. _white balance_ can ensure neutral grays and whites, but not faithful color reproduction, which is why proper _chromatic adaptation_, performed by _color calibration_, is needed. _white balance_ can drive the whole process; by default, _color calibration_ is set to follow _white balance_, adjusting colors as needed. For technical reasons explained further below, _chromatic adaptation_ cannot be performed directly on raw data.
 
 ## white balance
 
@@ -133,7 +133,7 @@ The _from the white balance module_ illuminant of _color calibration_ needs [_pr
 
 For details, please see the documentation of [_white balance_](../../module-reference/processing-modules/white-balance.md) and [_color calibration_](../../module-reference/processing-modules/color-calibration.md).
 
-# special cases
+## special cases
 
 - neither _white balance_ nor _color calibration_ is enabled for true monochrome raw files, as cameras producing them lack a color filter and the files provide no color information and have no color channels. _white balance_ cannot be enabled at all, and a message reminds the user about this. _color calibration_ can be enabled, for example to create a tint via channel mixing, but is of limited use.
 - for non-raw images, both modules start disabled, but can be enabled if needed.
