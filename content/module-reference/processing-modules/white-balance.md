@@ -85,7 +85,7 @@ prepare data for color calibration
 
 : See [setting white balance > when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked) for what happens if it is unchecked.
 
-: On the other hand, _prepare data for color calibration_ only makes sense if _color calibration_ does chromatic adaptation. The workflows _display-referred (legacy)_ and _none_ assume only _white balance_ is used (see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)). Therefore, _prepare data for color calibration_ remains unchecked by default in those cases.
+: On the other hand, _prepare data for color calibration_ only makes sense if _color calibration_ does chromatic adaptation. The workflows _display-referred (legacy)_ and _none_ assume only _white balance_ is used (see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)). Therefore, _prepare data for color calibration_ starts unchecked in those cases, and should be left like that.
 
 : For the technical background, please see [setting white balance > the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).
 
@@ -141,7 +141,7 @@ Certain combinations of _white balance_ and _color calibration_ produce warnings
 
 # a note on rgb coefficients
 
-The only parameters that are used internally by this module's operation are the _rgb channel coefficients_. The _temperature_ and _tint_ sliders are provided as a more user-friendly way to adjust those parameters. The mathematical relationship between the two sets of values is not straightforward. It is possible to set the channel coefficients such that there is no valid equivalent temperature and tint setting (mainly where very high or very low temperature values are calculated from the sliders). Editing white balance using temperature and tint on an image previously edited using channel coefficients may therefore give odd results, at least where extreme temperature values are involved.
+The _temperature_ and _tint_ sliders are a more user-friendly way to adjust the _rgb channel coefficients_, which are what actually drives the module's operation. The mathematical relationship between the two sets of values is not straightforward. It is possible to set the channel coefficients such that there is no valid equivalent temperature and tint setting (mainly where very high or very low temperature values are calculated from the sliders). Editing white balance using temperature and tint on an image previously edited using channel coefficients may therefore give odd results, at least where extreme temperature values are involved.
 
 Additionally, the relationship between the channel coefficients and temperature/tint sliders depends on characteristics specific to the camera used to take the photograph. This means that applying user-modified white balance settings from an image taken with one camera to an image made with another will, in general, not give consistent results. The same is true for camera-specific presets such as _daylight_ and _cloudy_. When such a preset is copied, only its coefficients are carried over. If they match a preset of the target image's camera model, darktable shows that preset; otherwise, it shows _user modified_.
 
