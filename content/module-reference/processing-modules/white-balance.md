@@ -37,7 +37,7 @@ White balance is not intended for "creative" use. Its primary goal is to technic
 
 ---
 
-**Note**: The [_color calibration_](./color-calibration.md) module now provides a more accurate method, and, if desired, an alternative way of controlling white balance. The _color calibration_ module can be enabled by default for new images by selecting _scene-referred_ (using any of the supported tone mappers) in [preferences > processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the computations performed by _color calibration_, ensuring a single point to control white balance.
+**Note**: The [_color calibration_](./color-calibration.md) module provides a more accurate method to white balancing. It is automatically applied to new photos when a scene-referred workflow is selected in the preferences ([processing > auto-apply pixel workflow defaults](../../../preferences-settings/processing.md)). The _white balance_ module is still required by some early modules in the pipeline, and it is also possible to have it drive the computations performed by _color calibration_, ensuring a single point to control white balance. See [setting white balance](../../overview/workflow/setting-white-balance.md) for more explanations on the interplay between the two modules.
 
 ---
 
