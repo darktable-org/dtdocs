@@ -38,7 +38,7 @@ Once the coefficients are determined, processing happens in one of two ways:
 - for RGB images, such as JPEG and TIFF files, each pixel already provides all three components. The pixels' channels are then scaled independently according to the white balance coefficients.
 - for most raw images, each pixel (sometimes called a _sensel_, '**sen**sor **el**ement') provides only **one** channel's reading, which is scaled by the coefficient belonging to the sensel's color channel.
 
-In both cases, we aim to ensure that for a neutral (gray) element in the scene, the corresponding pixels' RGB values end up equal, R=G=B. That is the definition of gray (neutral, achromatic) for RGB images. Scaling RGB components this way is the method darktable used before version 3.4.
+In both cases, we aim to ensure that for a neutral (gray) element in the scene, the corresponding pixels' RGB values end up equal, R=G=B. That is the definition of gray (neutral, achromatic) for RGB images.
 
 However, this solution is not ideal: the scaling takes place in the input color space, for example in sRGB for JPEGs, in the camera color space for raw images. Since neither of those reflects human vision, color shifts occur; the further the illuminant from daylight, the stronger the shifts. Also, the camera profile used by [_input color profile_](../../module-reference/processing-modules/input-color-profile.md) was made for data scaled with specific _camera reference_ RGB coefficients. If the coefficients set in _white balance_ (for example, those read from the Exif information) are used instead, the rendered colors are less accurate.
 
