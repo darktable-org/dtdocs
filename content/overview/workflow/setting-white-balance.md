@@ -33,7 +33,7 @@ The following sections explain the processing details and how the two modules wo
 ## white balance
 
 _white balance_ is a module that works by scaling the RGB channels. Even that simple processing happens in one of two ways:
-- for RGB images, such as JPEG and TIFF files, each pixel already provides all three components, each scaled according to the white balance coefficients;
+- for RGB images, such as JPEG and TIFF files, each pixel already provides all three components. The pixels' channels are then scaled independently according to the white balance coefficients.
 - for most raw images, each pixel (sometimes called a _sensel_, '**sen**sor **el**ement') provides only **one** channel's reading, which is scaled by the coefficient belonging to the sensel's color channel.
 
 In both cases, we aim to ensure that for a neutral (gray) element in the scene, the corresponding pixels' RGB values end up equal, R=G=B. That is the definition of gray (neutral, achromatic) for RGB images. Scaling RGB components this way is the method darktable used before version 3.4.
