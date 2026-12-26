@@ -29,7 +29,7 @@ Page: `../content/module-reference/processing-modules/white-balance.md`.
   -> "should normally only be set in one of the two modules: either in
   _white balance_ or in _color calibration_"
   ([comment](https://github.com/darktable-org/dtdocs/pull/1346#discussion_r5022539017)).
-  The workflow page has the same sentence (`setting-white-balance.md:108-109`):
+  The workflow page has the same sentence (`setting-white-balance.md:71`):
   change both.
 - [ ] **:103, long link label**: shorten to "setting white balance"
   ([comment](https://github.com/darktable-org/dtdocs/pull/1346#discussion_r5022612067));

@@ -1,20 +1,19 @@
 # 14 PR review: structure of the workflow page
 
 Source: anoderay's review of dtdocs PR #1346, comments of 2026-12-22 and
-2026-12-23. Line numbers: 2026-12-26.
+2026-12-23. Line numbers: 2026-12-26; those in the first item are from before
+the hard line wraps were removed from the page that day.
 
 Page: `../content/overview/workflow/setting-white-balance.md`.
 Do this before issue 15: it moves text that 15 rewords.
 
 ## Manual changes
 
-- [ ] **:10-14, "white balance for the impatient": make it a practical
+- [x] **:10-14, "white balance for the impatient": make it a practical
   recipe** ([comment](https://github.com/darktable-org/dtdocs/pull/1346#discussion_r5023215373)).
   The section only says where to set the white balance, not how. The reviewer
   offers the recipe from the blog post. It fits, with these corrections:
   - "Stick to the new default": drop "new", which is only news in 5.8
-  - "use the _white balance_ picker": the manual calls it
-    _from image area_ (`white-balance.md:84`)
   - "Weird light? Use _color calibration_": issue 09 settled another order:
     first _from image area_ or the RGB coefficients in _white balance_, then
     the _custom_ illuminant, for example if there is no neutral spot to pick.
@@ -28,9 +27,8 @@ Do this before issue 15: it moves text that 15 rewords.
     chromatic adaptation (`develop.c:3889-3919`,
     `channelmixerrgb.c:2162-2176`). Say "usually disables", with a link to
     "set the illuminant once"
-  - "Mixed light": say that one of the masked instances keeps
-    _from the white balance module_, and link to
-    `color-calibration.md#mixed-lighting`
+  - "Mixed light": link to `color-calibration.md#mixed-lighting` for the
+    setup
 
   Suggested text:
 
@@ -42,20 +40,47 @@ Do this before issue 15: it moves text that 15 rewords.
   - **Mixed light**, such as daylight and a warm lamp in the same room: use [several masked instances](../../module-reference/processing-modules/color-calibration.md#mixed-lighting) of _color calibration_.
   ```
 
+  Written on 2026-12-26 as "how to set white balance" (`:16-24`). For strongly
+  colored light, it says to set neutrals as well as possible in
+  _white balance_, then switch to _color calibration_ (user's choice, instead
+  of the order above). Left to fix:
+  - [x] `:23`, "Strongly colored or non-daylight sources ... fall outside what
+    the temperature/tint approach can reach": incandescent light is not
+    daylight, but temperature/tint handles it (black body model below 4000 K,
+    `temperature.c:406-418`). Suggested: "Strongly colored light (sodium
+    street lamps, colored LED lighting) can fall outside ..."
+  - [x] `:23`, "Setting _color calibration_ to anything but _from white
+    balance module_ will disable the temperature/tint controls": not always
+    true (several instances, or no chromatic adaptation), but those details
+    are too early here (user, 2026-12-26). Describe only the step just taken:
+    "Note: after this change, most controls in _white balance_ are disabled,
+    because white balance is now controlled in _color calibration_." This
+    also removes the misspelled option name (missing "the")
+  - [x] `:24`, mixed light: say that one instance keeps _from the white
+    balance module_. No change (user, 2026-12-26): "mixed lighting" on the
+    color calibration page, which the item links to, already says it
+  - [x] `:21`, "the _white balance_ picker": add its name,
+    _from image area_. No change (user, 2026-12-26): the picker has an easily
+    visible icon, and two names in the GUI (the button's tooltip differs from
+    the entry under _settings_)
+  - [x] `:12-14` and the first item of the recipe now say the same: keep one.
+    Done: the introduction is shorter, and the recipe is directly under "for
+    the impatient" (now `:9-17`)
+
 - [ ] **Whole page: two parts, practical and technical**
   ([comment](https://github.com/darktable-org/dtdocs/pull/1346#discussion_r5038269670)).
-  "technical details" (`:36`) already starts the second part, but theory
+  "technical details" (`:29`) already starts the second part, but theory
   stands before it and "special cases" after it. Suggested:
-  - "scaling camera rgb vs human vision" (`:16`): move it into "technical
+  - "scaling camera rgb vs human vision" (`:19`): move it into "technical
     details", as its first `##` section
-  - 'on "creative" white balance' (`:26`): keep it in the practical part, as
+  - 'on "creative" white balance' (`:23`): keep it in the practical part, as
     `##` under "for the impatient"; it is advice
-  - "special cases" (`:145`): make it a `##` section of "technical details"
+  - "special cases" (`:85`): make it a `##` section of "technical details"
 
   No page links to the anchors of these three sections, and the headings stay
   the same anyway.
 
-- [ ] **"working in tandem" (`:75`): show how the modules interact**
+- [ ] **"working in tandem" (`:51`): show how the modules interact**
   (same comment, which suggests the blog post's
   [flowchart](https://www.darktable.org/2026/12/meet-new-wb-workflow/05-new-workflow.svg),
   perhaps as ASCII in a code block). To decide:
