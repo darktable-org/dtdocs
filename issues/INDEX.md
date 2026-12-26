@@ -50,11 +50,11 @@ The forum thread was read up to #191 on 2026-12-26. Check it again before the
 manual is finished.
 
 Related code issue, not manual work: the missing "double CAT applied"
-warning is recorded, unverified and not filed, in
+warning is tracked in darktable #23586 (added by the user on 2026-12-26);
+local notes, not reproduced:
 `/tmp/dt-issues/open/channelmixerrgb-double-cat-warning-ignores-unmasked-plus-masked-instances/`.
-Next step there: reproduce it in the GUI, then decide between a separate
-GitHub issue and an item in #23586. If the warning changes in darktable,
-revise "double CAT applied" in `color-calibration.md`.
+If the warning changes in darktable, revise "double CAT applied" in
+`color-calibration.md`.
 
 Settled, don't reopen: "double CAT applied" stays as reworded on 2026-12-25,
 as "mixed lighting", which it links to, already describes the complementary
