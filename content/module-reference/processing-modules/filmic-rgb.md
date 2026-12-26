@@ -28,7 +28,7 @@ Remap the tonal range of an image by reproducing the tone and color response of 
  
 This module can be used either to expand or to contract the dynamic range of the scene to fit the dynamic range of the display. It protects colors and contrast in the mid-tones, recovers the shadows, and compresses bright highlights and dark shadows. Highlights will need extra care when details need to be preserved (e.g. clouds).
  
-darktable offers three modules for this task: _filmic rgb_, [_sigmoid_](./sigmoid.md) and [_AgX_](./agx.md). Only one of them should be enabled at a time. _filmic rgb_ gives you the most direct control over where the black and white points of the scene are placed, at the cost of a larger number of parameters. The module is derived from another module of the same name in the [Blender 3D modeller](https://www.blender.org/) by T. J. Sobotka.
+darktable offers four modules for this task: _filmic rgb_, [_sigmoid_](./sigmoid.md), [_AgX_](./agx.md), and [_spektrafilm_](./spektrafilm.md). Only one of them should be enabled at a time. _filmic rgb_ gives you direct control over where the black and white points of the scene are placed, at the cost of a larger number of parameters. The module is derived from another module of the same name in the [Blender 3D modeller](https://www.blender.org/) by T. J. Sobotka.
  
 You can automatically enable this module in new images by setting the value of [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#image-processing) to 'scene-referred (filmic)'.
  

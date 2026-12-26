@@ -46,7 +46,7 @@ adjust for the mid-tones first
 : The sigmoid curve pivots around middle gray. Before using sigmoid, you should first use the [_exposure_](./exposure.md) module to adjust the mid-tones to your liking.
 
 less is more
-: You should try to accomplish the majority of your processing using modules in the scene-referred section of the pixelpipe and not rely on the display transform module (_sigmoid_, _filmic rgb_, _base curve_) to do all the work.
+: You should try to accomplish the majority of your processing using modules in the scene-referred section of the pixelpipe and not rely on the display transform modules (_sigmoid_, _filmic rgb_, _AgX_, _spektrafilm_ or _base curve_) to do all the work.
 
 preserve hue to taste
 : This module provides a number of methods to preserve hues. You are advised to use the "per channel" mode and tune the hue preservation to your liking on a per-image basis. Sunsets and fire are two examples where users commonly reduce the hue preservation to achieve a "hotter" look.
