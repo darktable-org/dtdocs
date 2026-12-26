@@ -45,7 +45,7 @@ White balance is not intended for "creative" use. Its primary goal is to technic
 
 ---
 
-**Note**: most controls in _white balance_ are disabled if _color calibration_ is used for chromatic adaptation and no such instance has the [_illuminant_](./color-calibration.md#illuminant) set to _from the white balance module_. The reason is that white balance should normally be controlled in one place, either in _white balance_ or in _color calibration_; for details, see [set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
+**Note**: most controls in _white balance_ are disabled if _color calibration_ is used for chromatic adaptation and no such instance has the [_illuminant_](./color-calibration.md#illuminant) set to _from the white balance module_. The reason is that white balance should normally be set only once, either in _white balance_ or in _color calibration_; for details, see [set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
 
 When controls are disabled, the module displays the message "the white balance is controlled in the color calibration module". Controls that remain available are specifically mentioned below. Generic controls, such as the module's reset button and preset list, remain available at all times.
 
