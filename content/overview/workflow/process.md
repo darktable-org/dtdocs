@@ -26,16 +26,9 @@ The scene-referred workflow in darktable enables the [sigmoid](../../module-refe
 
 ### white balance and color calibration
 
-Most processing software uses a traditional temperature/tint model for adjusting the white balance of an image. You
-can do that in darktable, too, but other ways to set white balance are also available. Technically, white balance is applied via
-the interaction of two modules: [_white balance_](../../module-reference/processing-modules/white-balance.md), which
-scales RGB channels to produce neutral grays and whites, and
-[_color calibration_](../../module-reference/processing-modules/color-calibration.md), which adjusts colors according
-to the characteristics of human vision, improving color accuracy.
+Most processing software uses a traditional temperature/tint model for adjusting the white balance of an image. You can do that in darktable, too, but other ways to set white balance are also available. Technically, white balance is applied via the interaction of two modules: [_white balance_](../../module-reference/processing-modules/white-balance.md), which scales RGB channels to produce neutral grays and whites, and [_color calibration_](../../module-reference/processing-modules/color-calibration.md), which adjusts colors according to the characteristics of human vision, improving color accuracy.
 
-As a beginner, for most images and cameras, set white balance in the _white balance_ module, and leave _color calibration_
-at its defaults. darktable will take care of the rest. For details, including how _white balance_ and _color calibration_
-interact, please see [setting white balance](./setting-white-balance.md).
+As a beginner, for most images and cameras, set white balance in the _white balance_ module, and leave _color calibration_ at its defaults. darktable will take care of the rest. For details, including how _white balance_ and _color calibration_ interact, please see [setting white balance](./setting-white-balance.md).
 
 ## edit in a controlled environment
 

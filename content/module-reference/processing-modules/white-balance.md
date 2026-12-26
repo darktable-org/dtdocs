@@ -45,14 +45,9 @@ White balance is not intended for "creative" use. Its primary goal is to technic
 
 ---
 
-**Note**: most controls in _white balance_ are disabled if _color calibration_ is used for chromatic adaptation
-and no such instance has the [_illuminant_](./color-calibration.md#illuminant) set to _from the white balance module_.
-The reason is that white balance should normally be controlled in one place, either in _white balance_ or in
-_color calibration_; for details, see
-[set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
-When controls are disabled, the module displays the message "the white balance is controlled in the color calibration module".
-Controls that remain available are specifically mentioned below. Generic controls, such as the module's reset button and
-preset list, remain available at all times.
+**Note**: most controls in _white balance_ are disabled if _color calibration_ is used for chromatic adaptation and no such instance has the [_illuminant_](./color-calibration.md#illuminant) set to _from the white balance module_. The reason is that white balance should normally be controlled in one place, either in _white balance_ or in _color calibration_; for details, see [set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
+
+When controls are disabled, the module displays the message "the white balance is controlled in the color calibration module". Controls that remain available are specifically mentioned below. Generic controls, such as the module's reset button and preset list, remain available at all times.
 
 ---
 
@@ -61,12 +56,7 @@ preset list, remain available at all times.
 This section provides scene-illuminant _temperature_ and _tint_ controls to adjust the white balance of the image. Click on the _scene illuminant temp_ section label to cycle between 3 different [color modes](#colored-sliders) for the temperature/tint sliders.
 
 temperature
-: Set the color temperature in kelvin. Each scroll or arrow-key step changes it by 1 [mired](https://en.wikipedia.org/wiki/Mired).
-This ensures that scrolling with the mouse wheel or adjustments made using the arrow keys result in steps that
-have a similar visual effect. A 4 K step at 2000 K changes the color about the same way as a 25 K change does at 5000 K,
-or a 100 K step at 10000 K. A fixed step size, for example 50 K, would be too coarse at low temperatures, and would make
-hardly any difference at the high end of the range. The usual modifiers (Ctrl, Shift) can be used to make the step
-size smaller or larger, respectively.
+: Set the color temperature in kelvin. Each scroll or arrow-key step changes it by 1 [mired](https://en.wikipedia.org/wiki/Mired). This ensures that scrolling with the mouse wheel or adjustments made using the arrow keys result in steps that have a similar visual effect. A 4 K step at 2000 K changes the color about the same way as a 25 K change does at 5000 K, or a 100 K step at 10000 K. A fixed step size, for example 50 K, would be too coarse at low temperatures, and would make hardly any difference at the high end of the range. The usual modifiers (Ctrl, Shift) can be used to make the step size smaller or larger, respectively.
 
 tint
 : Alter the color tint of the image, from magenta (tint < 1) to green (tint > 1).
@@ -74,10 +64,7 @@ tint
 ## white balance presets
 
 settings
-: Choose from a predetermined list of white balances. The available settings are derived from the presets available in
-the camera used to take the photograph. The presets depend on the camera model, and typically include choices like
-_direct sunlight_, _shade_, _cloudy_, potentially more. The following options are provided in addition to any such
-camera-defined white balance presets.
+: Choose from a predetermined list of white balances. The available settings are derived from the presets available in the camera used to take the photograph. The presets depend on the camera model, and typically include choices like _direct sunlight_, _shade_, _cloudy_, potentially more. The following options are provided in addition to any such camera-defined white balance presets.
 
 : - _as shot_: The white balance as reported by the camera. This is the default.
 
@@ -89,36 +76,22 @@ camera-defined white balance presets.
 
 : For convenience these modes can also be set by clicking on one of the buttons in the [button bar](#button-bar) above the _settings_ drop-down.
 
-: **Note**: When _color calibration_ is used for chromatic adaptation, and its illuminant is not set to _from the white balance module_,
-only _as shot_, _user modified_ and _camera reference_ are available; all camera-specific presets are disabled.
+: **Note**: When _color calibration_ is used for chromatic adaptation, and its illuminant is not set to _from the white balance module_, only _as shot_, _user modified_ and _camera reference_ are available; all camera-specific presets are disabled.
 
 prepare data for color calibration
-: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_.
-When _white balance_ is set to _camera reference_ mode, the checkbox is not applicable and is therefore hidden.
+: The _settings_ above, except for _camera reference_, can be combined with _prepare data for color calibration_. When _white balance_ is set to _camera reference_ mode, the checkbox is not applicable and is therefore hidden.
 
-: This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation
-(a more exact method of applying white balance), and is therefore checked by default if using one of the
-_scene-referred_ workflows.
-See
-[setting white balance > when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked)
-for what happens if it is unchecked.
+: This option should normally be checked when the _color calibration_ module is used to perform chromatic adaptation (a more exact method of applying white balance), and is therefore checked by default if using one of the _scene-referred_ workflows.
 
-: On the other hand, _prepare data for color calibration_ only makes sense if _color calibration_ does chromatic adaptation.
-The workflows _display-referred (legacy)_ and _none_ assume only _white balance_ is used
-(see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)).
-Therefore, _prepare data for color calibration_ remains unchecked by default in those cases.
+: See [setting white balance > when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked) for what happens if it is unchecked.
 
-: For the technical background, please see
-[setting white balance > the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).
+: On the other hand, _prepare data for color calibration_ only makes sense if _color calibration_ does chromatic adaptation. The workflows _display-referred (legacy)_ and _none_ assume only _white balance_ is used (see [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)). Therefore, _prepare data for color calibration_ remains unchecked by default in those cases.
 
-: **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since
-_prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The
-equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
+: For the technical background, please see [setting white balance > the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).
 
-: **Note**: this control remains available even when _color calibration_ is used for chromatic adaptation with an
-illuminant other than _from the white balance module_. In that case, _white balance_ would normally be set to _as shot_
-with the checkbox ticked. Another typical scenario is the use of the matrix [workaround](color-calibration.md#caveats),
-when it must be unticked.
+: **Note**: Previous versions of darktable also supported the mode _as shot to reference_. Since _prepare data for color calibration_ now covers all relevant modes, _as shot to reference_ has been removed. The equivalent setting is _as shot_ with _prepare data for color calibration_ checked.
+
+: **Note**: this control remains available even when _color calibration_ is used for chromatic adaptation with an illuminant other than _from the white balance module_. In that case, _white balance_ would normally be set to _as shot_ with the checkbox ticked. Another typical scenario is the use of the matrix [workaround](color-calibration.md#caveats), when it must be unticked.
 
 
 finetune
@@ -133,11 +106,7 @@ red/green/blue
 
 ---
 
-**Note**: under extreme lighting conditions, such as colored LEDs, _temperature_ and _tint_ may not
-be sufficient to counter the color cast. You may use the _from image area_ mode and pick a suitable neutral spot,
-or adjust RGB coefficients directly. Alternatively, switch _color calibration_ to the
-[_custom_ illuminant](color-calibration.md#illuminant), and use the [_hue_](color-calibration.md#hue) and [_chroma_](color-calibration.md#chroma) controls to
-neutralize the scene.
+**Note**: under extreme lighting conditions, such as colored LEDs, _temperature_ and _tint_ may not be sufficient to counter the color cast. You may use the _from image area_ mode and pick a suitable neutral spot, or adjust RGB coefficients directly. Alternatively, switch _color calibration_ to the [_custom_ illuminant](color-calibration.md#illuminant), and use the [_hue_](color-calibration.md#hue) and [_chroma_](color-calibration.md#chroma) controls to neutralize the scene.
 
 ---
 
@@ -168,8 +137,7 @@ and change `TRUE` to `FALSE`.
 
 # warning messages
 
-Certain combinations of _white balance_ and _color calibration_ produce warnings. These are documented in the description
-of [_color calibration_](color-calibration.md#cat-warnings).
+Certain combinations of _white balance_ and _color calibration_ produce warnings. These are documented in the description of [_color calibration_](color-calibration.md#cat-warnings).
 
 # a note on rgb coefficients
 
@@ -177,7 +145,4 @@ The only parameters that are used internally by this module's operation are the 
 
 Additionally, the relationship between the channel coefficients and temperature/tint sliders depends on characteristics specific to the camera used to take the photograph. This means that applying user-modified white balance settings from an image taken with one camera to an image made with another will, in general, not give consistent results. The same is true for camera-specific presets such as _daylight_ and _cloudy_. When such a preset is copied, only its coefficients are carried over. If they match a preset of the target image's camera model, darktable shows that preset; otherwise, it shows _user modified_.
 
-When the module is in _as shot_ or _camera reference_ mode, settings are safe to transfer between color raw images, even
-if taken using different cameras. Similarly, coefficients are safe to transfer between non-raw images, as long as they
-share a color space. For details, see the notes under
-[copying, pasting and syncing white balance](../utility-modules/shared/copy-paste.md#copying-pasting-and-syncing-white-balance).
+When the module is in _as shot_ or _camera reference_ mode, settings are safe to transfer between color raw images, even if taken using different cameras. Similarly, coefficients are safe to transfer between non-raw images, as long as they share a color space. For details, see the notes under [copying, pasting and syncing white balance](../utility-modules/shared/copy-paste.md#copying-pasting-and-syncing-white-balance).
