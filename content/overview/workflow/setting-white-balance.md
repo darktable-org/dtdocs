@@ -18,7 +18,7 @@ Use the following recipe to quickly get white balance right.
 
 # scaling camera rgb vs human vision
 
-The difference between _white balance_ and _color calibration_ is that the former scales RGB channels (in the case of color raw files, using the camera's color space), which does not match human vision, while the latter performs an operation called _chromatic adaptation_, which is modeled after human vision. _white balance_ can ensure neutral grays and whites, but not faithful color reproduction, which is why proper _chromatic adaptation_, performed by _color calibration_, is needed. _white balance_ can drive the whole process; by default, _color calibration_ is set to follow _white balance_, adjusting colors as needed. For technical reasons explained further below, _chromatic adaptation_ cannot be performed directly on raw data.
+The difference between _white balance_ and _color calibration_ is that the former scales RGB channels (in the case of color raw files, using the camera's color space), which does not match how human vision adapts to different lighting conditions, while the latter performs an operation called _chromatic adaptation_, which is modeled after human vision. _white balance_ can ensure neutral grays and whites, but not faithful color reproduction, which is why proper _chromatic adaptation_, performed by _color calibration_, is needed. _white balance_ can drive the whole process; by default, _color calibration_ is set to follow _white balance_, adjusting colors as needed. For technical reasons explained further below, _chromatic adaptation_ cannot be performed directly on raw data.
 
 # on "creative" white balance
 
