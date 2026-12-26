@@ -18,10 +18,9 @@ copy (`Ctrl+c`)
 : - [_raw black/white point_](../../processing-modules/raw-black-white-point.md)
 : - [_rotate pixels_](../../processing-modules/rotate-pixels.md)
 : - [_scale pixels_](../../processing-modules/scale-pixels.md)
-: - [_white balance_](../../processing-modules/white-balance.md)
 : - [deprecated modules](../../../darkroom/processing-modules/deprecated.md)
 
-: If you wish to include these modules use _selective copy_ and _selective paste_.
+: If you wish to include these modules use _selective copy_ or _selective paste_.
 
 selective copy (`Ctrl+shift+c`)
 : Copy parts of the history stack from the selected image. A dialog appears, from which you can select which history stack items you want to copy.
@@ -40,7 +39,7 @@ paste (`Ctrl+v`)
 selective paste (`Ctrl+shift+v`)
 : Paste parts of a copied history stack onto all selected images. As with _selective copy_, a dialog appears from which you may choose items to paste (or _reset_) from the copied history stack. Choose to _append_ or to _overwrite_ the history stack of the target image(s).
 
-: You can also choose to include or exclude the module order during pasting. 
+: You can also choose to include or exclude the module order during pasting.
 
 : A copied history stack can have multiple instances of the same module (with identical or different instance names) and pasting behaves differently for these entries depending on whether you use _overwrite_ or _append_:
 
@@ -48,11 +47,31 @@ selective paste (`Ctrl+shift+v`)
 
 : - _append_ takes each module from the copied history stack and if there is a module in the destination image with the same name, it is replaced and added to the top of the history stack. If there is no such module, a new instance will be created and added to the top of the history stack. If a module has multiple instances in either history stack, only the last occurrence of that module will be added.
 
+----
+
+Note: Selective and plain operations can be combined. _plain_ copy followed by _selective_ paste will offer all modules, even those excluded from plain copy. Similarly, _selective_ copy followed by _plain_ paste will transfer the settings of all selected modules, even those normally excluded from plain paste. 
+
+----
+
 sync the last change to all selected images (`Ctrl+x`)
 
 : Only available in the darkroom through its keyboard shortcut.
 
 : Sync the module that was changed last from the active (open) image to all selected images: Select multiple images and apply an edit to the opened image. Hit `Ctrl+x`: The last changed module is synced from the currently open image to all selected images (you can also do the edit first and then select the images to sync the change to).
+
+copying, pasting and syncing white balance
+
+: An image's white balance is usually controlled via two modules in darktable, working in tandem: [_white balance_](../../processing-modules/white-balance.md) and [_color calibration_](../../processing-modules/color-calibration.md). _color calibration_ is safe to be copied and pasted between photos of different cameras, as its parameters are camera-independent. _white balance_, on the other hand, is special, as it may work in a number of modes:
+: - RGB coefficients set manually or picked from an image are absolute values, and, for raw images, are specific to the camera;
+: - the same coefficients are safe to copy between non-raw images, as long as the source and target use the same color space (for example, between sRGB JPEG files);
+: - although all modes are applied via coefficients, there are two provide instructions to find the coefficients, rather than their specific values: "as shot" tells darktable to read the coefficients from metadata as recorded by the camera (different values for a candle-lit and a cloudy scene), while "camera reference" instructs it to derive them from the camera profile matrix. In both cases, the instructions are safe to transfer, even between different camera models. When white balance in one of these modes is copied, the _mode_ is transferred, and the _target_ image's own coefficients (recorded in its metadata or derived from its camera profile matrix) are applied.
+
+: Beginning with version 5.8, under certain conditions, darktable will allow copying and pasting settings of the _white balance_ module between images using the plain copy and paste operations.
+: - _Plain_ copy and paste work in the following cases: between color raw images of the _same_ camera model, and between non-raw images. In the latter case, the operation only makes sense if color spaces are identical (for example, between sRGB JPGs, PNGs and TIFFs), but this is not verified.
+: - In all other cases, e.g. transferring the _white balance_ module between different camera models, _selective_ copy and paste can be used. Syncing in the darkroom also transfers it if _white balance_ was the last step in the history. For consistency, plain copy and paste always skip transferring _white balance_ between _different_ camera models, even "as shot" and "camera reference" (which would be safe to transfer).
+
+: An important case worth mentioning is copying white balance between members of a series taken under the same light, for example a burst shot or several shots recorded in the studio. Before darktable 5.8, the RGB coefficients would be transferred using _selective_ copy and paste, even if the source image had "as shot" white balance selected. darktable 5.8 will transfer the "as shot" intent instead. If you wish to transfer coefficients recorded in the source image's metadata: open the first image, switch _white balance_ mode to _user modified_, then copy and paste that way. This will ensure that darktable copies the coefficients, not the intent.
+
 
 ---
 
