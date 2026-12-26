@@ -38,6 +38,20 @@ that date. Hashes on dtdocs master and darktable master stay valid.
 The user writes the manual text. The agent reviews it, suggests wording in
 chat, runs the link check and keeps these issue files up to date.
 
+**To do: anoderay's review of PR #1346** (comments of 2026-12-22 and
+2026-12-23, read on 2026-12-26), in this order:
+1. [14 structure of the workflow page](14-review-workflow-page-structure.md):
+   a practical recipe, two parts, a diagram (to decide)
+2. [15 wording of the workflow page](15-review-workflow-page-wording.md)
+3. [16 white balance page](16-review-white-balance-page.md)
+4. [17 copy and paste page](17-review-copy-paste-page.md)
+
+The review is not finished: anoderay hasn't commented on the color
+calibration page yet. The comment on preferences > processing is praise only.
+
+Before the PR is merged: remove `issues/` from it, as its description
+promises.
+
 All items of issues 01-13 are done (details under "Progress"). Only optional
 additions are left, the user's choice:
    - 04: pointers from highlight reconstruction and demosaic. Recommended to
@@ -226,6 +240,13 @@ on (13 up to 2026-12-23).
 Since the list was written, issues 10 (mired step) and 11 (plain paste
 includes white balance) were merged into darktable; both are now under
 "Shipped in master". Issue 11's manual changes are listed in issue 08.
+
+## Review of PR #1346
+
+- [ ] [14 Structure of the workflow page](14-review-workflow-page-structure.md)
+- [ ] [15 Wording of the workflow page](15-review-workflow-page-wording.md)
+- [ ] [16 White balance page](16-review-white-balance-page.md)
+- [ ] [17 Copy and paste page](17-review-copy-paste-page.md)
 
 ## New page: the overview the module pages link to
 
