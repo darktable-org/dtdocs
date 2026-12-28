@@ -6,14 +6,14 @@ base_url="$1"
 PROJECT_ROOT="$(cd `dirname $0`/..; pwd)"
 cd "$PROJECT_ROOT"
 
-#generate translated files
+echo "=== Generate translated files"
 ./tools/generate-translations.sh --no-update
 
-#build html site
+echo "=== Build HTML"
 ./tools/build-html.sh "$base_url"
 
-#build epubs
+echo "=== Build EPUB"
 ./tools/build-epub.sh
 
-#build pdfs
+echo "=== Build PDF"
 ./tools/build-pdf.sh
