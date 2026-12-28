@@ -146,7 +146,7 @@ follow output peak
 : This checkbox is only shown for edits made before darktable supported HDR output, and only while it is unticked. Such edits keep their white at the 203 nit reference white, so they render exactly as before, also when exported as PQ or HLG. Tick it to let the curve extend the highlights to the peak of an HDR output. SDR output does not change. Once ticked, the checkbox is hidden; new instances of the module always follow the output peak.
 
 HDR purity
-: For HDR output, how much of the extra saturation and hue shift that comes from extending the highlights to the peak is kept (default 50%). This control has no effect on SDR output, and is hidden for edits that do not follow the output peak.
+: This slider only affects HDR (PQ or HLG) output. It does nothing for SDR output such as sRGB, so you can ignore it if you do not export HDR images. Extending the highlights for HDR output also makes bright colors more saturated and shifts their hue. The slider sets how much of that color change is kept: at 0% the highlights keep about the same hue and saturation as in SDR; at 100% the full change is kept (default 50%). The slider is shown for all new edits, whatever the output profile, and is hidden only for older edits where _follow output peak_ is not ticked.
 
 toe start
 : Defines the point where the linear portion of the curve ends and the toe begins. Keeping the value at 0% allows the smooth transition to start at the pivot. Higher values push the transition point down towards the chosen _target black_. This may result in hard clipping, which can lead to a loss of detail in the shadows.
