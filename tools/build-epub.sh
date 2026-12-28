@@ -119,11 +119,11 @@ do
      sed -i "s/a href\=\"$language\//a href\=\"/" toc.xhtml
      sed -i "s/\.\.\/style\.css/style.css/" toc.xhtml
 
-     #move files to target epub directories
-     mv darkroom guides-tutorials lighttable lua map module-reference overview preferences-settings print slideshow special-topics tethering OEBPS
-     mv *.html content.opf toc.xhtml toc.ncx index.html style.css darktable-logo* OEBPS
+     #move everything that belongs to the book into OEBPS
+     find . -mindepth 1 -maxdepth 1 ! -name mimetype ! -name META-INF ! -name OEBPS ! -name img_manifest.txt -exec mv -t OEBPS {} +
 
-     #create epub
+     #create epub (zip would only add to an existing file)
+     rm -f "$HUGO_PUBLIC/$language/darktable_user_manual.epub"
      zip -qrX "$HUGO_PUBLIC/$language/darktable_user_manual.epub" mimetype OEBPS META-INF
 
   else
