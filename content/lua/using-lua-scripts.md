@@ -20,7 +20,7 @@ darktable (starting at version 5.6) comes with several built-in and contributed 
 To use a supplied script, you first must enable it. In this example we will enable the script [_rename-images_](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/contrib/rename_images/) which will spawn a utility module in the lighttable.
 
 1. Make sure scripts are enabled in [preferences > lua](../preferences-settings/lua-options.md). 
-1. Identify in which folder the script you want to enable lives. An overview of all scripts is available in [darktable's lua documentation](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/). In our example _rename-images_ is contained in the folder _contributed_.
+1. Identify in which folder the script you want to enable lives. An overview of all scripts is available in [darktable's lua documentation](https://docs.darktable.org/lua/stable/lua.scripts.manual/scripts/overview/). In our example _rename-images_ is contained in the folder _contributed_.
 1. Find the [scripts](../module-reference/utility-modules/lighttable/scripts.md) module in the lower left corner of the lighttable view and expand it. 
 1. Select the _action_: _start/stop scripts_ from the dropdown. 
 1. Under _scripts_ select the appropriate folder from the dropdown (in our example _contributed_).
