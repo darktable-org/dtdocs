@@ -1,16 +1,18 @@
 {{- /* Version switcher: this page in the other versions of the manual.
        Context: (dict "Page" . "InDrawer" bool) */ -}}
 {{- $page := .Page -}}
+{{- /* path that holds all versions, e.g. "/usermanual/"; the setting works without the last slash too */ -}}
+{{- $versionsPath := printf "%s/" (strings.TrimSuffix "/" site.Params.versionsPath) -}}
 {{- /* path of the baseURL this build was run with, e.g. "/usermanual/5.6/" */ -}}
 {{- $basePath := (urls.Parse site.BaseURL).Path -}}
 {{- /* the version itself, e.g. "5.6" */ -}}
-{{- $current := strings.TrimSuffix "/" (strings.TrimPrefix "/usermanual/" $basePath) -}}
+{{- $current := strings.TrimSuffix "/" (strings.TrimPrefix $versionsPath $basePath) -}}
 {{- /* the page's path inside the manual, the same in every version */ -}}
 {{- $path := strings.TrimPrefix $basePath $page.RelPermalink -}}
 
 {{- $items := slice -}}
 {{- range hugo.Data.versions -}}
-  {{- $items = $items | append (dict "URL" (printf "/usermanual/%s/%s" .path $path) "Text" .label "Current" (eq .path $current)) -}}
+  {{- $items = $items | append (dict "URL" (printf "%s%s/%s" $versionsPath .path $path) "Text" .label "Current" (eq .path $current)) -}}
 {{- end -}}
 
 {{- $version := $current -}}
