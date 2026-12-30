@@ -1,0 +1,18 @@
+{{- /* Theme switcher (js/theme.js): looks like the version and the language switcher, but its
+       list holds buttons, not links. Without JavaScript it is not shown (css/switchers.css).
+       Context: (dict "InDrawer" bool) */ -}}
+{{- $id := cond .InDrawer "dt-theme-menu-drawer" "dt-theme-menu" -}}
+<div class="dt-switcher dt-switcher--theme{{ if .InDrawer }} dt-switcher--up{{ end }}" data-switcher>
+  <button class="dt-switcher__toggle" type="button" aria-expanded="false" aria-controls="{{ $id }}" title="{{ i18n "theme" }}">
+    {{ partial "icon.html" "circle-half" }}
+    {{- /* the header has no room for the text: there it is for screen readers only */}}
+    <span{{ if not .InDrawer }} class="visually-hidden"{{ end }}>{{ i18n "theme" }}</span>
+    <span class="dt-switcher__caret">{{ partial "icon.html" "caret-down-fill" }}</span>
+  </button>
+  <div class="dt-switcher__menu{{ if not .InDrawer }} dt-switcher__menu--end{{ end }}" id="{{ $id }}" hidden>
+    {{- /* "auto" and the names of the themes, as in <html data-theme> */}}
+    {{- range slice "auto" "bright" "gray" "dark" }}
+    <button class="dt-switcher__item" type="button" data-theme-choice="{{ . }}">{{ i18n (printf "theme-%s" .) }}</button>
+    {{- end }}
+  </div>
+</div>
