@@ -3,6 +3,7 @@
 <html lang="{{ partial "language-tag.html" .Language }}">
   <head>
     {{ partial "head-meta.html" . }}
+    {{ partial "theme-init.html" . }}
     {{ partial "css.html" . }}
     {{ partial "javascript.html" . }}
     {{ partial "opengraph.html" . }}
@@ -12,7 +13,7 @@
   {{- with .Section -}}
     {{- $sectionColor = index (partialCached "section-colors.html" $ $.Lang) . | default dict -}}
   {{- end }}
-  <body{{ with $sectionColor }} style="{{ printf "--color-section: %s; --color-section-text: %s;" .color .text | safeCSS }}"{{ end }}>
+  <body{{ with $sectionColor }} style="{{ printf "--color-section-base: %s; --color-section-text-base: %s;" .color .text | safeCSS }}"{{ end }}>
     {{ partial "header.html" . }}
 
     {{- /* dims the page while the chapters are open on a small screen */ -}}
@@ -25,6 +26,7 @@
         <div class="dt-nav__switchers">
           {{ partial "switcher-version.html" (dict "Page" . "InDrawer" true) }}
           {{ partial "switcher-language.html" (dict "Page" . "InDrawer" true) }}
+          {{ partial "switcher-theme.html" (dict "InDrawer" true) }}
         </div>
       </nav>
       <main class="dt-content" id="dt-main" tabindex="-1" data-menu-behind>

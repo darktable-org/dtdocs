@@ -1,4 +1,5 @@
 /* Design tokens: every color, font, border, radius, shadow, size and layer of the theme.
+   The colors are those of the gray theme; theme-bright.css and theme-dark.css set others.
    Only custom properties live here; the rules that use them are in the other files.
    The inner geometry of a single component is named in that component's own rule
    instead (--nav-… in nav.css, --toc-… in toc.css). */
@@ -10,7 +11,9 @@
      1200px  (xl) "on this page" column */
 
 :root {
-    /* darktable's UI is built on strictly neutral greys */
+    color-scheme: light;
+
+    /* darktable's UI is built on strictly neutral grays */
     --white: #fff;
     --gray-100: #fcfcfc;
     --gray-200: #eeeeee;
@@ -24,20 +27,18 @@
     --gray-800: #2b2b2b;
     --gray-900: #1e1e1e;
 
-    /* the one tinted dark: the header's blue-grey slate */
+    /* the one tinted dark: the header's blue-gray slate */
     --slate: #343a40;
 
     /* red and blue of the darktable logo. The colors of the bar below the header and
        of the top-level sections are not here: each site sets them (params.colors). */
     --red: #d70016;
     --blue: #1476e6;
-
-    /* accent of the current top-level section; baseof.html sets the real values on <body> */
-    --color-section: var(--gray-500);
-    --color-section-text: var(--gray-700);
+    --blue-light: #5aa2f5;   /* the blue on dark surfaces */
 
     /* text */
-    --color-text: var(--gray-800);         /* body text, links */
+    --color-text: var(--gray-800);         /* body text */
+    --color-link: var(--color-text);       /* links in the content */
     --color-text-strong: var(--gray-900);  /* code, hovered and current entries */
     --color-text-muted: var(--gray-700);   /* breadcrumbs, prev/next and meta labels (4.5:1 on the content and details backgrounds) */
 
@@ -49,6 +50,7 @@
     --color-rule: var(--gray-400);          /* hairlines in the content column */
     --color-hr: var(--gray-450);
     --color-details-bg: var(--gray-400);    /* "technical information" boxes on module pages */
+    --color-details-border: transparent;    /* also around the "table of contents" box on narrow screens */
     --color-details-title: var(--gray-700);
 
     /* code */
@@ -63,6 +65,7 @@
     --color-header-text-hover: var(--white);
     --color-header-divider: var(--gray-600);  /* line between title and version */
     --color-header-btn-active: var(--gray-700);  /* chapters button while the drawer is open */
+    --spectrum-opacity: 1;                    /* bar below the header; the dark theme sets less than 1 to dim the site's colors */
     --color-skip-bg: var(--white);
     --color-skip-text: var(--gray-900);
 
@@ -91,26 +94,27 @@
     --color-table-rule: var(--gray-500);   /* between the rows (thin), around the header band and below the table (thick) */
 
     /* search */
-    --color-search-bg: var(--gray-100);
-    --color-search-text: var(--gray-900);
-    --color-search-placeholder: var(--gray-600);  /* also the "Ctrl K" hint */
-    --color-search-hint-border: var(--gray-600);
-    --color-search-ring: var(--blue);             /* focus ring of the field */
-    --color-results-bg: var(--white);
-    --color-results-border: var(--gray-400);
+    --search-color-scheme: dark;                  /* light or dark, as the field: for the browser's own "x" in it */
+    --color-search-bg: #454c53;                   /* the header's slate, a step lighter */
+    --color-search-text: var(--gray-200);
+    --color-search-placeholder: var(--gray-400);  /* also the "Ctrl K" hint */
+    --color-search-hint-border: var(--gray-500);
+    --color-search-ring: var(--blue-light);       /* focus ring of the field; light, as the header is dark */
+    --color-results-bg: var(--gray-200);
+    --color-results-border: var(--gray-450);
     --color-results-divider: rgba(0, 0, 0, 0.175);
-    --color-result-hover-bg: var(--gray-100);
-    --color-result-selected-bg: #e3ebf7;          /* chosen with the arrow keys */
-    --color-mark-bg: #fff3cd;                     /* matched search term */
+    --color-result-hover-bg: var(--gray-300);
+    --color-result-selected-bg: #d0dcee;          /* chosen with the arrow keys */
+    --color-mark-bg: #f7e7b0;                     /* matched search term */
     --color-mark-underline: var(--red);
 
     /* version and language switchers */
     --color-switcher-text: var(--gray-450);       /* toggle in the header */
     --color-switcher-text-hover: var(--white);
-    --color-switcher-menu-bg: var(--white);
+    --color-switcher-menu-bg: var(--gray-200);
     --color-switcher-menu-text: var(--gray-900);
     --color-switcher-menu-border: rgba(0, 0, 0, 0.15);
-    --color-switcher-item-hover-bg: var(--gray-200);
+    --color-switcher-item-hover-bg: var(--gray-300);
 
     /* 404 page */
     --color-error-page-bg: var(--gray-900);
@@ -154,4 +158,17 @@
     --z-header: 1030;
     --z-search-results: 1040;
     --z-skip: 1050;
+}
+
+/* The color of the current top-level section: for dots and beads, and a dark shade of it for
+   text. baseof.html sets the …-base values on <body> (_partials/section-colors.html); the
+   dark theme makes its own colors from them. */
+body {
+    --color-section: var(--color-section-base, var(--gray-500));
+    --color-section-text: var(--color-section-text-base, var(--gray-700));
+}
+
+/* the same for the sections in the chapters; nav.html sets each one's color on its <li> */
+.dt-nav__section {
+    --color-nav-section: var(--color-nav-section-base);
 }
