@@ -1,0 +1,127 @@
+/* The dark theme: the same tokens as in tokens.css with dark values, nothing else changes.
+   In effect while <html> has data-theme="dark" (js/theme-state.js). A color that is not
+   set here is the same as in the gray theme. */
+
+/* screen only: paper always gets the colors of tokens.css */
+@media screen {
+    [data-theme="dark"] {
+        color-scheme: dark;   /* scrollbars and form controls */
+
+        /* neutral grays, as in darktable's UI; the content is the lightest of the
+           large surfaces, as in the gray theme */
+        --dark-100: #121212;
+        --dark-200: #1c1c1c;
+        --dark-300: #262626;
+        --dark-400: #303030;
+        --dark-500: #3d3d3d;
+        --dark-600: #5c5c5c;
+        --dark-700: #8c8c8c;
+        --dark-800: #bebebe;
+        --dark-900: #e6e6e6;
+        --dark-1000: #fafafa;
+
+        /* red and blue of the logo, light enough for lines and large text on dark gray */
+        --red: #ff5a5f;
+        --blue: var(--blue-light);
+
+        /* text */
+        --color-text: var(--dark-900);
+        --color-text-strong: var(--dark-1000);
+        --color-text-muted: var(--dark-800);
+
+        /* surfaces */
+        --color-panel-bg: var(--dark-200);
+        --color-panel-border: var(--dark-500);
+        --color-panel-active: var(--dark-400);
+        --color-content-bg: var(--dark-300);
+        --color-rule: var(--dark-500);
+        --color-hr: var(--dark-500);
+        --color-details-bg: var(--dark-400);
+        --color-details-title: var(--dark-800);
+
+        /* code */
+        --color-code: var(--dark-900);
+        --color-code-muted: var(--dark-800);
+        --color-code-bg: var(--dark-200);
+        --color-code-border: var(--dark-500);
+
+        /* header: neutral as well, the same gray as the columns */
+        --color-header-bg: var(--dark-200);
+        --color-header-text: var(--dark-900);
+        --color-header-divider: var(--dark-600);
+        --color-header-btn-active: var(--dark-500);
+        --spectrum-opacity: 0.65;
+        --color-skip-bg: var(--dark-1000);
+        --color-skip-text: var(--dark-100);
+
+        /* chapters */
+        --color-nav-text: var(--dark-900);
+        --color-nav-text-active: var(--dark-1000);
+        --color-nav-hover-bg: rgba(255, 255, 255, 0.07);
+        --color-nav-line: var(--dark-500);
+        --color-nav-marker: var(--dark-700);
+        --color-nav-dot: var(--dark-700);
+        --color-nav-toggle: var(--dark-800);
+        --color-nav-toggle-hover: var(--dark-1000);
+        --color-nav-toggle-hover-bg: rgba(255, 255, 255, 0.1);
+        --color-nav-switchers-bg: var(--dark-300);
+        --color-nav-switchers-text: var(--dark-800);
+        --color-nav-switchers-text-hover: var(--dark-1000);
+        --color-backdrop: rgba(0, 0, 0, 0.6);
+
+        /* on this page */
+        --color-toc-text: var(--dark-800);
+        --color-toc-text-active: var(--dark-1000);
+        --color-toc-line: var(--dark-600);
+        --color-toc-inline-bg: var(--dark-400);
+
+        /* tables */
+        --color-table-rule: var(--dark-600);
+
+        /* search */
+        --search-color-scheme: dark;
+        --color-search-bg: var(--dark-400);
+        --color-search-text: var(--dark-1000);
+        --color-search-placeholder: var(--dark-800);
+        --color-search-hint-border: var(--dark-600);
+        --color-results-bg: var(--dark-400);
+        --color-results-border: var(--dark-600);
+        --color-results-divider: rgba(255, 255, 255, 0.12);
+        --color-result-hover-bg: var(--dark-500);
+        --color-result-selected-bg: #2f4159;
+        --color-mark-bg: #4d3c14;
+
+        /* version, language and theme switchers */
+        --color-switcher-text: var(--dark-800);
+        --color-switcher-menu-bg: var(--dark-400);
+        --color-switcher-menu-text: var(--dark-900);
+        --color-switcher-menu-border: var(--dark-600);
+        --color-switcher-item-hover-bg: var(--dark-500);
+
+        /* 404 page */
+        --color-error-page-bg: var(--dark-200);
+        --color-error-page-text: var(--dark-900);
+
+        /* shadows: on dark surfaces only a strong one shows at all */
+        --shadow-popup: 0 0.5rem 1rem rgba(0, 0, 0, 0.5);
+        --shadow-drawer: 0.25rem 0 1rem rgba(0, 0, 0, 0.5);
+    }
+
+    /* The sections' colors: dimmed for dots and beads, lightened for text. Browsers without
+       color-mix() (before Chrome 111, Firefox 113, Safari 16.2) show the dots undimmed and
+       the text gray. */
+    [data-theme="dark"] body {
+        --color-section-text: var(--dark-800);
+    }
+
+    @supports (color: color-mix(in srgb, red, blue)) {
+        [data-theme="dark"] body {
+            --color-section: color-mix(in srgb, var(--color-section-base, var(--dark-700)) 80%, var(--color-panel-bg));
+            --color-section-text: color-mix(in srgb, var(--color-section-base, var(--dark-700)) 50%, white);
+        }
+
+        [data-theme="dark"] .dt-nav__section {
+            --color-nav-section: color-mix(in srgb, var(--color-nav-section-base) 80%, var(--color-panel-bg));
+        }
+    }
+}

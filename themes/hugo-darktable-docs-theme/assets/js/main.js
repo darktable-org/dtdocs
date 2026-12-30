@@ -5,6 +5,7 @@ import { initNav } from './nav.js';
 import { initScrolling } from './scrolling.js';
 import { initSearch } from './search.js';
 import { initSwitchers } from './switchers.js';
+import { initTheme } from './theme.js';
 import { initToc } from './toc.js';
 
 initMenu();
@@ -12,4 +13,5 @@ initNav();
 initScrolling();
 initSearch();
 initSwitchers();
+initTheme();
 initToc();

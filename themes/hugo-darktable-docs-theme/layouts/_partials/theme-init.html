@@ -1,0 +1,11 @@
+{{- /* Sets the color theme before the page is drawn (assets/js/theme-init.js). Inline, because
+       a file would have to be waited for; comes before the stylesheet. */ -}}
+{{- $opts := dict
+  "targetPath" "js/theme-init.js"
+  "target" "es2020"
+  "format" "iife"
+  "minify" (not hugo.IsDevelopment)
+-}}
+{{- with resources.Get "js/theme-init.js" | js.Build $opts }}
+<script>{{ .Content | safeJS }}</script>
+{{- end }}
