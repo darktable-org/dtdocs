@@ -29,10 +29,41 @@ set like the text: typographic quotes and apostrophes (darktable’s), and markd
 title ever has any. Text-only places (`<title>`, meta tags, the search index) use the
 plain title.
 
+## Settings of a site
+
+The user manual (dtdocs) and the Lua documentation (luadocs) use the same theme. What
+differs between them is set under `params` in the site config; the values of the user
+manual are the defaults (`hugo.toml`, which also describes each setting):
+
+- `logos`: the logos in the header
+- `colors`: the colors of the bar below the header and of the top-level sections
+- `versionsPath`: the path on the server that holds the versions in `data/versions.yaml`
+- `pdf`: whether there is a PDF to link to
+- `editURL`, `weblateURL`: the "edit" and "translate" links below a page (no default:
+  without them there is no such link)
+
+`colors` takes two or more colors, however many top-level sections there are:
+
+- The sections run through them in navigation order: the first section gets the first color,
+  the last one the last color, the ones in between are interpolated. Pages below a section
+  have its color.
+- The bar below the header is not interpolated: it shows the colors as they are, in stripes
+  of equal width.
+- The interpolation mixes the RGB values, so the middle between two very different colors
+  looks dull. Another color in between helps.
+
+The logos of both sites are part of the theme (`assets/images/`, with the terms of the Lua
+logo), so switching between the two takes nothing but these settings.
+
+Change the theme in dtdocs only: luadocs holds an exact copy of this folder. Nothing in
+the theme asks which site it is used for: a new difference becomes a setting.
+
 ## Site configuration the theme expects
 
 - `markup.highlight.noClasses: false`: highlighted code gets CSS classes, which
   `assets/css/syntax.css` colors (Hugo takes this setting from the site, not from the theme).
+- `build.noJSConfigInAssets: true`, if the site has an `assets/` folder of its own: otherwise
+  Hugo writes a `jsconfig.json`, which only code editors use, into it.
 
 ## Texts
 
@@ -44,9 +75,10 @@ in the site config (`locale: pt-BR`), or the language gets the English texts.
 
 ## Third-party files
 
-Copied into the theme, unchanged, with their licenses:
+Copied into the theme, unchanged unless noted, with their licenses:
 
 - `assets/icons/`: a few [Bootstrap Icons](https://icons.getbootstrap.com) (MIT), inlined by `layouts/_partials/icon.html`
+- `assets/images/lua.svg`: the Lua logo, redrawn as SVG (origin and terms in `assets/images/README.md`)
 - `assets/js/vendor/lunr.js`: [lunr](https://lunrjs.com) (MIT), the site search
 
 ## Site search
