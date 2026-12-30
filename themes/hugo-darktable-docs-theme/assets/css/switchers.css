@@ -1,4 +1,4 @@
-/* Version and language switchers: a quiet toggle with a caret and the list of links it
+/* Version, language and theme switchers: a quiet toggle with a caret and the list it
    opens below it (in the chapters drawer: above it). Not where they sit (header.css, nav.css). */
 
 .dt-switcher {
@@ -70,13 +70,26 @@
 
     &:hover,
     &:focus,
-    &[aria-current] {
+    &:is([aria-current], [aria-pressed="true"]) {
         background-color: var(--color-switcher-item-hover-bg);
         text-decoration: none;
     }
 
     /* the background alone is too faint, and contrast themes drop it */
-    &[aria-current] {
+    &:is([aria-current], [aria-pressed="true"]) {
         font-weight: 600;
     }
+}
+
+/* the theme switcher's entries are buttons: they get the look of the links */
+button.dt-switcher__item {
+    width: 100%;
+    border: 0;
+    background-color: transparent;
+    text-align: left;
+}
+
+/* data-theme is set by a script; without JavaScript there is nothing to switch */
+html:not([data-theme]) .dt-switcher--theme {
+    display: none;
 }

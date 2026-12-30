@@ -5,6 +5,7 @@
    keeps the specificity of this rule low, so every link with a class of its
    own (breadcrumbs, previous/next, anchors …) can simply set its own look. */
 :where(.dt-content) a {
+    color: var(--color-link);
     text-decoration: underline;
 }
 
@@ -119,6 +120,26 @@
 .w75 { width: 72%; }
 .w100 { width: 100%; }
 
+/* Images with a version for the dark theme (foo.dark.png beside foo.png): render-image.html
+   puts both in the page, the normal one as .dt-not-dark and the dark one as .dt-only-dark.
+   Only the one that matches the theme is shown. In print it is always the normal one,
+   since paper is white even when the dark theme is on. */
+html:not([data-theme="dark"]) .dt-only-dark {
+    display: none;
+}
+
+@media screen {
+    [data-theme="dark"] .dt-not-dark {
+        display: none;
+    }
+}
+
+@media print {
+    [data-theme="dark"] .dt-only-dark {
+        display: none;
+    }
+}
+
 /* module icon in the text */
 .icon {
     display: inline;
@@ -127,6 +148,11 @@
 
 .inline {
     display: inline;
+}
+
+/* the border of the two collapsible boxes; a shadow, so it takes no space where it is transparent */
+:is(.technical-info, .dt-toc-inline) {
+    box-shadow: inset 0 0 0 var(--border-thin) var(--color-details-border);
 }
 
 /* The title line of the collapsible boxes in the content: the "technical
@@ -219,6 +245,7 @@
 .dt-prev-next__link {
     display: flex;
     flex-direction: column;
+    color: var(--color-text);
     text-decoration: none;
 
     /* no box to react to, so the title underlines on hover */
