@@ -1,4 +1,4 @@
-{{- /* Page header: skip link, logo and title, version and language switchers, search field, chapters button and the spectrum bar. */ -}}
+{{- /* Page header: skip link, logos and title, version and language switchers, search field, chapters button and the spectrum bar. */ -}}
 <header class="dt-header">
   {{- /* The skip link lives inside the sticky header rather than before it.
          At the top of <body> it sat off-screen once the page was scrolled,
@@ -10,8 +10,12 @@
     {{- /* the start page of this language, not the root of the version, which
            only redirects to the English one */}}
     <a class="dt-header__brand" href="{{ site.Home.RelPermalink }}" rel="home" title="{{ site.Title }}">
-      {{ with resources.Get "images/darktable.svg" }}
+      {{ range site.Params.logos }}
+        {{- with resources.Get . }}
         <img src="{{ .RelPermalink }}" alt="" width="32" height="32" />
+        {{- else }}
+          {{- errorf "params.logos: there is no file %q below assets/" . }}
+        {{- end }}
       {{ end }}
       <span>{{ site.Title }}</span>
     </a>
@@ -75,6 +79,6 @@
     </button>
     {{- end }}
   </div>
-  {{- /* The six colors of the darktable logo */ -}}
-  <div class="dt-spectrum" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  {{- /* The site's colors (params.colors) */ -}}
+  <div class="dt-spectrum" aria-hidden="true">{{ range site.Params.colors }}<span style="{{ printf "background-color: %s;" . | safeCSS }}"></span>{{ end }}</div>
 </header>
