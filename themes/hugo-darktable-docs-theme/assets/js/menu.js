@@ -21,10 +21,12 @@ export function setMenu(open) {
         part.inert = open;
     }
     if (open) {
-        // bring the current page into view and move the focus into the drawer
+        // Bring the current page into view and move the focus into the drawer:
+        // to the current page or, on the start page, to the first chapter. Not
+        // to the search field above them, which would open the on-screen keyboard.
         const current = drawer.querySelector('[aria-current="page"]');
         current?.scrollIntoView({ block: 'center' });
-        (current ?? drawer.querySelector('a, button, input'))?.focus({ preventScroll: true });
+        (current ?? drawer.querySelector('li a'))?.focus({ preventScroll: true });
     } else if (wasOpen && drawer.contains(document.activeElement)) {
         // the closed drawer is hidden, so the focus goes back to its button
         button.focus();
