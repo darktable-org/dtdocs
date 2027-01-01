@@ -10,17 +10,16 @@
 {{- /* the page's path inside the manual, the same in every version */ -}}
 {{- $path := strings.TrimPrefix $basePath $page.RelPermalink -}}
 
+{{- /* A version's name, in the button and in the list: named versions ("development") are in i18n/,
+       numbers ("5.6") are not and are shown as they are. */ -}}
 {{- $items := slice -}}
 {{- range hugo.Data.versions -}}
-  {{- $items = $items | append (dict "URL" (printf "%s%s/%s" $versionsPath .path $path) "Text" .label "Current" (eq .path $current)) -}}
+  {{- $items = $items | append (dict "URL" (printf "%s%s/%s" $versionsPath . $path) "Text" (i18n . | default .) "Current" (eq . $current)) -}}
 {{- end -}}
-
-{{- $version := $current -}}
-{{- if eq $current "development" }}{{ $version = i18n "development" }}{{ end -}}
 
 {{- partial "switcher.html" (dict
   "ID" (cond .InDrawer "dt-version-menu-drawer" "dt-version-menu")
-  "Label" (printf "%s: %s" (i18n "version") $version)
+  "Label" (printf "%s: %s" (i18n "version") (i18n $current | default $current))
   "Items" $items
   "Up" .InDrawer
 ) -}}
