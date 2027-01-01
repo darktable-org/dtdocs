@@ -10,7 +10,7 @@ OUTPUT=html
 HUGO_DIR="$PROJECT_ROOT/public"
 HUGO_CONFIG="$PROJECT_ROOT/config.yaml"
 
-rm -r "$HUGO_DIR"
+rm -rf "$HUGO_DIR"
 mkdir -p "$HUGO_DIR"
 
 #get list of disabled languages
