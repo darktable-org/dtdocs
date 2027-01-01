@@ -61,7 +61,7 @@ The logos of both sites are part of the theme (`assets/images/`, with the terms 
 - `markup.highlight.noClasses: false`: highlighted code gets CSS classes, which `assets/css/syntax.css` colors (Hugo takes this setting from the site, not from the theme).
 - `build.noJSConfigInAssets: true`, if the site has an `assets/` folder of its own: otherwise Hugo writes a `jsconfig.json`, which only code editors use, into it.
 - `outputs.home` includes `JSON`: the index of the site search.
-- `data/versions.yaml`: the versions in the version switcher.
+- `data/versions.yaml`: the versions in the version switcher, as a list of their path segments below `versionsPath`. A named version such as `development` needs a text in `i18n/`; a number is shown as it is. Put numbers in quotes, or YAML turns `5.10` into `5.1`.
 
 ## Texts
 
