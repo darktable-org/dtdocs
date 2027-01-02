@@ -33,6 +33,8 @@ As part of the mapping from the input color space to the working profile space, 
 
 Note that the final color profile that will be used when exporting the image is controlled by the [_output color profile_](output-color-profile.md) module.
 
+The module also plays a role in how [_white balance_](white-balance.md) and [_color calibration_](color-calibration.md) work together. This is a technical detail with no related UI controls in _input color profile_. If interested, you may read about it [here](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).
+
 # module controls
 
 input profile

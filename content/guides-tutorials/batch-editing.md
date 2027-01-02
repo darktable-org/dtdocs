@@ -43,7 +43,7 @@ You will first need to extract a [color calibration profile](../module-reference
 
 ---
 
-**Note**: this process only works with the [_modern chromatic adaptation_](../preferences-settings/processing.md#image-processing) workflow, which assumes hard-setting the [_white balance_](../module-reference/processing-modules/white-balance.md) to a D65 (_camera reference_) illuminant. See the documentation in the [_color calibration_](../module-reference/processing-modules/color-calibration.md#white-balance-in-the-chromatic-adaptation-transformation-cat-tab) module for more information.
+**Note**: this process only works with the [scene-referred](../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults) workflows, which assume that the data is scaled with the camera reference (D65) coefficients and converted to the working space by _input color profile_. See the documentation in the [_color calibration_](../module-reference/processing-modules/color-calibration.md#white-balance-in-the-chromatic-adaptation-transformation-cat-tab) module for more information.
 
 ---
 

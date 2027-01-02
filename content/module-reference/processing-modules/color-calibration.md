@@ -24,9 +24,17 @@ output
 
 {{< /details >}}
 
+
+---
+
+**Note:** this page documents the _color calibration_ module. In order to understand how white balancing is done in darktable, and how various modules work together, please read [setting white balance](../../overview/workflow/setting-white-balance.md).
+
+---
+
+
 A fully-featured color-space correction, white balance adjustment and channel mixer module.
 
-This simple yet powerful module can be used in the following ways:
+This powerful module can be used in the following ways:
 
 -   To adjust the white balance ([chromatic adaptation](#white-balance-in-the-chromatic-adaptation-transformation-cat-tab)), working in tandem with the [_white balance_](./white-balance.md) module. Here, the _white balance_ module makes some initial adjustments (required for the [_demosaic_](./demosaic.md) module to work effectively), and the _color calibration_ module then calculates a more perceptually-accurate white balance after the input color profile has been applied.
 
@@ -38,50 +46,54 @@ This simple yet powerful module can be used in the following ways:
 
 -   To improve the color accuracy of the input color profile using a [color checker](#extracting-settings-using-a-color-checker) chart.
 
-# White Balance in the Chromatic Adaptation Transformation (CAT) tab
+# white balance in the chromatic adaptation transformation (CAT) tab
 
 Chromatic adaptation aims to predict how all surfaces in the scene would look if they had been lit by another illuminant. What we actually want to predict, though, is how those surfaces would have looked if they had been lit by the same illuminant as your monitor, in order to make all colors in the scene match the change of illuminant. White balance, on the other hand, aims only at ensuring that whites and grays are really neutral (R = G = B) and doesn’t really care about the rest of the color range. White balance is therefore only a partial chromatic adaptation.
 
-Chromatic adaptation is controlled within the Chromatic Adaptation Transformation (CAT) tab of the _color calibration_ module. When used in this way the _white balance_ module is still required as it needs to perform a basic white balance operation (connected to the input color profile values). This technical white balancing ("camera reference" mode) is a flat setting that makes grays lit by a standard D65 illuminant look achromatic, and makes the demosaicing process more accurate, but does not perform any perceptual adaptation according to the scene. The actual chromatic adaptation is then performed by the _color calibration_ module, on top of those corrections performed by the _white balance_ and _input color profile_ modules. The use of custom matrices in the _input color profile_ module is therefore discouraged. Additionally, the RGB coefficients in the _white balance_ module need to be accurate in order for this module to work in a predictable way.
+Chromatic adaptation is controlled within the Chromatic Adaptation Transformation (CAT) tab of the _color calibration_ module. When used in this way the _white balance_ module is still required as it needs to perform a basic white balance operation. This white balancing step ensures that neutral objects in the scene look achromatic (for grays and whites R = G = B), and makes the demosaicing process more accurate, but does not perform any perceptual adaptation according to the scene. The actual chromatic adaptation is then performed by the _color calibration_ module, on data scaled with the camera reference (D65) coefficients and converted to the working space by _input color profile_ (see [the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile)). The use of custom matrices in the _input color profile_ module is therefore discouraged. Additionally, the RGB coefficients derived from the camera's profile matrix need to be accurate in order for this module to work in a predictable way. For some cameras, that is not the case; see [caveats](#caveats) below. 
 
-The _color calibration_ and _white balance_ modules can be automatically applied to perform chromatic adaptation for new edits by setting the chromatic adaptation workflow option ([preferences > processing > auto-apply chromatic adaptation defaults](../../preferences-settings/processing.md)) to "modern". If you prefer to perform all white balancing within the _white balance_ module, a "legacy" option is also provided. Neither option precludes the use of other modules (such as [_color balance RGB_](./color-balance-rgb.md)) for creative color grading further along the pixel pipeline.
+The _color calibration_ and _white balance_ modules can be automatically applied to perform chromatic adaptation for new edits by setting the workflow option ([preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#auto-apply-pixel-workflow-defaults)) to one of the _scene-referred_ options. If you prefer to perform all white balancing using only the _white balance_ module (without chromatic adaptation in _color calibration_), you may use the _display-referred (legacy)_ or the _none_ option. Neither option precludes the use of other modules (such as [_color balance RGB_](./color-balance-rgb.md)) for creative color grading further along the pixel pipeline.
 
-By default, _color calibration_ performs chromatic adaptation by:
+For new scene-referred edits of color raw images, _color calibration_ calculates the color of the light illuminating the scene (the illuminant) from the settings of the _white balance_ module: its illuminant is set to _from the white balance module_. In this case, you should use the _white balance_ module to ensure neutrals are correct from the start. Having correct neutrals helps modules such as _demosaic_ and _highlight reconstruction_; see [why both modules are needed](../../overview/workflow/setting-white-balance.md#color-calibration).
 
--   reading the RAW file's Exif data to fetch the scene white balance set by the camera,
--   adjusting this setting using the camera reference white balance from the _white balance_ module,
--   further adjusting this setting with the input color profile in use (standard matrix only).
+Before darktable 5.8, new edits got an illuminant calculated from the camera Exif values. To do that now, select _as shot in camera_. To make that the default for new edits, create a [preset](../../darkroom/processing-modules/presets.md#creating-and-editing-presets), and mark it to be applied automatically. However, the previous behavior was to automatically switch to daylight, black body or custom illuminant, depending on the values read from Exif. Selecting _as shot in camera_, manually or via a preset, does not do this: select the daylight, black body or custom illuminant yourself.
+
+The processing logic is the same, no matter whether the illuminant is calculated from the settings of the _white balance_ module, from camera Exif values, picked from the image in _color calibration_, or set using the sliders of _color calibration_. The illuminant is then used to balance the scene, performing operations in a color space based on the responses of human cone (color vision) cells. The result is chromatic adaptation, which makes grays and whites neutral and also renders colors more faithfully than scaling values in the camera's color space, as the _white balance_ module does.
 
 For consistency, the _color calibration_ module's default settings always assume that the standard matrix is used in the _input color profile_ module -- any non-standard settings in this module are ignored. However, _color calibration_'s defaults can read any auto-applied preset in the _white balance_ module.
 
-It is also worth noting that, unlike the _white balance_ module, _color calibration_ can be used with [masks](../../darkroom/masking-and-blending/masks/_index.md). This means that you can selectively correct different parts of the image to account for differing light sources.
+## mixed lighting
 
-To achieve this, create an instance of the _color calibration_ module to perform global adjustments using a mask to exclude those parts of the image that you wish to handle differently. Then create a second instance of the module, add the mask of the first instance to its mask as a [raster mask](../../darkroom/masking-and-blending/masks/raster.md), and invert it.
+Unlike the _white balance_ module, _color calibration_ can be used with [masks](../../darkroom/masking-and-blending/masks/_index.md). This means that you can selectively correct different parts of the image to account for differing light sources. Even then, set _white balance_ according to the dominant illuminant. Then use one _color calibration_ instance with the illuminant set to _from the white balance module_, masked to the area lit by the dominant light, and use suitably chosen illuminants for the other instances that have complementary masks. With two instances, the simplest way is to add the mask of the first instance to the second as a [raster mask](../../darkroom/masking-and-blending/masks/raster.md) and invert it. This keeps the controls of _white balance_ enabled, and early modules such as _demosaic_ get the white balance of the dominant illuminant.
+
+## "creative" white balance
+
+Chromatic adaptation is not intended for "creative" use. Its primary goal is to technically correct the white balance of the image. For creative color operations (e.g. warming / cooling the image), it is usually better to use other modules such as [_color balance rgb_](./color-balance-rgb.md).
 
 ## CAT tab workflow
 
-The default illuminant and color space used by the chromatic adaptation are initialised from the Exif metadata of the RAW file "as set in camera".
+The default illuminant is _from the white balance module_. When this option is selected, _color calibration_ relies on the coefficients set in the _white balance_ module, whether via _as shot_, a camera preset, the temperature/tint or RGB sliders, or its picker. It needs [_prepare data for color calibration_](./white-balance.md#prepare-data-for-color-calibration) checked in _white balance_. Otherwise, both modules show a warning; see [when _prepare data for color calibration_ is unchecked](../../overview/workflow/setting-white-balance.md#when-prepare-data-for-color-calibration-is-unchecked).
 
-Alternatively you can use the [picker](../../darkroom/processing-modules/module-controls.md#pickers) (to the right of the color patch) to select a neutral color from the image or, if one is unavailable, select the entire image. In this case, the algorithm finds the average color within the chosen area and sets that color as the illuminant. This method relies on the "gray-world" assumption, which predicts that the average color of a natural scene will be neutral. This method will not work for artificial scenes, for example those with painted surfaces.
+Alternatively, select _as shot in camera_ to calculate the illuminant from the camera's Exif white balance. You can also use the [picker](../../darkroom/processing-modules/module-controls.md#pickers) (to the right of the color patch) to select a neutral color from the image or, if one is unavailable, select the entire image. In this case, the algorithm finds the average color within the chosen area and sets that color as the illuminant. This method relies on the "gray-world" assumption, which predicts that the average color of a natural scene will be neutral. This method will not work for artificial scenes, for example those with painted surfaces.
 
--   Select "_as shot in camera_" to restore the camera defaults and re-read the RAW Exif.
+- To undo a picked or manually set illuminant, select _from the white balance module_ or _as shot in camera_ again.
 
 The color patch shows the color of the currently calculated illuminant projected into sRGB space. The aim of the chromatic adaptation algorithm is to turn this color into pure white, which does not necessarily means shifting the image toward its _perceptual_ opponent color. If the illuminant is properly set, the image will be given the same tint as shown in the color patch when the module is disabled.
 
-To the left of the color patch is the _CCT_ (correlated color temperature) approximation. This is the closest temperature, in kelvin, to the illuminant currently in use. In most image processing software it is customary to set the white balance using a combination of temperature and tint. However, when the illuminant is far from daylight, the CCT becomes inaccurate and irrelevant, and the CIE (International Commission on Illumination) discourages its use in such conditions. The CCT reading informs you of the closest CCT match found:
+To the left of the color patch is the _CCT_ (correlated color temperature) approximation. This is the closest temperature, in kelvin, to the illuminant currently in use. It is lower than the temperature shown in _white balance_, because _color calibration_ converts the illuminant from the camera matrix's D65 white point to the pipeline's D50 white point before estimating its temperature. In most image processing software it is customary to set the white balance using a combination of temperature and tint, which can be done in the _white balance_ module. However, when the illuminant is far from daylight, the CCT becomes inaccurate and irrelevant, and the CIE (International Commission on Illumination) discourages its use in such conditions. The CCT reading informs you of the closest CCT match found:
 
--   When the CCT is followed by "_(daylight)_", this means that the current illuminant is close to an ideal daylight spectrum ± 0.5 %, and the CCT figure is therefore meaningful. In this case, you are advised to use the "_D (daylight)_" illuminant.
--   When the CCT is followed by "_(black body)_", this means that the current illuminant is close to an ideal black body (Planckian) spectrum ± 0.5 %, and the CCT figure is therefore meaningful. In this case, you are advised to use the "_Planckian (black body)_" illuminant.
--   When the CCT is followed by "_(invalid)_", this means that the CCT figure is meaningless and wrong, because we are too far from either a daylight or a black body light spectrum. In this case, you are advised to use the _custom_ illuminant. The chromatic adaptation will still perform as expected (see the note below), so the "_(invalid)_" tag only means that the current illuminant color is not accurately tied to the displayed CCT. This tag is nothing to be concerned about -- it is merely there to tell you to stay away from the daylight and planckian illuminants because they will not behave as you might expect.
+-   When the CCT is followed by _(daylight)_, this means that the current illuminant is close to an ideal daylight spectrum ± 0.5 %, and the CCT figure is therefore meaningful. In this case, you are advised to use the _D (daylight)_ illuminant.
+-   When the CCT is followed by _(black body)_, this means that the current illuminant is close to an ideal black body (Planckian) spectrum ± 0.5 %, and the CCT figure is therefore meaningful. In this case, you are advised to use the _Planckian (black body)_ illuminant.
+-   When the CCT is followed by _(invalid)_, this means that the CCT figure is meaningless and wrong, because we are too far from either a daylight or a black body light spectrum. In this case, you are advised to use the _custom_ illuminant. The chromatic adaptation will still perform as expected (see the note below), so the _(invalid)_ tag only means that the current illuminant color is not accurately tied to the displayed CCT. This tag is nothing to be concerned about -- it is merely there to tell you to stay away from the daylight and planckian illuminants because they will not behave as you might expect.
 
-When one of the above illuminant detection methods is used, the module checks where the calculated illuminant sits using the two idealized spectra (daylight and black body) and chooses the most accurate spectrum model to use in its _illuminant_ parameter. The user-interface will change accordingly:
+The picker always sets the illuminant to _custom_, with sliders for hue and chroma. If the CCT readout shows _(daylight)_ or _(black body)_, you can switch to that illuminant. If [preferences > processing > auto-apply pixel workflow defaults](../../preferences-settings/processing.md#image-processing) is set to _display-referred (legacy)_ or _none_, and you activate _color calibration_, the module checks where the illuminant calculated from the camera's white balance sits using the two idealized spectra (daylight and black body) and chooses the most accurate spectrum model to use in its _illuminant_ parameter. The user-interface will change accordingly:
 
 -   A temperature slider will be provided if the detected illuminant is close to a _D (daylight)_ or _Planckian (black body)_ spectrum, for which the CCT is meaningful.
 -   Hue and chroma sliders in CIE 1976 Luv space are offered for the _custom_ illuminant, which allows direct selection of the illuminant color in a perceptual framework without any intermediate assumption.
 
 ---
 
-**Note:** Internally, the illuminant is represented by its absolute chromaticity coordinates in CIE xyY color space. The illuminant selection options in the module are merely interfaces to set up this chromaticity from real-world relationships and are intended to make this process faster. It does not matter to the algorithm if the CCT is tagged "invalid" -- this just means that the relationship between the CCT and the corresponding xyY coordinates is not physically accurate. Regardless, the color set for the illuminant, as displayed in the patch, will always be honored by the algorithm.
+**Note:** Internally, the illuminant is represented by its absolute chromaticity coordinates in CIE xyY color space. The illuminant selection options in the module are merely interfaces to set up this chromaticity from real-world relationships and are intended to make this process faster. It does not matter to the algorithm if the CCT is tagged _invalid_ -- this just means that the relationship between the CCT and the corresponding xyY coordinates is not physically accurate. Regardless, the color set for the illuminant, as displayed in the patch, will always be honored by the algorithm.
 
 ---
 
@@ -98,20 +110,25 @@ adaptation
 : - _CAT16 (2016)_: This is the default option and is more robust in avoiding imaginary colors while working with large gamut or saturated cyan and purple. It is more accurate than the Bradford CAT in most cases.
 : - _Non-linear Bradford (1985)_: This can sometimes produce better results than the linear version but is unreliable.
 : - _XYZ_: This is the least accurate method and is generally not recommended except for testing and debugging purposes.
-: - _none (disable)_: Disable any adaptation and use the pipeline working RGB space.
+: - _none (bypass)_: Disable any adaptation and use the pipeline working RGB space.
+
+: Note: if the _illuminant_ (below) is set to _from the white balance module_ or _as shot in camera_, this dropdown is grayed out and CAT16 is used. You must set another illuminant before you can select an adaptation method.  
 
 illuminant
 : The type of illuminant assumed to have lit the scene. Choose from the following:
 
 : - _same as pipeline (D50)_: Do not perform chromatic adaptation in this module instance but just perform channel mixing, using the selected _adaptation_ color space.
-: - _CIE standard illuminant_: Choose from one of the CIE standard illuminants (daylight, incandescent, fluorescent, equi-energy, or black body), or a non-standard "LED light" illuminant. These values are all pre-computed -- as long as your camera sensor is properly profiled, you can just use them as-is. For illuminants that lie near the Planckian locus, an additional "temperature" control is also provided (see below).
+: - _CIE standard illuminant_: Choose from one of the CIE standard illuminants (daylight, incandescent, fluorescent, equi-energy, or black body), or a non-standard _LED light_ illuminant. These values are all pre-computed -- as long as your camera sensor is properly profiled, you can just use them as-is. For illuminants that lie near the Planckian locus, an additional _temperature_ control is also provided (see below).
 : - _custom_: If a neutral gray patch is available in the image, the color of the illuminant can be selected using the [picker](../../darkroom/processing-modules/module-controls.md#pickers), or can be manually specified using hue and saturation sliders (in LCh perceptual color space). The color swatch next to the picker shows the color of the calculated illuminant used in the CAT compensation.
 : - _as shot in camera_: Calculate the illuminant based on the white balance settings provided by the camera.
+: - _from the white balance module_: Determine the illuminant using the values set in the _white balance_ module, following any changes made there. Since the illuminant is determined by _white balance_, _color calibration_'s illuminant sliders (temperature, hue, chroma) are hidden. This is the default for new scene-referred edits of color raw files. It needs [_prepare data for color calibration_](./white-balance.md#prepare-data-for-color-calibration) checked in _white balance_. Other illuminants usually disable most controls in _white balance_; see [set the illuminant once](../../overview/workflow/setting-white-balance.md#set-the-illuminant-once).
 
 temperature
 : Adjust the color temperature of the illuminant. Move the slider to the right to assume a more blue illuminant, which will make the white-balanced image appear warmer/more red. Move the slider to the left to assume a more red illuminant, which makes the image appear cooler/more blue after compensation.
 
 : This control is only provided for illuminants that lie near the Planckian locus and provides fine-adjustment along that locus. For other illuminants the concept of "color temperature" doesn't make sense, so no temperature slider is provided.
+
+: The temperature is not adjusted in a numerically uniform way (the same number of kelvins on each scroll or arrow-key press), but rather using mireds, which is more perceptually uniform. For details, see [_temperature_](./white-balance.md#temperature) in _white balance_.
 
 hue
 : For custom white balance, set the _hue_ of the illuminant color in LCh color space (derived from CIE Luv space).
@@ -130,7 +147,7 @@ clip negative RGB from gamut
 
 **Note 1**: It has been reported that some OpenCL drivers don't play well when negative RGB values are present in the pixel pipeline, because many pixel operators use logarithms and power functions (_filmic_, _color balance_, all the CIE Lab <-> CIE XYZ color space conversions), which are not defined for negative numbers. Although the inputs are sanitized before sensitive operations, it is not enough for some OpenCL drivers, which will output isolated `NaN` (Not a Number) values. These `NaN` values may be subsequently spread by local filters (blurring and sharpening operations, like _sharpness_, _local contrast_, _contrast equalizer_, _low pass_, _high pass_, _surface blur_, and _filmic_ highlights reconstruction), resulting in large black, gray or white squares.
 
-In all these cases, you **must** enable the "clip negative RGB from gamut" option in the _color calibration_ module.
+In all these cases, you **must** enable the _clip negative RGB from gamut_ option in the _color calibration_ module.
 
 **Note 2**: A common case for failure of the color algorithms in _color calibration_ (especially the gamut compression) is pixels that have a luminance value of 0 (Y channel of the CIE 1931 XYZ space), but non-zero chromaticity values (X and Z channels of the CIE 1931 XYZ space). This case is a numerical oddity that matches no physical reality (a pixel with no luminance should have no chromaticity either), will produce a division by zero in xyY and Yuv color spaces, and will create `NaN` RGB values as a result. This issue is **not** corrected inside _color calibration_ because it is a symptom of a bad input profiling and/or a bad black point level, and needs to be addressed manually either by adjusting the input color profile with the channel mixer or in the _exposure_ module's _black level correction_.
 
@@ -138,15 +155,29 @@ In all these cases, you **must** enable the "clip negative RGB from gamut" optio
 
 ## CAT warnings
 
-The chromatic adaptation in this module relies on a number of assumptions about the earlier processing steps in the pipeline in order to work correctly, and it can be easy to inadvertently break those assumptions in subtle ways. To help you to avoid these kinds of mistakes, the _color calibration_ module will show warnings in the following circumstances.
+The chromatic adaptation in this module relies on a number of assumptions about the earlier processing steps in the pipeline in order to work correctly, and it can be easy to inadvertently break those assumptions in subtle ways. To help you to avoid these kinds of mistakes, the _color calibration_ module will show warnings in the following circumstances. All messages provide explanations via tooltips about the root cause and possible solutions; [_setting white balance_](../../overview/workflow/setting-white-balance.md) describes how the modules work together.
 
--   If the _color calibration_ module is set up to perform chromatic adaptation but the _white balance_ module is not set to "camera reference", warnings will be shown in both modules. These errors can be resolved either by setting the _white balance_ module to "camera reference" or by disabling chromatic adaptation in the _color calibration_ module. Note that some sensors may require minor corrections within the _white balance_ module in which case these warnings can be ignored.
+-   "white balance module error" / "white balance applied twice"
 
--   If two or more instances of _color calibration_ have been created, each attempting to perform chromatic adaptation, an error will be shown on the second instance. This could be a valid use case (for instance where masks have been set up to apply different white balances to different non-overlapping areas of the image) in which case the warnings can be ignored. For most other cases, chromatic adaptation should be disabled in one of the instances to avoid double-corrections.
+    If the _color calibration_ module is set up to perform chromatic adaptation but the _white balance_ module is not set to provide data scaled with the camera reference (D65) coefficients, warnings will be shown in both modules. These errors can be resolved by ticking the [_prepare data for color calibration_](./white-balance.md#prepare-data-for-color-calibration) checkbox in _white balance_, by setting the _white balance_ module to _camera reference_ mode, or by disabling chromatic adaptation in the _color calibration_ module. Chromatic adaptation may be disabled by turning the module off or by selecting _none (bypass)_ in the [_adaptation_](#adaptation) dropdown.
 
-    By default, if an instance of the _color calibration_ module is already performing chromatic adaptation, each new instance you create will automatically have its adaptation set to "none (bypass)" to avoid this "double-correction" error.
+    Note that some sensors may require minor [corrections](#caveats) within the _white balance_ module, in which case these warnings can be ignored.
 
-The chromatic adaptation modes in _color calibration_ can be disabled by either setting the _adaptation_ to "none (bypass)" or setting the _illuminant_ to "same as pipeline (D50)" in the CAT tab.
+-   "white balance is not prepared for this illuminant" / "not prepared for color calibration's illuminant"
+
+    If the illuminant is set to _from the white balance module_ in _color calibration_, but the required [_prepare data for color calibration_](./white-balance.md#prepare-data-for-color-calibration) is not checked in _white balance_, _color calibration_ falls back to the illuminant derived from camera metadata (normally used for _as shot in camera_). In this case, both modules will display a warning. To fix this, simply tick the checkbox; alternatively, if using the camera matrix [workaround](#caveats), switch to another illuminant. 
+
+-   "double CAT applied" with multiple _color calibration_ instances
+
+    If two or more instances of _color calibration_ have been created, each attempting to perform chromatic adaptation, an error will be shown on the second instance, unless it uses a mask. Multiple instances using masks is a valid use case, enabling you to deal with [mixed lighting](#mixed-lighting). For most other cases, chromatic adaptation should be disabled in one of the instances to avoid double-corrections.
+
+    By default, if an instance of the _color calibration_ module is already performing chromatic adaptation, each new instance you create will automatically have its adaptation set to _none (bypass)_ to avoid this "double-correction" error.
+
+-   "white balance missing" in both modules
+
+    If _white balance_ is disabled on a raw image, it is not possible to perform proper chromatic adaptation in _color calibration_. The fix is to enable _white balance_.
+
+The chromatic adaptation modes in _color calibration_ can be disabled by either setting the [_adaptation_](#adaptation) to _none (bypass)_ or setting the [_illuminant_](#illuminant) to _same as pipeline (D50)_ in the CAT tab.
 
 These warnings are intended to prevent common and easy mistakes while using the automatic default presets in the module in a typical RAW editing workflow. When using custom presets and some specific workflows, such as editing film scans or JPEGs, these warnings can and should be ignored.
 
@@ -156,7 +187,7 @@ Advanced users can disable module warnings in [preferences > processing > show w
 
 The remainder of this module is a standard channel mixer, allowing you to adjust the output R, G, B, colorfulness, brightness and gray of the module based on the relative strengths of the R, G and B input channels.
 
-Channel mixing is performed in the color space defined by the _adaptation_ control on the [CAT tab](#cat-tab-controls). For all practical purposes, these CAT spaces are particular RGB spaces tied to human physiology and proportional to the light emissions in the scene, but they still behave in the same way as any other RGB space. The use of any of the CAT spaces can make the channel mixer tuning process easier, due to their connection with human physiology, but it is also possible to mix channels in the RGB working space of the pipeline by setting the _adaptation_ to "none (bypass)". To perform channel mixing in one of the _adaptation_ color spaces without chromatic adaptation, set the _illuminant_ to "same as pipeline (D50)".
+Channel mixing is performed in the color space defined by the _adaptation_ control on the [CAT tab](#adaptation). For all practical purposes, these CAT spaces are particular RGB spaces tied to human physiology and proportional to the light emissions in the scene, but they still behave in the same way as any other RGB space. The use of any of the CAT spaces can make the channel mixer tuning process easier, due to their connection with human physiology, but it is also possible to mix channels in the RGB working space of the pipeline by setting the _adaptation_ to _none (bypass)_. To perform channel mixing in one of the _adaptation_ color spaces without chromatic adaptation, set the _illuminant_ to _same as pipeline (D50)_.
 
 ---
 
@@ -298,7 +329,7 @@ This operation can be repeated as many times as you have images in your series w
 
 ## step 3: deactivate color mapping
 
-The settings you configured in _step 1_ are "sticky" -- they will stay active until you manually turn them off by resetting _lightness_ to 50 and _chroma_ to 0. Until then, _every_ time you use this module (even after closing and restarting darktable), those settings will affect the results of an auto-whitebalance operation. To remind you that color mapping is active, especially while the section is collapsed, the heading will change from "area color mapping" to "area color mapping (active)" whenever _chroma_ is nonzero or _lightness_ is other than 50.
+The settings you configured in _step 1_ are "sticky" -- they will stay active until you manually turn them off by resetting _lightness_ to 50 and _chroma_ to 0. Until then, _every_ time you use this module (even after closing and restarting darktable), those settings will affect the results of an auto-whitebalance operation. To remind you that color mapping is active, especially while the section is collapsed, the heading will change from _area color mapping_ to _area color mapping (active)_ whenever _chroma_ is nonzero or _lightness_ is other than 50.
 
 ---
 
@@ -353,7 +384,7 @@ If the lighting conditions are peculiar and far from standard illuminants, the c
 
 ## usage
 
-The settings used in color calibration depend on the chosen CAT space and on any color settings defined earlier in the pipe within the _white balance_ and _input color profile_ modules. As such, the results of the profiling (e.g. the RGB channel mixing coefficients) are valid only for a rigid set of _CAT space_, _white balance_ and _input color profile_ settings. If you wish to create a generic style with your profile, don't forget that you will need to include the settings from these modules as well.
+The settings used in _color calibration_ depend on the chosen CAT space and on any color settings defined earlier in the pipe within the _white balance_ and _input color profile_ modules. As such, the results of the profiling (e.g. the RGB channel mixing coefficients) are valid only for a rigid set of _CAT space_, _white balance_ and _input color profile_ settings. If you wish to create a generic style with your profile, don't forget that you will need to include the settings from these modules as well.
 
 Use the following process to create your profile preset/style:
 
@@ -362,18 +393,18 @@ Use the following process to create your profile preset/style:
 3. Pick the correct model and manufacturer of your color checker from the _chart_ drop-down,
 4. In the image preview, an overlay of the chart's patches will appear. Drag the corners of the chart so that they match the visual references (dots or crosses) around the target, to compensate for any perspective distortion,
 5. Click the _refresh_ button to compute the profile,
-6. Check the _Profile quality report_. If it is "good", you can click on the _validation_ button. If not, try changing the optimization strategy and refresh the profile again.
+6. Check the _Profile quality report_. If it is _good_, you can click on the _validation_ button. If not, try changing the optimization strategy and refresh the profile again.
 7. Save the profile in a preset or style, or simply copy & paste the module settings to all of the images taken under the same lighting conditions, from within the lighttable view or filmstrip.
 
 ---
 
-**Note:** You don't _need_ to use the standard matrix in the _input color profile_ module when performing a calibration, but be aware that the "as shot in camera" default white balance will not work properly with any other profile, and that you will need to always use the same input profile whenever you reuse such calibration settings.
+**Note:** You don't _need_ to use the standard matrix in the _input color profile_ module when performing a calibration, but be aware that the _as shot in camera_ default white balance will not work properly with any other profile, and that you will need to always use the same input profile whenever you reuse such calibration settings.
 
 ---
 
 ## reading the profile report
 
-The profile report helps you to assess the quality of the calibration. The settings in color calibration are only a "best fit" optimization and will never be 100% accurate for the whole color spectrum. We therefore need to track "how inaccurate" it is in order to know whether we can trust this profile or not.
+The profile report helps you to assess the quality of the calibration. The settings in _color calibration_ are only a "best fit" optimization and will never be 100% accurate for the whole color spectrum. We therefore need to track "how inaccurate" it is in order to know whether we can trust this profile or not.
 
 Bad profiles can happen and will do more harm than good if used.
 
@@ -442,7 +473,17 @@ Some cameras, most notably those from Olympus and Sony, have unexpected white ba
 
 It is possible to alleviate this issue, if you have a computer screen calibrated for a D65 illuminant, using the following process:
 
-1. Display a white surface on your screen, for example by opening a blank canvas in any photo editing software you like
-2. Take a blurry (out of focus) image of that surface with your camera, ensuring that you don't have any "parasite" light in the frame, you have no clipping, and are using an aperture between f/5.6 and f/8,
-3. Open the image in darktable and extract the white balance by using the [picker](../../darkroom/processing-modules/module-controls.md#pickers) tool in the _white balance_ module on the center area of the image (non-central regions might be subject to chromatic aberrations). This will generate a set of 3 RGB coefficients.
-4. [Save a preset](../../darkroom/processing-modules/presets.md#creating-and-editing-presets) for the _white balance_ module with these coefficients and auto-apply it to any color RAW image created by the same camera.
+1. Display a white surface on your screen, for example by opening a blank canvas in any photo editing software you like.
+2. Take a blurry (out of focus) image of that surface with your camera, ensuring that you don't have any "parasite" light in the frame, you have no clipping, and are using an aperture between f/5.6 and  f/8.
+3. Open the image in darktable.
+4. Make sure _color calibration_ is disabled. This is to ensure that all _white balance_ controls are enabled.
+5. Untick _prepare data for color calibration_. The coefficients you will produce by following these steps will replace the reference coefficients, so _input color profile_ must not replace them. For background information, see [the role of input color profile](../../overview/workflow/setting-white-balance.md#the-role-of-input-color-profile).   
+6. Extract the white balance by using the [picker](../../darkroom/processing-modules/module-controls.md#pickers) tool in the _white balance_ module on the center area of the image (non-central regions might be subject to chromatic aberrations). This will generate a set of 3 RGB coefficients.
+7. [Save a preset](../../darkroom/processing-modules/presets.md#creating-and-editing-presets) for the _white balance_ module with these coefficients and auto-apply it to any color RAW image created by the same camera.
+8. Turn on _color calibration_, set the illuminant to _as shot in camera_, and save it as a preset, auto-applying it just like the _white balance_ preset from the previous step.
+
+When using these presets, do not modify the _white balance_ module. If the image has a cast, correct it in _color calibration_, for example by picking from a known neutral surface.
+
+If you already used this method before darktable 5.8, the _white balance_ preset you created will be converted automatically. However, you should still create a preset for _color calibration_. The new default illuminant is _from the white balance module_. When _prepare data for color calibration_ is unchecked, it falls back to reading coefficients from the image metadata (e.g. Exif), but the illuminant dropdown is not updated automatically. Also, the controls of _white balance_ do not lock like they do when _as shot in camera_ is selected manually. By creating a preset, you not only make it easier to see what _color calibration_ does, but you also ensure _white balance_ is locked, so you don't modify the calibrated coefficients by accident.
+
+Using the workaround will trigger some [warnings](#cat-warnings), which you can safely ignore.
